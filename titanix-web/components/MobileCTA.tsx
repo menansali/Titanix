@@ -43,17 +43,17 @@ export default function MobileCTA() {
     <div
       aria-hidden={!show}
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-titanix-border bg-titanix-void px-4 pt-3 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-titanix-border bg-titanix-void/95 px-4 pt-3 transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-reduce:transition-none pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden ${
         show ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
       <div className="flex gap-2">
         {slot && (
-          <BookingLink href={slot.url} slot={`${slot.label}-mobile-bar`} className="btn-ghost flex-1 !px-3">
-            Book {slot.label} <ArrowUpRight size={15} />
+          <BookingLink href={slot.url} slot={`${slot.label}-mobile-bar`} className="btn-ghost !h-12 flex-1 !px-3 text-[15px]">
+            Book {slot.label} <ArrowUpRight size={15} aria-hidden="true" />
           </BookingLink>
         )}
-        <Link href="/#contact" className="btn-primary flex-1 !px-3">
+        <Link href="/#contact" className="btn-primary !h-12 flex-1 !px-3 text-[15px]">
           Start a project
         </Link>
       </div>

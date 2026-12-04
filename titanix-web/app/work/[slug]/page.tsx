@@ -106,7 +106,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             <Link href="/#work" className="inline-flex items-center gap-1.5 text-sm text-titanix-muted transition-colors hover:text-titanix-text">
               <ArrowLeft size={15} /> Index
             </Link>
-            <span className="font-mono text-[11px] text-titanix-faint">
+            <span className="tabular text-sm text-titanix-faint">
               TX-{String(p.id).padStart(2, '0')} · {p.year}
             </span>
           </div>
@@ -125,7 +125,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 <div className="min-w-0">
                   <p className="label">{p.category}</p>
                   <h1
-                    className="wide mt-2 w-fit break-words font-display text-[7vw] font-extrabold uppercase leading-none tracking-tight sm:text-6xl"
+                    className="display mt-2 w-fit break-words text-[9vw] sm:text-6xl"
                     style={{ viewTransitionName: `title-${p.slug}` }}
                   >
                     {p.title}
@@ -133,7 +133,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 </div>
               </div>
 
-              <p className="mt-10 font-display text-2xl font-semibold leading-snug text-titanix-text [text-wrap:balance] sm:text-3xl">
+              <p className="mt-10 font-display text-2xl font-light leading-snug tracking-[-0.02em] text-titanix-text [text-wrap:balance] sm:text-3xl">
                 {cs.tagline}
               </p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-titanix-muted">{p.description}</p>
@@ -162,22 +162,22 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 {cs.facts.map((f) => (
                   <div key={f.label} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-titanix-border py-2.5 text-sm sm:grid-cols-[10rem_1fr]">
                     <dt className="text-titanix-faint">{f.label}</dt>
-                    <dd className="font-mono text-[13px]">{f.value}</dd>
+                    <dd>{f.value}</dd>
                   </div>
                 ))}
                 <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-titanix-border py-2.5 text-sm sm:grid-cols-[10rem_1fr]">
                   <dt className="text-titanix-faint">Stack</dt>
-                  <dd className="font-mono text-[13px]">{p.tech.join(' · ')}</dd>
+                  <dd>{p.tech.join(' · ')}</dd>
                 </div>
               </dl>
             </div>
 
             {p.video ? (
-              <div className="relative mx-auto aspect-[1290/2796] w-full max-w-[19rem] overflow-hidden rounded-[2rem] border border-titanix-border bg-titanix-deep">
+              <div className="relative mx-auto aspect-[1290/2796] w-full max-w-[19rem] overflow-hidden rounded-[2rem] bg-titanix-deep">
                 <ScreenVideo src={p.video} poster={p.screenshots?.[0]} label={`${p.title} running on iPhone`} />
               </div>
             ) : p.screenshots?.[0] ? (
-              <div className="relative mx-auto aspect-[1290/2796] w-full max-w-[19rem] overflow-hidden rounded-[2rem] border border-titanix-border">
+              <div className="relative mx-auto aspect-[1290/2796] w-full max-w-[19rem] overflow-hidden rounded-[2rem] bg-titanix-deep">
                 <Image
                   src={p.screenshots[0]}
                   alt={`${p.title} on iPhone`}
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 />
               </div>
             ) : p.cover && (
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-titanix-border">
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[28px] bg-titanix-deep">
                 <Image
                   src={p.cover}
                   alt={`${p.title}: ${cs.tagline}`}
@@ -205,10 +205,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         {/* 01 Problem */}
         <section className="section !pt-0" aria-labelledby="problem">
           <div className="grid gap-8 border-t border-titanix-border pt-6 lg:grid-cols-[14rem_1fr]">
-            <p id="problem" className="font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted">
-              <span className="mr-3 text-titanix-yellow">(01)</span>The problem
+            <p id="problem" className="label">
+              The problem
             </p>
-            <Reveal as="p" className="max-w-4xl font-display text-2xl font-semibold leading-snug tracking-tight sm:text-4xl">
+            <Reveal as="p" className="max-w-4xl font-display text-2xl font-light leading-snug tracking-[-0.03em] sm:text-4xl">
               {cs.problem}
             </Reveal>
           </div>
@@ -216,8 +216,8 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
         {/* 02 What we built */}
         <section className="section !pt-0" aria-labelledby="built">
-          <p id="built" className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted">
-            <span className="mr-3 text-titanix-yellow">(02)</span>What we built
+          <p id="built" className="label mb-8">
+            What we built
           </p>
           <BuildStory title={p.title} built={cs.built} screenshots={p.screenshots} />
         </section>
@@ -225,19 +225,19 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         {/* 03 Result */}
         <section className="section !pt-0" aria-labelledby="result">
           <div className="border-t border-titanix-border pt-6">
-            <p id="result" className="font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted">
-              <span className="mr-3 text-titanix-yellow">(03)</span>Where it is now
+            <p id="result" className="label">
+              Where it is now
             </p>
             <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
               {result.map(([k, v]) => (
                 <div key={k} className="border-l border-titanix-border pl-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-titanix-faint">{k}</dt>
-                  <dd className="wide wide-in mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-4xl">{v}</dd>
+                  <dt className="text-sm text-titanix-faint">{k}</dt>
+                  <dd className="display tabular mt-2 text-2xl sm:text-4xl">{v}</dd>
                 </div>
               ))}
             </dl>
             {live && (
-              <p className="mt-8 font-mono text-[11px] text-titanix-faint">Version, date and ratings are read live from the App Store.</p>
+              <p className="mt-8 text-sm text-titanix-faint">Version, date and ratings are read live from the App Store.</p>
             )}
           </div>
         </section>
@@ -250,7 +250,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               {p.screenshots.map((src, n) => (
                 <div
                   key={src}
-                  className="relative aspect-[1290/2796] w-52 shrink-0 snap-start overflow-hidden rounded-[1.5rem] border border-titanix-border sm:w-60"
+                  className="relative aspect-[1290/2796] w-52 shrink-0 snap-start overflow-hidden rounded-[1.5rem] bg-titanix-deep sm:w-60"
                 >
                   <Image src={src} alt={`${p.title} screenshot ${n + 1}`} fill sizes="240px" className="object-cover" />
                 </div>
@@ -263,7 +263,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         <section className="section !pt-0">
           <Link
             href={`/work/${next.slug}`}
-            className="group flex items-center justify-between gap-6 border-y border-titanix-border py-8 transition-colors hover:border-titanix-yellow"
+            className="group flex items-center justify-between gap-6 border-y border-titanix-border py-8 transition-colors hover:border-titanix-text"
           >
             <div className="flex min-w-0 items-center gap-4">
               {next.icon && (
@@ -273,10 +273,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               )}
               <div className="min-w-0">
                 <p className="label">Next</p>
-                <p className="wide wide-in mt-1 font-display text-[7vw] font-extrabold uppercase tracking-tight sm:text-5xl">{next.title.split(":")[0]}</p>
+                <p className="display mt-1 text-[8vw] sm:text-5xl">{next.title.split(":")[0]}</p>
               </div>
             </div>
-            <ArrowRight className="shrink-0 text-titanix-faint transition-all group-hover:translate-x-1 group-hover:text-titanix-yellow" />
+            <ArrowRight className="shrink-0 text-titanix-faint transition-all group-hover:translate-x-1 group-hover:text-titanix-text" />
           </Link>
         </section>
       </main>

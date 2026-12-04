@@ -10,19 +10,27 @@ const config: Config = {
       screens: {
         // Phones in landscape: too short for the stacked pinned layouts.
         short: { raw: '(max-height: 520px) and (orientation: landscape)' },
+        // Breakpoints of the 2026-12 redesign.
+        s6: '601px',
+        s9: '900px',
       },
       colors: {
         // Titanix brand — logo yellow + white on near-black
         titanix: {
-          void: '#0A0A08',   // primary background
-          deep: '#12120C',    // slightly raised surfaces
-          border: 'rgba(250, 250, 245, 0.11)', // hairlines
-          yellow: '#EFE200',  // primary accent, sampled from the logo
-          gold: '#C7BC00',    // darker yellow
-          glow: '#F6EB2E',    // lighter yellow highlight
-          text: '#FAFAF5',
-          muted: '#A8A89E',
-          faint: '#8C8C82', // ≥4.5:1 on void for small text
+          // Monochrome since the 2026-12 redesign. `yellow` is kept as a token name
+          // for older markup but now resolves to ink; the real brand yellow lives
+          // only in the logo mark (`logo`).
+          void: '#0B0B0A',   // canvas
+          deep: '#141412',    // tiles
+          border: 'rgba(255, 255, 255, 0.09)', // hairlines
+          yellow: '#F2F1EC',
+          gold: '#D8D6CF',
+          glow: '#FFFFFF',
+          logo: '#EFE200',
+          text: '#F2F1EC',
+          muted: '#9C9B97', // ink at .62 on the canvas
+          faint: '#76756F', // ink at ~.45
+          light: '#ECEBE4', // the one light tile
         },
       },
       fontFamily: {

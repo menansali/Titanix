@@ -2,120 +2,161 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '@/lib/data';
 import type { AppLive } from '@/lib/appstore';
-import { gsap } from '@/lib/motion';
-import SectionHead from './ui/SectionHead';
+import { prefersReducedMotion } from '@/lib/motion';
 import TrackedLink from './ui/TrackedLink';
 
-const code = (id: number) => `TX-${String(id).padStart(2, '0')}`;
 const img = (p: (typeof PROJECTS)[number]) => p.screenshots?.[0] ?? p.cover;
 
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
-/** `live` is the App Store snapshot per slug (version, date, rating); rows without one fall back to the year. */
-export default function Work({ live = {} }: { live?: Record<string, AppLive> }) {
-  const previewRef = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<string | null>(null);
+const EASE = 'ease-[cubic-bezier(.19,1,.22,1)]';
 
-  // The preview card trails the cursor and leans into horizontal movement.
+const shippedCount = PROJECTS.filter((p) => p.status === 'Shipped').length;
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+const Diagonal = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    aria-hidden="true"
+    className={`text-titanix-faint transition-[color,transform] duration-[600ms] ${EASE} group-hover:-translate-y-[3px] group-hover:translate-x-[3px] group-hover:text-titanix-text`}
+  >
+    <path d="M4 12L12 4M5 4h7v7" />
+  </svg>
+);
+
+/** `live` is the App Store snapshot per slug (version, date, rating); rows without one fall back to static data. */
+export default function Work({ live = {} }: { live?: Record<string, AppLive> }) {
+  const peekRef = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const [fine, setFine] = useState(false);
+  const target = useRef({ x: 0, y: 0 });
+  const pos = useRef({ x: 0, y: 0 });
+
   useEffect(() => {
-    const el = previewRef.current;
-    if (!el || !window.matchMedia('(pointer: fine)').matches) return;
-    const x = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3' });
-    const y = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3' });
-    const r = gsap.quickTo(el, 'rotation', { duration: 0.9, ease: 'power3' });
-    let lastX = 0;
+    setFine(window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion());
+  }, []);
+
+  // Pointer position is always tracked (cheap); the rAF loop only runs while a row is hovered.
+  useEffect(() => {
+    if (!fine) return;
     const onMove = (e: PointerEvent) => {
-      x(e.clientX);
-      y(e.clientY);
-      r(gsap.utils.clamp(-12, 12, (e.clientX - lastX) * 0.6));
-      lastX = e.clientX;
+      target.current = { x: e.clientX + 130, y: e.clientY };
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => window.removeEventListener('pointermove', onMove);
-  }, []);
+  }, [fine]);
 
-  const active = PROJECTS.find((p) => p.slug === hover);
+  useEffect(() => {
+    if (!fine || !hover) return;
+    const el = peekRef.current;
+    if (!el) return;
+    let raf = 0;
+    const tick = () => {
+      const p = pos.current;
+      const t = target.current;
+      p.x += (t.x - p.x) * 0.12;
+      p.y += (t.y - p.y) * 0.12;
+      el.style.translate = `${p.x}px ${p.y}px`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [fine, hover]);
+
+  const enter = (p: (typeof PROJECTS)[number]) => {
+    if (!fine) return;
+    // Jump to the cursor when the peek was hidden, so it doesn't fly in from the old spot.
+    if (!hover) pos.current = { ...target.current };
+    setHover(img(p) ? p.slug : null);
+  };
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
-      <SectionHead
-        n="02"
-        label="Index"
-        id="work-title"
-        title="Everything we've shipped."
-        intro="Six products live, plus the hardware lab work they grew out of. Open any product for the full case study."
-      />
+      <div className="mb-14 flex flex-wrap items-end justify-between gap-x-[60px] gap-y-6">
+        <h2 id="work-title" className="display text-[clamp(36px,4.6vw,64px)]">
+          Everything we&apos;ve shipped.
+        </h2>
+        <p className="max-w-[38ch] text-titanix-muted">
+          {COUNT[shippedCount] ?? shippedCount} products live, plus the hardware lab work they grew out of. Ratings and versions come
+          straight from the App Store.
+        </p>
+      </div>
 
-      <ol className="mt-14 border-t border-titanix-border" onMouseLeave={() => setHover(null)}>
+      <ol className="border-t border-titanix-border" onMouseLeave={() => setHover(null)}>
         {PROJECTS.map((p) => {
+          const l = live[p.slug];
+          const name = p.title.split(':')[0];
           const row = (
             <>
-              {/* Yellow fill rises behind the row on hover */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 origin-bottom scale-y-0 bg-titanix-yellow transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100"
-              />
-              <span className="relative font-mono text-[11px] text-titanix-faint transition-colors duration-300 group-hover:text-black/60">
-                {code(p.id)}
-              </span>
-              <span className="relative flex min-w-0 items-center gap-4 transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:translate-x-3">
-                {p.icon ? (
-                  <span
-                    className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[0.65rem] border border-titanix-border sm:h-12 sm:w-12"
-                    style={p.caseStudy ? { viewTransitionName: `icon-${p.slug}` } : undefined}
-                  >
-                    <Image src={p.icon} alt="" fill sizes="48px" className="object-cover" />
-                  </span>
-                ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.65rem] border border-dashed border-titanix-border font-mono text-[9px] text-titanix-faint transition-colors group-hover:border-black/40 group-hover:text-black/60 sm:h-12 sm:w-12">
-                    LAB
-                  </span>
-                )}
+              {p.icon ? (
                 <span
-                  className="wide wide-hover block font-display text-[6.6vw] font-extrabold uppercase leading-none tracking-[-0.02em] group-hover:text-black sm:text-5xl lg:text-6xl"
+                  className="relative h-11 w-11 overflow-hidden rounded-[12px] s9:h-[52px] s9:w-[52px]"
+                  style={p.caseStudy ? { viewTransitionName: `icon-${p.slug}` } : undefined}
+                >
+                  <Image src={p.icon} alt="" fill sizes="52px" className="object-cover" />
+                </span>
+              ) : (
+                <span className="flex h-11 w-11 items-center justify-center rounded-[12px] border border-dashed border-titanix-border text-[11px] text-titanix-faint s9:h-[52px] s9:w-[52px]">
+                  Lab
+                </span>
+              )}
+              <span className="block min-w-0">
+                <span
+                  className={`block text-[clamp(26px,3.2vw,44px)] font-light leading-[1.1] tracking-[-0.035em] transition-transform duration-700 ${EASE} group-hover:translate-x-2.5 motion-reduce:transition-none`}
                   style={p.caseStudy ? { viewTransitionName: `title-${p.slug}` } : undefined}
                 >
-                  {p.title.split(':')[0]}
+                  {name}
                 </span>
+                <span className="mt-0.5 block text-[15px] text-titanix-faint">{p.category}</span>
               </span>
-              <span className="relative hidden text-right text-sm text-titanix-muted transition-colors duration-300 group-hover:text-black/70 md:block">
-                {p.category}
-                <span className="block font-mono text-[11px] text-titanix-faint group-hover:text-black/50">
-                  {p.status === 'Lab' ? (
-                    'Lab'
-                  ) : live[p.slug] ? (
-                    <>
-                      {live[p.slug].rating ? `${live[p.slug].rating!.toFixed(1)}★ · ` : ''}v{live[p.slug].version} · {day(live[p.slug].released)}
-                    </>
-                  ) : (
-                    `Live · ${p.year}`
-                  )}
-                </span>
-              </span>
-              <span className="relative flex justify-end">
-                {p.caseStudy && (
-                  <ArrowUpRight
-                    size={22}
-                    className="text-titanix-faint transition-all duration-300 group-hover:rotate-45 group-hover:text-black"
-                  />
+              <span className="tabular hidden whitespace-nowrap text-right text-[15px] text-titanix-muted s9:block">
+                {p.status === 'Lab' ? (
+                  'Lab'
+                ) : l ? (
+                  <>
+                    {l.rating ? (
+                      <>
+                        <b className="font-medium text-titanix-text">{l.rating.toFixed(1)}★</b> ·{' '}
+                      </>
+                    ) : null}
+                    v{l.version} · {day(l.released)}
+                  </>
+                ) : (
+                  `Live · ${p.year}`
                 )}
               </span>
+              <span className="flex justify-end">{(p.caseStudy || p.url) && <Diagonal />}</span>
             </>
           );
           const cls =
-            'group relative grid grid-cols-[3rem_1fr_auto] items-center gap-3 overflow-hidden border-b border-titanix-border px-1 py-5 sm:grid-cols-[4.5rem_1fr_auto] sm:py-7 md:grid-cols-[4.5rem_1fr_14rem_2.5rem] md:gap-6';
+            'group grid grid-cols-[44px_minmax(0,1fr)_20px] items-center gap-[22px] border-b border-titanix-border py-6 s9:grid-cols-[52px_minmax(0,1fr)_auto_24px]';
           return (
-            <li key={p.id} onMouseEnter={() => setHover(img(p) ? p.slug : null)}>
+            <li key={p.id} onMouseEnter={() => enter(p)}>
               {p.caseStudy ? (
                 <TrackedLink
                   href={`/work/${p.slug}`}
                   event="Case study opened"
                   props={{ project: p.slug, from: 'home' }}
                   data-cursor="Open"
-                  className={`${cls} focus-visible:outline focus-visible:outline-2 focus-visible:outline-titanix-yellow`}
+                  className={cls}
+                >
+                  {row}
+                </TrackedLink>
+              ) : p.url ? (
+                <TrackedLink
+                  href={p.url}
+                  event="Project link clicked"
+                  props={{ project: p.slug, from: 'home' }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cls}
                 >
                   {row}
                 </TrackedLink>
@@ -127,33 +168,31 @@ export default function Work({ live = {} }: { live?: Record<string, AppLive> }) 
         })}
       </ol>
 
-      {/* Floating preview (mouse only) */}
-      <div
-        ref={previewRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden [@media(pointer:fine)]:block"
-      >
+      {/* Screenshot that trails the cursor (fine pointers, motion allowed) */}
+      {fine && (
         <div
-          className={`relative -translate-y-1/2 translate-x-10 transition-[opacity,transform] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${
-            active ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
-          }`}
+          ref={peekRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-30"
         >
-          <div className="relative aspect-[1290/2796] w-52 overflow-hidden rounded-[1.6rem] border border-black/40 bg-titanix-deep shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] xl:w-60">
+          <div
+            className={`relative aspect-[645/1398] w-[190px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[24px] bg-titanix-deep transition-[opacity,transform] duration-[600ms] ${EASE} ${
+              hover ? 'scale-100 opacity-100' : 'scale-[0.85] opacity-0'
+            }`}
+          >
             {PROJECTS.filter(img).map((p) => (
               <Image
                 key={p.slug}
                 src={img(p)!}
                 alt=""
                 fill
-                sizes="240px"
-                className={`${p.screenshots?.[0] ? 'object-cover' : 'object-contain'} transition-opacity duration-300 ${
-                  p.slug === hover ? 'opacity-100' : 'opacity-0'
-                }`}
+                sizes="190px"
+                className={`object-cover transition-opacity duration-300 ${p.slug === hover ? 'opacity-100' : 'opacity-0'}`}
               />
             ))}
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

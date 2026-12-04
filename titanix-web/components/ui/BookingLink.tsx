@@ -24,7 +24,7 @@ function loadCal() {
       cal('ui', {
         theme: 'dark',
         hideEventTypeDetails: false,
-        cssVarsPerTheme: { light: { 'cal-brand': '#0A0A08' }, dark: { 'cal-brand': '#EFE200' } },
+        cssVarsPerTheme: { light: { 'cal-brand': '#0B0B0A' }, dark: { 'cal-brand': '#F2F1EC' } },
       });
       cal('on', {
         action: 'bookingSuccessfulV2',

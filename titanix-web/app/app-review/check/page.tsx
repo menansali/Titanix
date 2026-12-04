@@ -40,10 +40,10 @@ export default function RiskCheckPage() {
       <Navbar />
       <main className="pt-16">
         <section className="section">
-          <Link href="/app-review" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted hover:text-titanix-text">
+          <Link href="/app-review" className="inline-flex items-center gap-1.5 text-sm text-titanix-muted transition-colors hover:text-titanix-text">
             <ArrowLeft size={14} /> Rejection guides
           </Link>
-          <Reveal as="h1" className="wide mt-10 max-w-5xl font-display text-[11vw] font-extrabold uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+          <Reveal as="h1" className="display mt-10 max-w-5xl text-[12vw] tracking-[-0.045em] sm:text-7xl lg:text-8xl">
             Will it get rejected?
           </Reveal>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-titanix-muted">

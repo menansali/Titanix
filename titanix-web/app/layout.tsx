@@ -82,7 +82,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A08',
+  themeColor: '#0B0B0A',
 };
 
 // Structured data for search engines and AI answer engines (SEO + GEO).

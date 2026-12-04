@@ -3,7 +3,6 @@ import { Link } from 'next-view-transitions';
 import { ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Scramble from '@/components/motion/Scramble';
 import { PROJECTS } from '@/lib/data';
 
 export const metadata: Metadata = {
@@ -17,13 +16,11 @@ export default function NotFound() {
     <>
       <Navbar />
       <main className="section flex min-h-[100svh] flex-col justify-center !pt-32">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted">
-          <Scramble immediate text="Error 404 / rssi −∞ dBm / no gateway in range" />
-        </p>
-        <h1 className="wide mt-8 font-display text-[13vw] font-extrabold uppercase leading-[0.86] tracking-[-0.03em] sm:text-[10vw] 2xl:text-[9rem]">
+        <p className="label">Error 404 / rssi −∞ dBm / no gateway in range</p>
+        <h1 className="display mt-8 text-[16vw] leading-[0.95] tracking-[-0.045em] sm:text-[10vw] 2xl:text-[9rem]">
           Signal
           <br />
-          lost<span className="text-titanix-yellow">.</span>
+          lost.
         </h1>
         <p className="mt-8 max-w-lg text-lg text-titanix-muted">
           This page isn&apos;t on the map. It may have moved, or the link has a typo. Move your cursor around: the
@@ -37,10 +34,10 @@ export default function NotFound() {
             See the work
           </Link>
         </div>
-        <ul className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-titanix-border pt-5 font-mono text-xs text-titanix-faint">
+        <ul className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-titanix-border pt-5 text-[15px] text-titanix-faint">
           {apps.map((p) => (
             <li key={p.slug}>
-              <Link href={`/work/${p.slug}`} className="transition-colors hover:text-titanix-yellow">
+              <Link href={`/work/${p.slug}`} className="transition-colors hover:text-titanix-text">
                 {p.title.split(':')[0]}
               </Link>
             </li>

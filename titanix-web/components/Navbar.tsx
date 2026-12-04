@@ -1,23 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link } from 'next-view-transitions';
-import Logo from './Logo';
+import { LogoMark } from './Logo';
 import { OPEN_PALETTE } from './CommandPalette';
 
 const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE));
 
 const LINKS = [
   { label: 'Work', href: '/#work' },
-  { label: 'How we ship', href: '/ship' },
+  { label: 'How we ship', href: '/#offers' },
   { label: 'Studio', href: '/#studio' },
-  { label: 'Notes', href: '/notes' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [mod, setMod] = useState('⌘');
 
@@ -25,17 +24,8 @@ export default function Navbar() {
     if (!/Mac|iPhone|iPad/.test(navigator.platform)) setMod('Ctrl ');
   }, []);
 
-  // Slides away while scrolling down, comes back as soon as you scroll up.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 240);
-        last = y;
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -43,67 +33,81 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${
-        scrolled || open ? 'border-titanix-border bg-titanix-void' : 'border-transparent'
-      } ${hidden && !open ? '-translate-y-full' : ''}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color] duration-[600ms] ease-[var(--ease)] ${
+        open ? 'bg-titanix-void' : scrolled ? 'bg-[rgba(11,11,10,.86)]' : 'bg-transparent'
+      }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Titanix home">
-          <Logo size={28} />
+      <nav className="mx-auto flex h-[76px] w-full max-w-[80rem] items-center justify-between gap-5 px-5 sm:px-8">
+        <Link href="/" aria-label="Titanix home" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-titanix-text">
+          <LogoMark size={30} />
+          Titanix
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-[30px] text-[15px] text-titanix-muted s9:flex">
           {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="group relative font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted transition-colors hover:text-titanix-text"
-            >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-titanix-yellow transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" />
-            </Link>
+            <li key={l.href}>
+              <Link href={l.href} className="transition-colors duration-300 hover:text-titanix-text">
+                {l.label}
+              </Link>
+            </li>
           ))}
+        </ul>
+
+        <div className="hidden items-center gap-6 s9:flex">
           <button
             type="button"
             onClick={openPalette}
             aria-label="Search the site"
-            className="chip transition-colors hover:border-white/40 hover:text-titanix-text"
+            className="flex items-baseline gap-2 text-[15px] text-titanix-muted transition-colors duration-300 hover:text-titanix-text"
           >
-            {mod}K
+            Search
+            <span aria-hidden="true" className="text-[13px] text-titanix-faint">
+              {mod}K
+            </span>
           </button>
-          <Link href="/#contact" className="btn-primary !py-2">
+          <Link href="/#contact" className="btn-ghost !h-[42px] !px-[18px] !text-[15px]">
             Start a project
           </Link>
         </div>
 
-        <button className="text-titanix-text md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
-          {open ? <X size={22} /> : <Menu size={22} />}
+        <button
+          className="text-titanix-text s9:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          {open ? <X size={22} strokeWidth={1.6} /> : <Menu size={22} strokeWidth={1.6} />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-titanix-border px-5 pb-5 md:hidden">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-titanix-border py-4 text-base text-titanix-muted hover:text-titanix-text"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              openPalette();
-            }}
-            className="flex w-full items-center gap-2 border-b border-titanix-border py-4 text-left text-base text-titanix-muted hover:text-titanix-text"
-          >
-            <Search size={16} /> Search
-          </button>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-5 w-full">
+        <div className="mx-auto w-full max-w-[80rem] px-5 pb-6 sm:px-8 s9:hidden">
+          <ul className="border-t border-titanix-border">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-titanix-border py-4 text-[17px] text-titanix-muted transition-colors hover:text-titanix-text"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openPalette();
+                }}
+                className="block w-full border-b border-titanix-border py-4 text-left text-[17px] text-titanix-muted transition-colors hover:text-titanix-text"
+              >
+                Search
+              </button>
+            </li>
+          </ul>
+          <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-6 w-full">
             Start a project
           </Link>
         </div>

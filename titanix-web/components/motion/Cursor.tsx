@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from '@/lib/motion';
 
 /**
- * A small yellow dot that trails the pointer. Over anything with
+ * A small ink dot that trails the pointer. Over anything with
  * `data-cursor="Label"` it opens into a disc with that label. Mouse only;
  * the native cursor is kept everywhere except over labelled targets.
  */
@@ -58,7 +58,7 @@ export default function Cursor() {
       className="pointer-events-none invisible fixed left-0 top-0 z-[100] opacity-0"
     >
       <div
-        className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-titanix-yellow font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-black transition-[width,height] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] ${
+        className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-titanix-text text-[13px] font-medium text-titanix-void transition-[width,height] duration-300 ease-[cubic-bezier(.19,1,.22,1)] ${
           open ? 'h-[5.5rem] w-[5.5rem]' : 'h-2.5 w-2.5'
         }`}
       >

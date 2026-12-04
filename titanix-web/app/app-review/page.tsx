@@ -29,13 +29,13 @@ export default function GuidesPage() {
           />
           <Link
             href="/app-review/check"
-            className="group mt-12 flex flex-col gap-4 bg-titanix-yellow p-6 text-black sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="group mt-12 flex flex-col gap-4 rounded-[28px] bg-titanix-light p-6 text-titanix-void sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <span>
-              <span className="wide block font-display text-2xl font-extrabold uppercase leading-tight">Not submitted yet?</span>
-              <span className="mt-1 block text-black/75">Answer {RISK_QUESTIONS.length} yes-or-no questions and see which guidelines your app is likely to trip. Nothing you answer leaves your browser.</span>
+              <span className="display block text-3xl">Not submitted yet?</span>
+              <span className="mt-2 block text-titanix-void/70">Answer {RISK_QUESTIONS.length} yes-or-no questions and see which guidelines your app is likely to trip. Nothing you answer leaves your browser.</span>
             </span>
-            <span className="inline-flex items-center gap-2 whitespace-nowrap bg-black px-5 py-3 text-sm font-semibold text-titanix-yellow">
+            <span className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-[#333] self-start sm:self-auto">
               Check my app <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
@@ -47,14 +47,14 @@ export default function GuidesPage() {
                   data-cursor="Read"
                   className="group grid gap-3 border-b border-titanix-border py-7 md:grid-cols-[8rem_1fr_2rem] md:gap-8"
                 >
-                  <span className="wide font-display text-3xl font-extrabold tracking-tight text-titanix-yellow">{g.code}</span>
+                  <span className="tabular font-display text-3xl font-light tracking-[-0.03em] text-titanix-faint">{g.code}</span>
                   <span>
-                    <span className="block font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-titanix-yellow">
+                    <span className="block font-display text-2xl font-light tracking-[-0.03em] transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:translate-x-2.5">
                       {g.name}
                     </span>
                     <span className="mt-2 block max-w-2xl text-titanix-muted">{g.summary}</span>
                   </span>
-                  <ArrowUpRight className="hidden text-titanix-faint transition-all group-hover:rotate-45 group-hover:text-titanix-yellow md:block" />
+                  <ArrowUpRight className="hidden text-titanix-faint transition-all group-hover:rotate-45 group-hover:text-titanix-text md:block" />
                 </Link>
               </li>
             ))}

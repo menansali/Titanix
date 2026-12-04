@@ -118,9 +118,9 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
         aria-label="Search the site"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="w-full max-w-xl border border-titanix-border bg-titanix-void shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]"
+        className="w-full max-w-xl overflow-hidden rounded-[20px] border border-titanix-border bg-titanix-deep shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]"
       >
-        <div className="flex items-center gap-3 border-b border-titanix-border px-4">
+        <div className="flex items-center gap-3 border-b border-titanix-border px-5">
           <Search size={16} className="shrink-0 text-titanix-faint" />
           <input
             ref={input}
@@ -139,14 +139,14 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
           <kbd className="chip shrink-0">esc</kbd>
         </div>
 
-        <ul ref={list} id="palette-list" role="listbox" data-lenis-prevent className="max-h-[55svh] overflow-y-auto py-2">
+        <ul ref={list} id="palette-list" role="listbox" data-lenis-prevent className="max-h-[55svh] overflow-y-auto p-2">
           {results.length === 0 && <li className="px-4 py-6 text-sm text-titanix-muted">Nothing matches “{q}”.</li>}
           {results.map((item, i) => {
             const head = item.group !== lastGroup ? item.group : null;
             lastGroup = item.group;
             return (
               <li key={`${item.group}-${item.href}`} role="presentation">
-                {head && <p className="label px-4 pb-1.5 pt-3">{head}</p>}
+                {head && <p className="px-3 pb-1.5 pt-3 text-[13px] text-titanix-faint">{head}</p>}
                 <div
                   id={`palette-${i}`}
                   data-index={i}
@@ -154,12 +154,12 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
                   aria-selected={i === active}
                   onMouseMove={() => setActive(i)}
                   onClick={() => go(item)}
-                  className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-2.5 text-sm ${
-                    i === active ? 'bg-titanix-yellow text-black' : 'text-titanix-text'
+                  className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-[15px] ${
+                    i === active ? 'bg-titanix-text text-titanix-void' : 'text-titanix-text'
                   }`}
                 >
                   <span className="truncate">{item.label}</span>
-                  <span className={`flex shrink-0 items-center gap-2 font-mono text-[11px] ${i === active ? 'text-black/60' : 'text-titanix-faint'}`}>
+                  <span className={`flex shrink-0 items-center gap-2 text-[13px] ${i === active ? 'text-titanix-void/60' : 'text-titanix-faint'}`}>
                     {item.hint}
                     {i === active && <CornerDownLeft size={13} />}
                   </span>

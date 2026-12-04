@@ -9,8 +9,9 @@ import { BUDGETS, PROJECT_TYPES, TIMELINES, briefBody, briefSubject, type Brief 
 type State = 'idle' | 'sending' | 'sent' | 'mailto' | 'error';
 
 export const FIELD =
-  'w-full rounded-md border border-titanix-border bg-transparent px-4 py-3 text-sm text-titanix-text ' +
-  'placeholder:text-titanix-faint transition-colors focus:border-titanix-yellow focus:outline-none';
+  'w-full rounded-[14px] border border-titanix-border bg-titanix-deep px-4 py-3.5 text-base text-titanix-text ' +
+  'placeholder:text-titanix-faint transition-[border-color,box-shadow] duration-300 ' +
+  'focus:border-titanix-text focus:outline-none focus:ring-1 focus:ring-titanix-text';
 
 export const LABEL = 'label mb-2 block text-left';
 
@@ -30,7 +31,7 @@ function Choice({
         {options.map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} required={i === 0} className="peer sr-only" />
-            <span className="inline-block rounded-md border border-titanix-border px-3.5 py-2 text-sm text-titanix-muted transition-colors hover:border-white/40 peer-checked:border-titanix-yellow peer-checked:bg-titanix-yellow peer-checked:font-medium peer-checked:text-black peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-yellow">
+            <span className="inline-block rounded-full border border-titanix-border bg-titanix-deep px-4 py-2 text-[15px] text-titanix-muted transition-colors duration-300 hover:border-white/30 hover:text-titanix-text peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-titanix-void">
               {o}
             </span>
           </label>
@@ -81,12 +82,12 @@ export default function ContactForm() {
 
   if (state === 'sent' || state === 'mailto') {
     return (
-      <div className="flex flex-col items-start gap-3 border border-titanix-border p-8" role="status">
-        <CheckCircle2 size={28} className="text-titanix-yellow" />
-        <p className="font-display text-xl font-bold">
+      <div className="flex flex-col items-start gap-3 rounded-[20px] bg-titanix-deep p-8" role="status">
+        <CheckCircle2 size={28} className="text-titanix-text" aria-hidden="true" />
+        <p className="text-2xl font-light tracking-[-0.02em]">
           {state === 'sent' ? 'Thanks — your brief is in.' : 'Almost there — your email app should have opened.'}
         </p>
-        <p className="text-sm text-titanix-muted">
+        <p className="text-titanix-muted">
           {state === 'sent'
             ? 'We reply fast — usually the same day.'
             : `Hit send there, or write to ${CONTACT.email} directly.`}
@@ -96,7 +97,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-2xl space-y-7 text-left">
+    <form onSubmit={onSubmit} className="space-y-7 text-left">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={LABEL}>Name</label>

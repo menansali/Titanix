@@ -68,7 +68,7 @@ export default async function NotePage({ params }: { params: Params }) {
             <Link href="/notes" className="inline-flex items-center gap-1.5 text-sm text-titanix-muted transition-colors hover:text-titanix-text">
               <ArrowLeft size={15} /> Notes
             </Link>
-            <time dateTime={n.date} className="font-mono text-[11px] text-titanix-faint">
+            <time dateTime={n.date} className="tabular text-sm text-titanix-faint">
               {fmt(n.date)}
             </time>
           </div>
@@ -79,7 +79,7 @@ export default async function NotePage({ params }: { params: Params }) {
                 <span key={t} className="chip">{t}</span>
               ))}
             </div>
-            <Reveal as="h1" className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
+            <Reveal as="h1" className="mt-6 font-display text-4xl font-light leading-[1.04] tracking-[-0.04em] sm:text-6xl">
               {n.title}
             </Reveal>
             <p className="mt-6 text-xl leading-relaxed text-titanix-muted">{n.summary}</p>
@@ -90,11 +90,11 @@ export default async function NotePage({ params }: { params: Params }) {
               <p className="text-sm leading-tight">
                 <span className="block text-titanix-text">
                   By{' '}
-                  <a href={FOUNDER.linkedin} target="_blank" rel="author noopener noreferrer" className="underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
+                  <a href={FOUNDER.linkedin} target="_blank" rel="author noopener noreferrer" className="underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
                     {FOUNDER.name}
                   </a>
                 </span>
-                <span className="font-mono text-[11px] text-titanix-faint">{FOUNDER.role}, Titanix</span>
+                <span className="text-sm text-titanix-faint">{FOUNDER.role}, Titanix</span>
               </p>
             </div>
           </header>
@@ -103,13 +103,13 @@ export default async function NotePage({ params }: { params: Params }) {
             {n.body.map((b, i) => {
               if (b.type === 'h2')
                 return (
-                  <h2 key={i} className="!mt-12 font-display text-2xl font-semibold tracking-tight text-titanix-text sm:text-3xl">
+                  <h2 key={i} className="!mt-12 font-display text-2xl font-light tracking-[-0.03em] text-titanix-text sm:text-3xl">
                     {b.text}
                   </h2>
                 );
               if (b.type === 'list')
                 return (
-                  <ul key={i} className="space-y-3 border-l border-titanix-yellow pl-5">
+                  <ul key={i} className="space-y-3 border-l border-white/[0.28] pl-5">
                     {b.items.map((it) => (
                       <li key={it}>{it}</li>
                     ))}
@@ -117,7 +117,7 @@ export default async function NotePage({ params }: { params: Params }) {
                 );
               if (b.type === 'code')
                 return (
-                  <pre key={i} className="overflow-x-auto border border-titanix-border bg-black/50 p-4 font-mono text-sm text-titanix-yellow">
+                  <pre key={i} className="overflow-x-auto rounded-[20px] bg-titanix-deep p-5 font-mono text-sm text-titanix-text">
                     <code>{b.text}</code>
                   </pre>
                 );

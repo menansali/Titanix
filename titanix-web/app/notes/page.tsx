@@ -31,11 +31,11 @@ export default function NotesPage() {
                   data-cursor="Read"
                   className="group grid gap-3 border-b border-titanix-border py-8 md:grid-cols-[9rem_1fr_2rem] md:gap-8"
                 >
-                  <time dateTime={n.date} className="font-mono text-xs text-titanix-faint md:pt-2">
+                  <time dateTime={n.date} className="tabular text-sm text-titanix-faint md:pt-2">
                     {fmt(n.date)}
                   </time>
                   <div>
-                    <h2 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-titanix-yellow sm:text-4xl">
+                    <h2 className="font-display text-2xl font-light tracking-[-0.035em] transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] group-hover:translate-x-2.5 sm:text-4xl">
                       {n.title}
                     </h2>
                     <p className="mt-3 max-w-2xl text-titanix-muted">{n.summary}</p>
@@ -45,12 +45,12 @@ export default function NotesPage() {
                       ))}
                     </div>
                   </div>
-                  <ArrowUpRight className="hidden text-titanix-faint transition-all group-hover:rotate-45 group-hover:text-titanix-yellow md:block" />
+                  <ArrowUpRight className="hidden text-titanix-faint transition-all group-hover:rotate-45 group-hover:text-titanix-text md:block" />
                 </Link>
               </li>
             ))}
           </ol>
-          <a href="/notes/feed.xml" className="mt-8 inline-block font-mono text-[11px] text-titanix-faint underline underline-offset-4 hover:text-titanix-text">
+          <a href="/notes/feed.xml" className="link-quiet mt-8 text-sm">
             RSS feed
           </a>
         </section>

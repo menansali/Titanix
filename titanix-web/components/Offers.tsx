@@ -1,7 +1,6 @@
 import { Link } from 'next-view-transitions';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { OFFERS } from '@/lib/data';
-import SectionHead from './ui/SectionHead';
 import BookingLink from './ui/BookingLink';
 
 /** A cal.com href opens the booking modal; anything else is a normal link. */
@@ -9,83 +8,115 @@ function Action({ label, href, id, className }: { label: string; href: string; i
   if (href.startsWith('https://cal.com/'))
     return (
       <BookingLink href={href} slot={`${id}-${href.split('/').pop()}`} data-cursor="Book" className={className}>
-        {label} <ArrowUpRight size={16} />
+        {label} <ArrowUpRight size={16} aria-hidden="true" />
       </BookingLink>
     );
   return (
     <Link href={href} className={className}>
-      {label} <ArrowRight size={16} />
+      {label} <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
 }
 
 const COUNT = ['', 'One way', 'Two ways', 'Three ways', 'Four ways'];
 
+// The one light tile: the offer most people arrive for.
+const LIGHT = 'rescue';
+
 /**
- * The fixed offers, side by side on a hairline. Used on the home page and
- * on /ship (where `more` is off, since you're already on the details page).
+ * The fixed offers as three tiles. Used on the home page and on /ship
+ * (where `more` is off, since you're already on the details page).
  * The home page turns `promise` off because the guarantee gets its own band
- * right after (see Guarantee).
+ * right after (see Guarantee). `n` is accepted for older callers and unused.
  */
-export default function Offers({ n = '03', more = true, promise = true }: { n?: string; more?: boolean; promise?: boolean }) {
+export default function Offers({ more = true, promise = true }: { n?: string; more?: boolean; promise?: boolean }) {
   return (
-    <section id="offers" className="section" aria-labelledby="offers-title">
-      <SectionHead
-        n={n}
-        label="Offers"
-        id="offers-title"
-        title={`${COUNT[OFFERS.length] ?? 'Ways'} to start.`}
-        intro="All fixed price, agreed before we begin. Already built something that's stuck? Start with the rescue."
-      />
-
-      <div className="mt-12 grid border-t border-titanix-border lg:grid-cols-3">
-        {OFFERS.map((o, i) => (
-          <article
-            key={o.id}
-            id={o.id}
-            className={`flex scroll-mt-24 flex-col border-b border-titanix-border py-10 lg:border-b-0 lg:px-8 lg:py-12 xl:px-10 ${
-              i < OFFERS.length - 1 ? 'lg:border-r' : ''
-            } ${i === 0 ? 'lg:!pl-0' : ''} ${i === OFFERS.length - 1 ? 'lg:!pr-0' : ''}`}
-          >
-            <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-titanix-yellow">({String.fromCharCode(65 + i)})</span>
-              <span className="border border-titanix-border px-2.5 py-1 text-titanix-muted">{o.time}</span>
-            </div>
-            <h3 className="wide wide-in mt-6 font-display text-[8vw] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-4xl 2xl:text-5xl">
-              {o.title}
-            </h3>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-titanix-muted">{o.summary}</p>
-
-            <ul className="mt-8 space-y-2.5 border-l border-titanix-yellow pl-5 text-titanix-text">
-              {o.includes.map((it) => (
-                <li key={it}>{it}</li>
-              ))}
-            </ul>
-
-            {promise && o.promise && (
-              <p className="mt-8 bg-titanix-yellow p-5 text-black">
-                <span className="wide block font-display text-xl font-extrabold uppercase">{o.promise.split('. ')[0]}.</span>
-                <span className="mt-1.5 block text-sm text-black/75">{o.promise.split('. ').slice(1).join('. ')}</span>
-              </p>
-            )}
-
-            <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
-              <Action {...o.cta} id={o.id} className="btn-primary" />
-              {o.alt && <Action {...o.alt} id={o.id} className="btn-ghost" />}
-              {more && (
-                <Link href={`/ship#${o.id}`} className="btn-ghost">
-                  How it works <ArrowRight size={16} />
-                </Link>
-              )}
-            </div>
-          </article>
-        ))}
+    <section id="offers" className="section !pt-0" aria-labelledby="offers-title">
+      <div className="mb-14 flex flex-wrap items-end justify-between gap-x-[60px] gap-y-6">
+        <h2 id="offers-title" className="display text-[clamp(36px,4.6vw,64px)]">
+          {`${COUNT[OFFERS.length] ?? 'Ways'} to start.`}
+        </h2>
+        <p className="max-w-[38ch] text-titanix-muted">
+          All fixed price, agreed before we begin. Already built something that&apos;s stuck? Start with the rescue.
+        </p>
       </div>
 
-      <p className="mt-10 flex flex-col gap-2 border-t border-titanix-border pt-6 text-titanix-muted sm:flex-row sm:items-baseline sm:justify-between">
+      <div className="grid grid-cols-1 gap-2.5 s9:grid-cols-3">
+        {OFFERS.map((o) => {
+          const light = o.id === LIGHT;
+          const quiet = light
+            ? 'link-quiet !border-[rgba(11,11,10,.2)] !text-[rgba(11,11,10,.7)] hover:!border-titanix-void hover:!text-titanix-void'
+            : 'link-quiet';
+          return (
+            <article
+              key={o.id}
+              id={o.id}
+              className={`flex scroll-mt-24 flex-col gap-[18px] rounded-[28px] px-8 pb-8 pt-[34px] s9:min-h-[440px] ${
+                light ? 'bg-titanix-light text-titanix-void' : 'bg-titanix-deep'
+              }`}
+            >
+              <p className={`text-sm ${light ? 'text-[rgba(11,11,10,.55)]' : 'text-titanix-faint'}`}>{o.time}</p>
+              <h3 className="text-[34px] font-light leading-[1.04] tracking-[-0.03em]">{o.title}</h3>
+              <p className={light ? 'text-[rgba(11,11,10,.66)]' : 'text-titanix-muted'}>{o.summary}</p>
+
+              {promise && o.promise && (
+                <p className={`border-t pt-3.5 ${light ? 'border-[rgba(11,11,10,.12)]' : 'border-titanix-border'}`}>
+                  <span className="block text-xl font-normal tracking-[-0.02em]">{o.promise.split('. ')[0]}.</span>
+                  <span className={`mt-1 block text-[15px] ${light ? 'text-[rgba(11,11,10,.66)]' : 'text-titanix-muted'}`}>
+                    {o.promise.split('. ').slice(1).join('. ')}
+                  </span>
+                </p>
+              )}
+
+              <div className="flex-1" />
+
+              <details
+                className={`group border-t pt-3.5 text-[15px] ${
+                  light ? 'border-[rgba(11,11,10,.12)] text-[rgba(11,11,10,.66)]' : 'border-titanix-border text-titanix-muted'
+                }`}
+              >
+                <summary className="flex min-h-7 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                  What&apos;s included
+                  <span
+                    aria-hidden="true"
+                    className="text-xl leading-none transition-transform duration-500 ease-[cubic-bezier(.19,1,.22,1)] group-open:rotate-45 motion-reduce:transition-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <ul className="mt-2.5 grid list-disc gap-1.5 pl-[18px]">
+                  {o.includes.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </details>
+
+              <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5">
+                <Action
+                  {...o.cta}
+                  id={o.id}
+                  className={
+                    light
+                      ? 'btn-primary !bg-titanix-void !text-titanix-text hover:!bg-[#333] focus-visible:!ring-titanix-void focus-visible:!ring-offset-titanix-light'
+                      : 'btn-ghost'
+                  }
+                />
+                {o.alt && <Action {...o.alt} id={o.id} className={quiet} />}
+                {more && (
+                  <Link href={`/ship#${o.id}`} className={quiet}>
+                    How it works
+                  </Link>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p className="mt-10 flex flex-col gap-3 text-titanix-muted sm:flex-row sm:items-baseline sm:justify-between">
         <span>Building a physical product? We write the firmware and the app that pairs with it.</span>
-        <Link href="/hardware" className="inline-flex items-center gap-2 text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
-          Hardware + app <ArrowRight size={15} />
+        <Link href="/hardware" className="link-quiet self-start">
+          Hardware + app <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </p>
     </section>

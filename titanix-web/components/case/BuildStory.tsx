@@ -39,13 +39,13 @@ export default function BuildStory({ title, built, screenshots = [] }: { title: 
               n === active ? 'text-titanix-text' : 'text-titanix-faint'
             }`}
           >
-            <span className={`font-mono text-xs transition-colors duration-500 ${n === active ? 'text-titanix-yellow' : ''}`}>
+            <span className={`tabular pt-1 text-sm transition-colors duration-500 ${n === active ? 'text-titanix-muted' : ''}`}>
               {String(n + 1).padStart(2, '0')}
             </span>
-            <span className="font-display text-xl font-semibold leading-snug tracking-tight sm:text-3xl">{b}</span>
+            <span className="font-display text-xl font-light leading-snug tracking-[-0.03em] sm:text-3xl">{b}</span>
             {shots && (
               // Below lg there's no sticky phone, so each point carries its own screen.
-              <div className="relative col-start-2 mt-5 aspect-[1290/2796] w-[min(62%,15rem)] overflow-hidden rounded-[1.6rem] border border-titanix-border lg:hidden">
+              <div className="relative col-start-2 mt-5 aspect-[1290/2796] w-[min(62%,15rem)] overflow-hidden rounded-[1.6rem] bg-titanix-deep lg:hidden">
                 <Image src={shots[n % shots.length]} alt={`${title} screen ${(n % shots.length) + 1}`} fill sizes="15rem" className="object-cover" />
               </div>
             )}
@@ -64,13 +64,13 @@ export default function BuildStory({ title, built, screenshots = [] }: { title: 
                   alt={i === active % shots.length ? `${title} screen ${i + 1}` : ''}
                   fill
                   sizes="22rem"
-                  className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${
+                  className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(.19,1,.22,1)] ${
                     i === active % shots.length ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
                   }`}
                 />
               ))}
             </div>
-            <p className="mt-4 text-center font-mono text-[11px] text-titanix-faint">
+            <p className="tabular mt-4 text-center text-sm text-titanix-faint">
               Screen {String((active % shots.length) + 1).padStart(2, '0')} / {String(shots.length).padStart(2, '0')}
             </p>
           </div>

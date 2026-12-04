@@ -24,7 +24,7 @@ export default function LocalTime() {
 
   return (
     <span className="flex items-center gap-2">
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${awake ? 'bg-titanix-yellow' : 'bg-titanix-faint'}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${awake ? 'bg-titanix-text' : 'bg-titanix-faint'}`} />
       {CONTACT.city}
       {now && (
         <>

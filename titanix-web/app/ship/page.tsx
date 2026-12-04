@@ -105,10 +105,10 @@ export default function ShipPage() {
       <Navbar />
       <main className="pt-16">
         <header className="section">
-          <p className="flex items-center gap-4 border-t border-titanix-border pt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-titanix-muted">
-            <span className="text-titanix-yellow">(Process)</span> iOS apps
+          <p className="label border-t border-titanix-border pt-4">
+            Process · iOS apps
           </p>
-          <Reveal as="h1" className="wide mt-10 font-display text-[13vw] font-extrabold uppercase leading-[0.9] tracking-tight sm:text-8xl lg:text-9xl">
+          <Reveal as="h1" className="display mt-10 text-[12vw] tracking-[-0.045em] sm:text-7xl lg:text-8xl">
             How we ship.
           </Reveal>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-titanix-muted">
@@ -117,10 +117,10 @@ export default function ShipPage() {
             what you get when we build yours.
           </p>
           {apps.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
               {apps.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className="text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
+                  <Link href={`/work/${p.slug}`} className="text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
                     {p.title.split(':')[0]}
                   </Link>
                 </li>
@@ -136,14 +136,14 @@ export default function ShipPage() {
                 key={s.title}
                 className="grid gap-4 border-b border-titanix-border py-10 md:grid-cols-[8rem_1fr_16rem] md:gap-10 lg:grid-cols-[10rem_1fr_18rem]"
               >
-                <span className="wide font-display text-6xl font-extrabold leading-none tracking-tight text-titanix-yellow lg:text-7xl">
+                <span className="display tabular text-6xl leading-none text-titanix-faint lg:text-7xl">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-4xl">{s.title}</h2>
+                  <h2 className="font-display text-2xl font-light tracking-[-0.035em] sm:text-4xl">{s.title}</h2>
                   <p className="mt-3 max-w-2xl text-lg leading-relaxed text-titanix-muted">{s.text}</p>
                 </div>
-                <p className="font-mono text-xs leading-relaxed text-titanix-muted md:pt-2">
+                <p className="text-[15px] leading-relaxed text-titanix-muted md:pt-2">
                   <span className="block text-titanix-faint">You get</span>
                   <span className="text-titanix-text">{s.output}</span>
                 </p>
@@ -163,12 +163,12 @@ export default function ShipPage() {
           <ul className="mt-12 grid border-t border-titanix-border md:grid-cols-2 md:gap-x-10">
             {CHECKS.map(([g, text]) => (
               <li key={text} className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-titanix-border py-4">
-                <span className="font-mono text-xs text-titanix-yellow">{g || '—'}</span>
+                <span className="tabular text-sm text-titanix-faint">{g || '—'}</span>
                 <span>{text}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 font-mono text-[11px] text-titanix-faint">
+          <p className="mt-6 text-sm text-titanix-faint">
             Numbers are App Review guideline sections.{' '}
             <Link href="/app-review" className="text-titanix-muted underline underline-offset-4 hover:text-titanix-text">
               What each one means and how to fix it
@@ -194,15 +194,15 @@ export default function ShipPage() {
                 ['We fix it and ship it', 'Native screens, purchases, privacy and the listing, then submission and every reply to App Review.'],
               ].map(([t, d], n) => (
                 <li key={t} className="grid grid-cols-[3rem_1fr] border-b border-titanix-border py-6">
-                  <span className="font-mono text-xs text-titanix-yellow">{String(n + 1).padStart(2, '0')}</span>
+                  <span className="tabular text-sm text-titanix-faint">{String(n + 1).padStart(2, '0')}</span>
                   <span>
-                    <span className="block font-display text-xl font-semibold tracking-tight">{t}</span>
+                    <span className="block font-display text-xl font-light tracking-[-0.03em]">{t}</span>
                     <span className="mt-1 block text-titanix-muted">{d}</span>
                   </span>
                 </li>
               ))}
               <li className="pt-6">
-                <Link href="/app-review/check" className="inline-flex items-center gap-2 text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
+                <Link href="/app-review/check" className="inline-flex items-center gap-2 text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
                   Not sure? Run the free risk check first <ArrowRight size={15} />
                 </Link>
               </li>
@@ -227,16 +227,16 @@ export default function ShipPage() {
                 ['Report in 48 hours', 'READY / NOT READY, every problem with its exact fix, ranked by what blocks approval first.'],
               ].map(([t, d], n) => (
                 <li key={t} className="grid grid-cols-[3rem_1fr] border-b border-titanix-border py-6">
-                  <span className="font-mono text-xs text-titanix-yellow">{String(n + 1).padStart(2, '0')}</span>
+                  <span className="tabular text-sm text-titanix-faint">{String(n + 1).padStart(2, '0')}</span>
                   <span>
-                    <span className="block font-display text-xl font-semibold tracking-tight">{t}</span>
+                    <span className="block font-display text-xl font-light tracking-[-0.03em]">{t}</span>
                     <span className="mt-1 block text-titanix-muted">{d}</span>
                   </span>
                 </li>
               ))}
               {SAMPLE_AUDIT.published && (
                 <li className="pt-6">
-                  <Link href="/ship/sample-audit" className="inline-flex items-center gap-2 text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
+                  <Link href="/ship/sample-audit" className="inline-flex items-center gap-2 text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
                     See a real sample report <ArrowRight size={15} />
                   </Link>
                 </li>
@@ -251,13 +251,13 @@ export default function ShipPage() {
           <dl className="mt-12 border-t border-titanix-border">
             {FAQ.map((f) => (
               <div key={f.q} className="grid gap-3 border-b border-titanix-border py-8 md:grid-cols-[1fr_1.4fr] md:gap-10">
-                <dt className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{f.q}</dt>
+                <dt className="font-display text-xl font-light tracking-[-0.03em] sm:text-2xl">{f.q}</dt>
                 <dd className="text-lg leading-relaxed text-titanix-muted">
                   {f.a}
                   {f.q.startsWith('Is this only') && (
                     <>
                       {' '}
-                      <Link href="/hardware" className="text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-yellow">
+                      <Link href="/hardware" className="text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
                         Hardware + app
                       </Link>
                       .
@@ -269,7 +269,7 @@ export default function ShipPage() {
           </dl>
 
           <div className="mt-16 flex flex-col gap-4 border-t border-titanix-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-2xl font-semibold tracking-tight">Not sure which one fits?</p>
+            <p className="font-display text-2xl font-light tracking-[-0.03em]">Not sure which one fits?</p>
             <div className="flex flex-wrap gap-3">
               <BookingLink href={CONTACT.booking[0].url} slot="ship-15 min" data-cursor="Book" className="btn-primary">
                 Book 15 minutes

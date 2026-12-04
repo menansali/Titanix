@@ -69,9 +69,9 @@ export default function AuditForm({ kind = 'audit' }: { kind?: OrderKind }) {
 
   if (state === 'sent' || state === 'mailto') {
     return (
-      <div className="flex flex-col items-start gap-3 border border-titanix-border p-8" role="status">
-        <CheckCircle2 size={28} className="text-titanix-yellow" />
-        <p className="font-display text-xl font-bold">
+      <div className="flex flex-col items-start gap-3 rounded-[24px] bg-titanix-deep p-8" role="status">
+        <CheckCircle2 size={28} className="text-titanix-text" />
+        <p className="font-display text-2xl font-light tracking-[-0.03em]">
           {state === 'sent' ? 'Request received.' : 'Almost there: your email app should have opened.'}
         </p>
         <p className="text-sm text-titanix-muted">
@@ -109,7 +109,7 @@ export default function AuditForm({ kind = 'audit' }: { kind?: OrderKind }) {
           {ORDER_KINDS[kind].options.map((o, i) => (
             <label key={o} className="cursor-pointer">
               <input type="radio" name="access" value={o} required={i === 0} className="peer sr-only" />
-              <span className="inline-block rounded-md border border-titanix-border px-3.5 py-2 text-sm text-titanix-muted transition-colors hover:border-white/40 peer-checked:border-titanix-yellow peer-checked:bg-titanix-yellow peer-checked:font-medium peer-checked:text-black peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-yellow">
+              <span className="inline-block rounded-full border border-titanix-border px-4 py-2 text-sm text-titanix-muted transition-colors hover:border-white/40 peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:font-medium peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text">
                 {o}
               </span>
             </label>

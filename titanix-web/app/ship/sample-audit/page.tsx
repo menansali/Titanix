@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 const TONE: Record<Verdict, string> = {
   PASS: 'border-titanix-border text-titanix-muted',
-  WARN: 'border-titanix-yellow/60 text-titanix-yellow',
-  FAIL: 'border-titanix-yellow bg-titanix-yellow text-black',
+  WARN: 'border-white/[0.28] text-titanix-text',
+  FAIL: 'border-titanix-text bg-titanix-text text-titanix-void',
   'N/A': 'border-titanix-border text-titanix-faint',
 };
 
@@ -37,13 +37,13 @@ export default function SampleAuditPage() {
             <Link href="/ship#audit" className="inline-flex items-center gap-1.5 text-sm text-titanix-muted transition-colors hover:text-titanix-text">
               <ArrowLeft size={15} /> App Launch Audit
             </Link>
-            <time dateTime={A.date} className="font-mono text-[11px] text-titanix-faint">{fmt(A.date)}</time>
+            <time dateTime={A.date} className="tabular text-sm text-titanix-faint">{fmt(A.date)}</time>
           </div>
 
           <header className="mt-14 grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-end">
             <div>
               <p className="label">Sample report · our own app</p>
-              <Reveal as="h1" className="wide mt-6 font-display text-[9vw] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              <Reveal as="h1" className="display mt-6 text-[10vw] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 {A.app.split(':')[0]}
               </Reveal>
               <p className="mt-6 max-w-2xl text-xl leading-relaxed text-titanix-muted">
@@ -51,9 +51,9 @@ export default function SampleAuditPage() {
                 version {A.version}. Nothing below is cleaned up.
               </p>
             </div>
-            <div className={`p-6 ${A.verdict === 'READY' ? 'border border-titanix-border' : 'bg-titanix-yellow text-black'}`}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">Verdict</p>
-              <p className="wide mt-2 font-display text-4xl font-extrabold uppercase">{A.verdict}</p>
+            <div className={`rounded-[24px] p-6 ${A.verdict === 'READY' ? 'bg-titanix-deep' : 'bg-titanix-light text-titanix-void'}`}>
+              <p className="text-[15px] opacity-70">Verdict</p>
+              <p className="display mt-2 text-4xl">{A.verdict}</p>
               <p className="mt-3 text-sm opacity-80">{A.headline}</p>
             </div>
           </header>
@@ -61,8 +61,8 @@ export default function SampleAuditPage() {
           <dl className="mt-12 grid grid-cols-4 border-y border-titanix-border">
             {counts.map(([v, n]) => (
               <div key={v} className="border-l border-titanix-border px-4 py-5 first:border-l-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-titanix-faint">{v}</dt>
-                <dd className="wide mt-1 font-display text-3xl font-extrabold">{n}</dd>
+                <dt className="text-sm text-titanix-faint">{v}</dt>
+                <dd className="display tabular mt-1 text-3xl">{n}</dd>
               </div>
             ))}
           </dl>
@@ -70,13 +70,13 @@ export default function SampleAuditPage() {
           <ol className="mt-12 border-t border-titanix-border">
             {A.checks.map((c) => (
               <li key={c.check} className="grid gap-4 border-b border-titanix-border py-7 md:grid-cols-[13rem_5rem_1fr] md:gap-8">
-                <h2 className="font-display text-lg font-semibold tracking-tight">{c.check}</h2>
-                <span className={`h-fit w-fit border px-2 py-0.5 font-mono text-[11px] ${TONE[c.verdict]}`}>{c.verdict}</span>
+                <h2 className="font-display text-lg font-normal tracking-[-0.02em]">{c.check}</h2>
+                <span className={`tabular h-fit w-fit rounded-full border px-2.5 py-0.5 text-[13px] ${TONE[c.verdict]}`}>{c.verdict}</span>
                 <div className="space-y-2">
                   <p className="text-titanix-muted">{c.found}</p>
                   {c.fix !== 'None.' && (
                     <p>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-titanix-yellow">Fix · </span>
+                      <span className="text-titanix-faint">Fix · </span>
                       {c.fix}
                     </p>
                   )}
@@ -87,20 +87,20 @@ export default function SampleAuditPage() {
 
           <section className="mt-14 grid gap-10 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Do these first</h2>
+              <h2 className="font-display text-2xl font-light tracking-[-0.03em] sm:text-3xl">Do these first</h2>
               <ol className="mt-5 space-y-3 text-lg text-titanix-muted">
                 {A.next.map((t, n) => (
                   <li key={t} className="grid grid-cols-[2rem_1fr]">
-                    <span className="font-mono text-sm leading-[1.9] text-titanix-yellow">{String(n + 1).padStart(2, '0')}</span>
+                    <span className="tabular text-sm leading-[1.9] text-titanix-faint">{String(n + 1).padStart(2, '0')}</span>
                     {t}
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="bg-titanix-yellow p-6 text-black sm:p-8">
-              <p className="wide font-display text-2xl font-extrabold uppercase leading-tight">Want this for your app?</p>
-              <p className="mt-3 text-black/75">Same checks, your app, a report like this one within 48 hours.</p>
-              <Link href="/ship#order" className="mt-6 inline-flex items-center gap-2 bg-black px-5 py-3 text-sm font-semibold text-titanix-yellow">
+            <div className="rounded-[28px] bg-titanix-light p-6 text-titanix-void sm:p-8">
+              <p className="display text-3xl">Want this for your app?</p>
+              <p className="mt-3 text-titanix-void/70">Same checks, your app, a report like this one within 48 hours.</p>
+              <Link href="/ship#order" className="mt-6 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-[#333]">
                 Order the audit <ArrowRight size={16} />
               </Link>
             </div>
