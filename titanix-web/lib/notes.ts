@@ -115,6 +115,10 @@ export const NOTES: Note[] = [
     body: [
       {
         type: 'p',
+        text: 'Update, December 2026: the site now has a quieter background, a grey liquid surface lit by your cursor, built the same way (one fragment shader on one triangle). This note describes the contour map that came before it.',
+      },
+      {
+        type: 'p',
         text: 'Titanix started in 2021 doing hardware: LoRa sensor networks and radio propagation modelling on real terrain. When we redesigned the site we wanted one idea that came from that work instead of decoration. So the background is a topographic map, and your cursor is a radio transmitter.',
       },
       { type: 'h2', text: 'One triangle, one shader' },

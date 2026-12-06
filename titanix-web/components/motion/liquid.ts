@@ -54,6 +54,9 @@ export interface Liquid {
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
 /** Returns null without WebGL (or if the shader fails), so callers can bail. */
+/** Upper bound on drawn pixels per canvas. */
+const MAX_PIXELS = 600_000;
+
 export function createLiquid(canvas: HTMLCanvasElement, o: LiquidOptions): Liquid | null {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   if (!gl) return null;
@@ -136,8 +139,10 @@ export function createLiquid(canvas: HTMLCanvasElement, o: LiquidOptions): Liqui
 
   const size = () => {
     const r = canvas.getBoundingClientRect();
-    canvas.width = Math.max(2, (r.width * q) | 0);
-    canvas.height = Math.max(2, (r.height * q) | 0);
+    // Cap the backing store: the field is soft, so ~0.6 MP is enough on any screen.
+    const k = Math.min(q, Math.sqrt(MAX_PIXELS / Math.max(1, r.width * r.height)));
+    canvas.width = Math.max(2, (r.width * k) | 0);
+    canvas.height = Math.max(2, (r.height * k) | 0);
     gl.viewport(0, 0, canvas.width, canvas.height);
     // Resizing clears the canvas: put the last frame back.
     draw(lastT);

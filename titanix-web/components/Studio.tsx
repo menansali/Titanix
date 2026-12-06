@@ -1,27 +1,31 @@
 import { Link } from 'next-view-transitions';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { FOUNDER } from '@/lib/data';
+import { DESIGNER, FOUNDER } from '@/lib/data';
 import Reveal from './motion/Reveal';
 
 export default function Studio() {
   return (
     <section id="studio" className="section !pt-0" aria-labelledby="studio-title">
       <div className="grid grid-cols-1 items-start gap-[6vw] s9:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <figure className="m-0 max-w-[360px] s9:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-titanix-deep">
-            <Image
-              src={FOUNDER.photo}
-              alt={`${FOUNDER.name}, ${FOUNDER.role.toLowerCase()} of Titanix`}
-              fill
-              sizes="(min-width: 900px) 40vw, 360px"
-              className="object-cover [filter:grayscale(1)_contrast(1.05)]"
-            />
-          </div>
-          <figcaption className="mt-3.5 text-[15px] text-titanix-muted">
-            {FOUNDER.name}, {FOUNDER.role.toLowerCase()}
-          </figcaption>
-        </figure>
+        <div className={DESIGNER ? 'grid max-w-[520px] grid-cols-2 gap-3 s9:max-w-none' : 'max-w-[360px] s9:max-w-none'}>
+          {[FOUNDER, ...(DESIGNER ? [DESIGNER] : [])].map((m) => (
+            <figure key={m.name} className="m-0">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-titanix-deep">
+                <Image
+                  src={m.photo}
+                  alt={`${m.name}, ${m.role.toLowerCase()} of Titanix`}
+                  fill
+                  sizes={DESIGNER ? '(min-width: 900px) 20vw, 260px' : '(min-width: 900px) 40vw, 360px'}
+                  className="object-cover [filter:grayscale(1)_contrast(1.05)]"
+                />
+              </div>
+              <figcaption className="mt-3.5 text-[15px] text-titanix-muted">
+                {m.name}, {m.role.toLowerCase()}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
 
         <div>
           <Reveal as="h2" id="studio-title" className="display text-[clamp(36px,4.6vw,64px)]">

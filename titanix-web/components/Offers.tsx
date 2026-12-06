@@ -1,6 +1,6 @@
 import { Link } from 'next-view-transitions';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { OFFERS } from '@/lib/data';
+import { OFFERS, RESCUE_CASE } from '@/lib/data';
 import BookingLink from './ui/BookingLink';
 
 /** A cal.com href opens the booking modal; anything else is a normal link. */
@@ -55,7 +55,10 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
                 light ? 'bg-titanix-light text-titanix-void' : 'bg-titanix-deep'
               }`}
             >
-              <p className={`text-sm ${light ? 'text-[rgba(11,11,10,.55)]' : 'text-titanix-faint'}`}>{o.time}</p>
+              <p className={`flex justify-between gap-4 text-sm ${light ? 'text-[rgba(11,11,10,.55)]' : 'text-titanix-faint'}`}>
+                <span>{o.time}</span>
+                {o.from && <span className="tabular">From {o.from}</span>}
+              </p>
               <h3 className="text-[34px] font-light leading-[1.04] tracking-[-0.03em]">{o.title}</h3>
               <p className={light ? 'text-[rgba(11,11,10,.66)]' : 'text-titanix-muted'}>{o.summary}</p>
 
@@ -112,6 +115,18 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
           );
         })}
       </div>
+
+      {RESCUE_CASE && (
+        <figure className="m-0 mt-2.5 grid gap-6 rounded-[28px] bg-titanix-deep px-8 py-8 s9:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] s9:gap-12">
+          <figcaption className="text-sm text-titanix-faint">A recent rescue · {RESCUE_CASE.app}</figcaption>
+          <div>
+            <p className="text-[clamp(24px,2.4vw,34px)] font-light leading-[1.15] tracking-[-0.03em]">
+              <span className="text-titanix-muted">{RESCUE_CASE.before}.</span> {RESCUE_CASE.after}.
+            </p>
+            <p className="mt-4 max-w-[58ch] text-titanix-muted">{RESCUE_CASE.what}</p>
+          </div>
+        </figure>
+      )}
 
       <p className="mt-10 flex flex-col gap-3 text-titanix-muted sm:flex-row sm:items-baseline sm:justify-between">
         <span>Building a physical product? We write the firmware and the app that pairs with it.</span>

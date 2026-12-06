@@ -27,7 +27,6 @@ body {
   background-color: #0B0B0A;
   color: #F2F1EC;
   overflow-x: hidden;
-  font-variation-settings: 'wdth' 100;
 }
 
 :root {
@@ -105,15 +104,10 @@ h1, h2, h3 {
      `.wide` only sets that look. New markup should use `.display` instead. */
   .wide,
   .display {
-    font-variation-settings: 'wdth' 100;
     font-weight: 300 !important;
     text-transform: none !important;
     letter-spacing: -0.035em;
     line-height: 1.04;
-  }
-  .wide-in,
-  .wide-hover {
-    font-variation-settings: 'wdth' 100;
   }
   .text-outline {
     color: transparent;
@@ -250,4 +244,118 @@ body {
 .on-yellow ::selection {
   background: #0B0B0A;
   color: #F2F1EC;
+}
+
+/* ── iPhone frame (components/ui/IPhone.tsx). Units are cqw of the phone's
+   width; proportions follow an iPhone Pro (display 402×874 pt). ── */
+.iphone {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100 / 207.5;
+  flex-shrink: 0;
+}
+.iphone-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 18.1cqw;
+  /* Black titanium: dark band with a lit top-left edge and a cooler rim. */
+  background:
+    linear-gradient(160deg, #6b6b70 0%, #2b2b2e 9%, #1b1b1d 30%, #141416 62%, #2a2a2d 88%, #58585d 100%);
+  box-shadow:
+    0 0 0 0.18cqw #050505,
+    inset 0 0 0 0.22cqw rgba(255, 255, 255, 0.16),
+    inset 0.5cqw 0.6cqw 0.6cqw -0.3cqw rgba(255, 255, 255, 0.28),
+    0 7cqw 14cqw -5cqw rgba(0, 0, 0, 0.85),
+    0 2cqw 5cqw -1cqw rgba(0, 0, 0, 0.5);
+}
+.iphone-bezel {
+  position: absolute;
+  inset: 1.2cqw;
+  border-radius: 16.9cqw;
+  background: #000;
+  box-shadow: inset 0 0 0 0.35cqw #121213;
+}
+.iphone-screen {
+  position: absolute;
+  inset: 3cqw;
+  border-radius: 13.9cqw;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+.iphone-screen > img,
+.iphone-screen > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.iphone-island {
+  position: absolute;
+  top: 5.5cqw;
+  left: 50%;
+  width: 28.2cqw;
+  height: 8.4cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+  z-index: 3;
+}
+.iphone-island::after {
+  /* Front camera lens. */
+  content: '';
+  position: absolute;
+  right: 2.2cqw;
+  top: 50%;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2c3346 0%, #0d1018 45%, #050507 70%);
+}
+.iphone-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    calc(118deg + var(--tilt-y, 0) * 1deg),
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 28%,
+    transparent 42%
+  );
+}
+.iphone-btn {
+  position: absolute;
+  width: 0.95cqw;
+  border-radius: 0.5cqw;
+  background: linear-gradient(90deg, #4a4a4e, #1c1c1e 55%, #3a3a3d);
+  box-shadow: inset 0 0 0 0.1cqw rgba(255, 255, 255, 0.08);
+}
+.iphone-action,
+.iphone-vol-up,
+.iphone-vol-down { left: -0.6cqw; }
+.iphone-power,
+.iphone-camera { right: -0.6cqw; }
+.iphone-action { top: 45cqw; height: 10cqw; }
+.iphone-vol-up { top: 66cqw; height: 16cqw; }
+.iphone-vol-down { top: 88cqw; height: 16cqw; }
+.iphone-power { top: 72cqw; height: 25cqw; }
+.iphone-camera {
+  top: 135cqw;
+  height: 20cqw;
+  right: -0.35cqw;
+  background: linear-gradient(90deg, #1a1a1c, #3b3b3f);
+}
+
+/* Stage tilt: the phone leans toward the cursor (set by Showreel). */
+.iphone-stage {
+  perspective: 1600px;
+}
+.iphone-stage .iphone {
+  transform: rotateX(calc(var(--tilt-x, 0) * 1deg)) rotateY(calc(var(--tilt-y, 0) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
 }

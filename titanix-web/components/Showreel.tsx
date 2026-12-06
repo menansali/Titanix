@@ -5,20 +5,25 @@ import Image from 'next/image';
 import { Link } from 'next-view-transitions';
 import { ArrowRight } from 'lucide-react';
 import { PROJECTS } from '@/lib/data';
+import { SCREENS } from '@/lib/screens';
+import IPhone from './ui/IPhone';
+import PhoneScreens from './ui/PhoneScreens';
 
-// iOS apps with screenshots, in portfolio order.
-const APPS = PROJECTS.filter((p) => p.screenshots?.length && p.caseStudy);
+// Case studies with real in-app screens, in portfolio order.
+const APPS = PROJECTS.filter((p) => p.caseStudy && SCREENS[p.slug]);
 
 const EASE = 'ease-[cubic-bezier(.19,1,.22,1)]';
 
 /**
- * One full-height step per app on the left; on wide screens a flat phone
- * stays pinned on the right and crossfades to the screenshot of whichever
- * step spans the middle of the viewport. Under 900px the stage is dropped
- * and each step carries its own screenshot.
+ * One full-height step per app on the left; on wide screens an iPhone stays
+ * pinned on the right and switches to the app whose step spans the middle of
+ * the viewport. The active app's recording plays, or its screens step past.
+ * The phone leans a few degrees toward the cursor. Under 900px the stage is
+ * dropped and each step carries its own phone.
  */
 export default function Showreel() {
   const stepsRef = useRef<(HTMLElement | null)[]>([]);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
 
@@ -41,12 +46,41 @@ export default function Showreel() {
     return () => io.disconnect();
   }, []);
 
+  // Tilt toward the cursor, eased; only with a mouse and motion allowed.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      stage.style.setProperty('--tilt-x', x.toFixed(3));
+      stage.style.setProperty('--tilt-y', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.01 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      tx = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * -7;
+      ty = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 10;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section id="showreel" aria-label="Our apps" className="relative">
       <div className="mx-auto grid w-full max-w-[80rem] grid-cols-1 gap-[4vw] px-5 sm:px-8 s9:grid-cols-2">
         <div>
           {APPS.map((a, i) => {
             const name = a.title.split(':')[0];
+            const s = SCREENS[a.slug];
             return (
               <article
                 key={a.slug}
@@ -66,14 +100,9 @@ export default function Showreel() {
                 <p className="max-w-[22ch] text-[clamp(20px,1.8vw,26px)] font-light leading-[1.3] tracking-[-0.02em]">
                   {a.caseStudy!.tagline}
                 </p>
-                <Image
-                  src={a.screenshots![0]}
-                  alt={`${name} screenshot`}
-                  width={645}
-                  height={1398}
-                  sizes="240px"
-                  className="mt-2.5 block h-auto w-[min(240px,62vw)] rounded-[28px] s9:hidden"
-                />
+                <IPhone className="mt-4 w-[min(220px,58vw)] s9:hidden">
+                  <PhoneScreens screens={s.screens} reel={s.reel} label={`${name} on iPhone`} sizes="220px" />
+                </IPhone>
                 <Link href={`/work/${a.slug}`} className="link-quiet self-start">
                   Read the case study <ArrowRight size={16} aria-hidden="true" />
                 </Link>
@@ -84,27 +113,31 @@ export default function Showreel() {
 
         {/* Stage: the phone stays put while the steps scroll past. */}
         <div className="sticky top-0 hidden h-[100svh] items-center justify-center s9:flex" aria-hidden="true">
-          <div
-            className="relative rounded-[52px] bg-[#1b1b19] p-[11px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]"
-            style={{ height: 'min(72svh, 640px)', aspectRatio: '645 / 1398' }}
-          >
-            <div className="relative h-full w-full overflow-hidden rounded-[42px] bg-black">
-              {APPS.map((a, i) => (
-                <Image
-                  key={a.slug}
-                  src={a.screenshots![0]}
-                  alt=""
-                  fill
-                  sizes="300px"
-                  priority={i === 0}
-                  className={`object-cover transition-[opacity,transform] duration-[1000ms,1400ms] ${EASE} motion-reduce:transition-none ${
-                    i === active ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0'
-                  }`}
-                />
-              ))}
-            </div>
+          <div ref={stageRef} className="iphone-stage">
+            <IPhone style={{ height: 'min(74svh, 680px)' }}>
+              {APPS.map((a, i) => {
+                const s = SCREENS[a.slug];
+                return (
+                  <div
+                    key={a.slug}
+                    className={`absolute inset-0 transition-[opacity,transform] duration-[900ms,1300ms] ${EASE} motion-reduce:transition-none ${
+                      i === active ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
+                    }`}
+                  >
+                    <PhoneScreens
+                      screens={s.screens}
+                      reel={s.reel}
+                      label=""
+                      playing={i === active}
+                      priority={i === 0}
+                      sizes="340px"
+                    />
+                  </div>
+                );
+              })}
+            </IPhone>
           </div>
-          <div className="absolute bottom-12 left-1/2 flex -translate-x-1/2 gap-2">
+          <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 gap-2">
             {APPS.map((a, i) => (
               <i
                 key={a.slug}

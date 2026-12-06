@@ -39,8 +39,7 @@ export default function Footer() {
         <div aria-hidden="true" className="relative isolate mb-10 overflow-hidden rounded-[36px] bg-[#2a2926]">
           <LiquidCanvas tint="#E6E3DC" strength={1.7} t0={7} />
           <div
-            className="relative select-none bg-[#0B0B0A] pb-[3.2vw] pt-[4vw] text-center text-[19.2vw] font-semibold leading-[0.8] tracking-[-0.065em] text-white mix-blend-multiply"
-            style={{ fontVariationSettings: '"wdth" 112' }}
+            className="relative select-none bg-[#0B0B0A] pb-[3.2vw] pt-[4vw] text-center text-[min(22.6vw,330px)] font-semibold leading-[0.8] tracking-[-0.065em] text-white mix-blend-multiply pr-[0.065em]"
           >
             TITANIX
           </div>

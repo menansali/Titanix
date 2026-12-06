@@ -4,9 +4,10 @@ import { ImageResponse } from 'next/og';
 import { MARK_SHAPES } from '@/components/Logo';
 
 /*
- * Shared social-share card: the contour field (a still frame of SignalField,
- * rendered to terrain.jpg), wide Archivo type, optional app icon.
- * Fonts are static TTF instances because Satori can't read variable fonts.
+ * Shared social-share card: a still of the liquid field (liquid.jpg, rendered
+ * from components/motion/liquid.ts at 1200×630), light Archivo type in
+ * sentence case, optional app icon. Monochrome; yellow only in the logo mark.
+ * Fonts are static WOFF instances because Satori can't read variable fonts.
  */
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -24,15 +25,14 @@ interface Card {
 }
 
 export async function renderCard({ kicker, title, subtitle, icon }: Card) {
-  const [wide, text, mono, terrain, iconUrl] = await Promise.all([
-    file('ArchivoExpanded-ExtraBold.ttf'),
-    file('Archivo-Medium.ttf'),
-    file('JetBrainsMono-Medium.ttf'),
-    dataUrl(join(dir, 'terrain.jpg'), 'image/jpeg'),
+  const [light, regular, field, iconUrl] = await Promise.all([
+    file('Archivo-Light.woff'),
+    file('Archivo-Regular.woff'),
+    dataUrl(join(dir, 'liquid.jpg'), 'image/jpeg'),
     icon ? dataUrl(join(process.cwd(), 'public', icon), 'image/png') : Promise.resolve(null),
   ]);
 
-  const size = title.length > 22 ? 64 : title.length > 14 ? 84 : 112;
+  const size = title.length > 26 ? 72 : title.length > 14 ? 88 : 112;
 
   return new ImageResponse(
     (
@@ -44,10 +44,10 @@ export async function renderCard({ kicker, title, subtitle, icon }: Card) {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '56px 64px',
-          backgroundColor: '#0A0A08',
-          backgroundImage: `url(${terrain})`,
+          backgroundColor: '#0B0B0A',
+          backgroundImage: `url(${field})`,
           backgroundSize: '1200px 630px',
-          color: '#FAFAF5',
+          color: '#F2F1EC',
           fontFamily: 'Archivo',
         }}
       >
@@ -58,9 +58,9 @@ export async function renderCard({ kicker, title, subtitle, icon }: Card) {
                 <polygon key={i} points={s.points} fill={s.fill} />
               ))}
             </svg>
-            <span style={{ fontSize: 30, letterSpacing: -0.5 }}>Titanix</span>
+            <span style={{ fontSize: 32, letterSpacing: -0.8 }}>Titanix</span>
           </div>
-          <span style={{ fontFamily: 'Mono', fontSize: 18, letterSpacing: 3, color: '#A8A89E', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: 24, color: 'rgba(242,241,236,0.62)' }}>
             {kicker}
           </span>
         </div>
@@ -73,35 +73,31 @@ export async function renderCard({ kicker, title, subtitle, icon }: Card) {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Wide',
+              fontWeight: 300,
               fontSize: size,
-              lineHeight: 0.92,
-              letterSpacing: -2,
-              textTransform: 'uppercase',
-              maxWidth: 1060,
+              lineHeight: 1.02,
+              letterSpacing: size * -0.04,
+              maxWidth: 1000,
             }}
           >
-            {/* A separate yellow full stop only sits right on one-line titles. */}
-            {size === 112 ? title : `${title}.`}
-            {size === 112 && <span style={{ color: '#EFE200' }}>.</span>}
+            {title}
           </div>
           {subtitle && (
-            <div style={{ marginTop: 26, fontSize: 32, color: '#A8A89E', maxWidth: 900, lineHeight: 1.3 }}>{subtitle}</div>
+            <div style={{ marginTop: 28, fontSize: 30, fontWeight: 300, color: 'rgba(242,241,236,0.62)', maxWidth: 860, lineHeight: 1.32, letterSpacing: -0.4 }}>{subtitle}</div>
           )}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Mono', fontSize: 18, color: '#6E6E64', letterSpacing: 2 }}>
-          <span>WWW.TITANIX.DEV</span>
-          <span style={{ color: '#EFE200' }}>iOS · SAAS · IOT</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22, color: 'rgba(242,241,236,0.45)' }}>
+          <span>titanix.dev</span>
+          <span>iOS product studio</span>
         </div>
       </div>
     ),
     {
       ...OG_SIZE,
       fonts: [
-        { name: 'Wide', data: wide, weight: 800, style: 'normal' },
-        { name: 'Archivo', data: text, weight: 500, style: 'normal' },
-        { name: 'Mono', data: mono, weight: 500, style: 'normal' },
+        { name: 'Archivo', data: light, weight: 300, style: 'normal' },
+        { name: 'Archivo', data: regular, weight: 400, style: 'normal' },
       ],
     },
   );

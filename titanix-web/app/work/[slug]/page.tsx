@@ -9,6 +9,9 @@ import TrackedLink from '@/components/ui/TrackedLink';
 import Reveal from '@/components/motion/Reveal';
 import BuildStory from '@/components/case/BuildStory';
 import ScreenVideo from '@/components/case/ScreenVideo';
+import IPhone from '@/components/ui/IPhone';
+import PhoneScreens from '@/components/ui/PhoneScreens';
+import { SCREENS } from '@/lib/screens';
 import MobileCTA from '@/components/MobileCTA';
 import { getApps, getRatings } from '@/lib/appstore';
 import { PROJECTS } from '@/lib/data';
@@ -50,6 +53,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   const p = getProject((await params).slug);
   if (!p || !p.caseStudy) notFound();
   const cs = p.caseStudy;
+  const screens = SCREENS[p.slug];
 
   const i = CASE_STUDIES.indexOf(p);
   const next = CASE_STUDIES[(i + 1) % CASE_STUDIES.length];
@@ -106,9 +110,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             <Link href="/#work" className="inline-flex items-center gap-1.5 text-sm text-titanix-muted transition-colors hover:text-titanix-text">
               <ArrowLeft size={15} /> Index
             </Link>
-            <span className="tabular text-sm text-titanix-faint">
-              TX-{String(p.id).padStart(2, '0')} · {p.year}
-            </span>
+            <span className="tabular text-sm text-titanix-faint">{p.year}</span>
           </div>
 
           <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
@@ -172,7 +174,17 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               </dl>
             </div>
 
-            {p.video ? (
+            {screens ? (
+              <IPhone className="mx-auto w-[min(19rem,72vw)]">
+                <PhoneScreens
+                  screens={screens.screens}
+                  reel={screens.reel}
+                  label={`${p.title} running on iPhone`}
+                  priority
+                  sizes="19rem"
+                />
+              </IPhone>
+            ) : p.video ? (
               <div className="relative mx-auto aspect-[1290/2796] w-full max-w-[19rem] overflow-hidden rounded-[2rem] bg-titanix-deep">
                 <ScreenVideo src={p.video} poster={p.screenshots?.[0]} label={`${p.title} running on iPhone`} />
               </div>
@@ -202,7 +214,27 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        {/* 01 Problem */}
+        {/* Result first: where the app is now, in numbers. */}
+        <section className="section !pt-0" aria-labelledby="result">
+          <div className="border-t border-titanix-border pt-6">
+            <p id="result" className="label">
+              Where it is now
+            </p>
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+              {result.map(([k, v]) => (
+                <div key={k} className="border-l border-titanix-border pl-4">
+                  <dt className="text-sm text-titanix-faint">{k}</dt>
+                  <dd className="tabular mt-2 text-2xl font-light tracking-[-0.03em] sm:text-[44px] sm:leading-[1.05]">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {live && (
+              <p className="mt-8 text-sm text-titanix-faint">Version, date and ratings are read live from the App Store.</p>
+            )}
+          </div>
+        </section>
+
+        {/* The problem */}
         <section className="section !pt-0" aria-labelledby="problem">
           <div className="grid gap-8 border-t border-titanix-border pt-6 lg:grid-cols-[14rem_1fr]">
             <p id="problem" className="label">
@@ -214,38 +246,18 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        {/* 02 What we built */}
+        {/* What we built */}
         <section className="section !pt-0" aria-labelledby="built">
           <p id="built" className="label mb-8">
             What we built
           </p>
-          <BuildStory title={p.title} built={cs.built} screenshots={p.screenshots} />
-        </section>
-
-        {/* 03 Result */}
-        <section className="section !pt-0" aria-labelledby="result">
-          <div className="border-t border-titanix-border pt-6">
-            <p id="result" className="label">
-              Where it is now
-            </p>
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-              {result.map(([k, v]) => (
-                <div key={k} className="border-l border-titanix-border pl-4">
-                  <dt className="text-sm text-titanix-faint">{k}</dt>
-                  <dd className="display tabular mt-2 text-2xl sm:text-4xl">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            {live && (
-              <p className="mt-8 text-sm text-titanix-faint">Version, date and ratings are read live from the App Store.</p>
-            )}
-          </div>
+          <BuildStory title={p.title} built={cs.built} screens={screens?.screens} screenshots={p.screenshots} />
         </section>
 
         {/* Screenshots */}
         {p.screenshots && (
           <section className="section !pt-0" aria-label={`${p.title} screenshots`}>
-            <p className="label border-t border-titanix-border pt-4">Screens</p>
+            <p className="label border-t border-titanix-border pt-4">On the App Store</p>
             <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8">
               {p.screenshots.map((src, n) => (
                 <div

@@ -43,7 +43,9 @@ export default function SignalField() {
     if (!canvas) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
-    const liquid = createLiquid(canvas, { tint: TINT, strength: strengthNow(), quality: 0.45, autoLight: !fine, still: reduced });
+    // Phones and tablets draw at a lower resolution; the field is soft anyway.
+    const quality = fine && window.innerWidth >= 900 ? 0.45 : 0.3;
+    const liquid = createLiquid(canvas, { tint: TINT, strength: strengthNow(), quality, autoLight: !fine, still: reduced });
     if (!liquid) return;
 
     let raf = 0;
@@ -67,8 +69,13 @@ export default function SignalField() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
+    // The field moves slowly: full rate over the hero, every other frame
+    // once it is dimmed behind content, and always on touch devices.
+    let frame = 0;
     const loop = (t: number) => {
-      liquid.draw(t);
+      frame++;
+      const half = !fine || window.scrollY > window.innerHeight * 0.8;
+      if (!half || frame % 2 === 0) liquid.draw(t);
       raf = requestAnimationFrame(loop);
     };
     const onVis = () => {

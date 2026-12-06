@@ -13,10 +13,9 @@ import Cursor from '@/components/motion/Cursor';
 import CommandPalette, { type PaletteItem } from '@/components/CommandPalette';
 import './globals.css';
 
-// One variable family for display and text; display type uses the wide axis (`.wide`).
+// One family for display and text, at normal width (no `wdth` axis: it doubled the font file).
 const archivo = Archivo({
   subsets: ['latin'],
-  axes: ['wdth'],
   variable: '--font-archivo',
   display: 'swap',
 });
@@ -25,6 +24,8 @@ const mono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  // Only code blocks in notes use it; don't hold the first paint for it.
+  preload: false,
 });
 
 const SITE_TITLE = 'Titanix — iOS product studio: our apps, your launch';

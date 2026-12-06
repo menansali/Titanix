@@ -355,6 +355,12 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/**
+ * The designer, shown next to the founder in the Studio section once a name
+ * and photo (under /public/team/) are set. Nothing renders while it is null.
+ */
+export const DESIGNER: { name: string; role: string; photo: string; linkedin?: string } | null = null;
+
 export const FOUNDER = {
   name: 'Menan Sali',
   role: 'Co-founder',
@@ -444,11 +450,28 @@ export interface Offer {
   includes: string[];
   /** The promise attached to the offer, if any. */
   promise?: string;
+  /** Starting price shown on the tile, e.g. '€1,900'. Leave unset to show none. */
+  from?: string;
   /** cal.com URLs open the booking modal; site paths are normal links. */
   cta: { label: string; href: string };
   /** Secondary action. */
   alt?: { label: string; href: string };
 }
+
+/**
+ * One real rescue, shown under the offers. Leave null until there is a real
+ * case with the client's permission; nothing renders while it is null.
+ */
+export const RESCUE_CASE: {
+  /** e.g. 'A habit tracker built with Lovable' */
+  app: string;
+  /** e.g. 'Rejected under 4.2 (minimum functionality)' */
+  before: string;
+  /** e.g. 'Approved 9 days later, subscriptions live' */
+  after: string;
+  /** One or two sentences on what changed. */
+  what: string;
+} | null = null;
 
 export const OFFERS: Offer[] = [
   {
