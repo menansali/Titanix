@@ -1,18 +1,17 @@
-# Titanix — Web
+# Titanix Studio — Web
 
-The Titanix website, live at https://www.titanix.dev. A product studio positioned around three pillars:
-**iOS Apps · SaaS Platforms · IoT Systems**.
+The Titanix Studio website, live at https://www.titanix.dev. A two-person studio (a designer and a developer) that designs and builds iOS apps and websites; its own App Store apps and live sites are the proof.
 
 ## Brand
 
-- **Palette:** logo yellow on near-black (`#0A0A08`, `#EFE200`)
-- **Aesthetic:** "signal over terrain": a live WebGL contour map behind the site with the cursor as a transmitter, wide display type, hairline rules, mono labels, yellow as a marking colour (see CLAUDE.md → Styling & motion)
+- **Palette:** light warm-grey canvas `#F2F2EF`, ink `#0E0E0D`; colour comes only from the work. Yellow `#EFE200` only in the logo mark.
+- **Aesthetic:** "Gallery": a tilted 3D wall of real work in the hero, media cards, one dark band (see CLAUDE.md → Styling & motion)
 - **Logo:** `components/Logo.tsx`
-- **Type:** Archivo (wide cut for display, normal for text) · JetBrains Mono (labels)
+- **Type:** Inter (text) · Inter Tight (display)
 
 ## Stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · GSAP (ScrollTrigger, SplitText, ScrambleText) · Lenis · raw WebGL2 · lucide-react · Vercel Analytics · next-view-transitions
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · Motion · GSAP (inner pages) · Lenis · lucide-react · Vercel Analytics · next-view-transitions
 
 ## Commands
 
