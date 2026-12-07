@@ -577,8 +577,8 @@ export const CONTACT = {
   email: 'contact@titanix.dev',
   whatsapp: '+372 5395 1655',
   whatsappUrl: 'https://wa.me/37253951655',
-  instagram: '@titanixdev',
-  instagramUrl: 'https://instagram.com/titanixdev',
+  instagram: '@titanix.studio',
+  instagramUrl: 'https://instagram.com/titanix.studio',
   linkedinUrl: 'https://www.linkedin.com/in/menansali/',
   githubUrl: 'https://github.com/menansali',
   /** Cal.com intro-call slots. An empty list hides the "Book a call" card. */
