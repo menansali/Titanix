@@ -15,27 +15,27 @@ const config: Config = {
         s9: '900px',
       },
       colors: {
-        // Titanix brand — logo yellow + white on near-black
+        // Gallery redesign (2026-12): a light canvas, colour only from the work.
+        // Values are CSS variables (see globals.css) so `.band-dark` can flip a
+        // block to ink without new classes. Token names are kept from the old
+        // dark design: `void` is the canvas, `text`/`yellow` the ink.
         titanix: {
-          // Monochrome since the 2026-12 redesign. `yellow` is kept as a token name
-          // for older markup but now resolves to ink; the real brand yellow lives
-          // only in the logo mark (`logo`).
-          void: '#0B0B0A',   // canvas
-          deep: '#141412',    // tiles
-          border: 'rgba(255, 255, 255, 0.09)', // hairlines
-          yellow: '#F2F1EC',
-          gold: '#D8D6CF',
-          glow: '#FFFFFF',
+          void: 'rgb(var(--c-bg) / <alpha-value>)',
+          deep: 'rgb(var(--c-tile) / <alpha-value>)',
+          border: 'rgb(var(--c-ink) / var(--hair))',
+          yellow: 'rgb(var(--c-ink) / <alpha-value>)',
+          gold: 'rgb(var(--c-ink) / <alpha-value>)',
+          glow: 'rgb(var(--c-ink) / <alpha-value>)',
           logo: '#EFE200',
-          text: '#F2F1EC',
-          muted: '#9C9B97', // ink at .62 on the canvas
-          faint: '#76756F', // ink at ~.45
-          light: '#ECEBE4', // the one light tile
+          text: 'rgb(var(--c-ink) / <alpha-value>)',
+          muted: 'rgb(var(--c-muted) / <alpha-value>)',
+          faint: 'rgb(var(--c-faint) / <alpha-value>)',
+          light: 'rgb(var(--c-ink) / <alpha-value>)', // the one inverted tile,
         },
       },
       fontFamily: {
-        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-tight)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
     },

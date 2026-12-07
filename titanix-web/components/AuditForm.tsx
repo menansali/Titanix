@@ -109,7 +109,7 @@ export default function AuditForm({ kind = 'audit' }: { kind?: OrderKind }) {
           {ORDER_KINDS[kind].options.map((o, i) => (
             <label key={o} className="cursor-pointer">
               <input type="radio" name="access" value={o} required={i === 0} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-titanix-border px-4 py-2 text-sm text-titanix-muted transition-colors hover:border-white/40 peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:font-medium peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text">
+              <span className="inline-block rounded-full border border-titanix-border px-4 py-2 text-sm text-titanix-muted transition-colors hover:border-titanix-text/40 peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:font-medium peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text">
                 {o}
               </span>
             </label>

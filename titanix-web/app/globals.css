@@ -3,6 +3,27 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  /* Gallery palette as RGB triplets, used by the Tailwind tokens. */
+  --c-bg: 242 242 239;      /* #F2F2EF canvas */
+  --c-tile: 230 230 225;    /* #E6E6E1 media placeholders, tiles */
+  --c-ink: 14 14 13;        /* #0E0E0D */
+  --c-muted: 94 94 89;      /* #5E5E59 */
+  --c-faint: 138 137 131;   /* #8A8983 */
+  --hair: 0.12;
+}
+
+/* A block that turns to ink: every token inside flips, so shared components
+   (forms, buttons, links) work on it unchanged. */
+.band-dark {
+  --c-bg: 14 14 13;
+  --c-tile: 28 28 26;
+  --c-ink: 242 242 239;
+  --c-muted: 160 159 153;
+  --c-faint: 116 115 110;
+  --hair: 0.14;
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
   color-scheme: dark;
 }
 
@@ -24,8 +45,8 @@ html.lenis body {
 }
 
 body {
-  background-color: #0B0B0A;
-  color: #F2F1EC;
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
   overflow-x: hidden;
 }
 
@@ -39,8 +60,8 @@ h1, h2, h3 {
 
 /* Custom selection */
 ::selection {
-  background: #F2F1EC;
-  color: #0B0B0A;
+  background: #0E0E0D;
+  color: #F2F2EF;
 }
 
 /* Scrollbar */
@@ -48,11 +69,12 @@ h1, h2, h3 {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0A;
+  background: #F2F2EF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a26;
-  border: 2px solid #0B0B0A;
+  background: #c9c9c3;
+  border: 2px solid #F2F2EF;
+  border-radius: 10px;
 }
 
 /* Text waiting for its SplitText reveal stays hidden so it never flashes. */
@@ -99,19 +121,19 @@ h1, h2, h3 {
 }
 
 @layer utilities {
-  /* Legacy display class from the wide-type design. Since the 2026-12 redesign
-     display type is Archivo at normal width, weight 300, sentence case, so
-     `.wide` only sets that look. New markup should use `.display` instead. */
+  /* Display type: Inter Tight, medium, tight tracking, sentence case.
+     `.wide` is a legacy alias. */
   .wide,
   .display {
-    font-weight: 300 !important;
+    font-family: var(--font-tight), var(--font-inter), system-ui, sans-serif;
+    font-weight: 500 !important;
     text-transform: none !important;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--stroke, #F2F1EC);
+    -webkit-text-stroke: 1.5px var(--stroke, currentColor);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -120,7 +142,7 @@ h1, h2, h3 {
 
 @layer components {
   .section {
-    @apply relative mx-auto w-full max-w-[80rem] px-5 py-24 sm:px-8 md:py-32 lg:py-44;
+    @apply relative mx-auto w-full max-w-[90rem] px-5 py-24 sm:px-8 md:py-32 lg:py-40;
   }
 
   /* Small quiet caption above a block (sentence case, no mono, no tracking). */
@@ -132,7 +154,7 @@ h1, h2, h3 {
   .btn-primary {
     @apply inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full
            bg-titanix-text px-6 text-base font-medium tracking-[-0.01em] text-titanix-void
-           hover:bg-white focus-visible:outline-none focus-visible:ring-2
+           hover:bg-titanix-text/85 focus-visible:outline-none focus-visible:ring-2
            focus-visible:ring-titanix-text focus-visible:ring-offset-2
            focus-visible:ring-offset-titanix-void;
     transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
@@ -140,7 +162,7 @@ h1, h2, h3 {
 
   .btn-ghost {
     @apply inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full border
-           border-white/[0.28] px-6 text-base font-medium tracking-[-0.01em] text-titanix-text
+           border-titanix-text/25 px-6 text-base font-medium tracking-[-0.01em] text-titanix-text
            hover:bg-titanix-text hover:text-titanix-void;
     transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
   }
@@ -211,7 +233,7 @@ h1, h2, h3 {
   to { mask-position: 0 100%; -webkit-mask-position: 0 100%; }
 }
 @keyframes vt-sink {
-  to { transform: translateY(-6%) scale(0.98); filter: brightness(0.35); }
+  to { transform: translateY(-6%) scale(0.98); filter: brightness(0.92); }
 }
 ::view-transition-old(root) {
   animation: vt-sink 0.8s cubic-bezier(0.7, 0, 0.2, 1) both;
@@ -241,9 +263,9 @@ body {
 }
 
 /* On the yellow band the selection colours swap, or selected text disappears. */
-.on-yellow ::selection {
-  background: #0B0B0A;
-  color: #F2F1EC;
+.band-dark ::selection {
+  background: #F2F2EF;
+  color: #0E0E0D;
 }
 
 /* ── iPhone frame (components/ui/IPhone.tsx). Units are cqw of the phone's
@@ -350,7 +372,7 @@ body {
   background: linear-gradient(90deg, #1a1a1c, #3b3b3f);
 }
 
-/* Stage tilt: the phone leans toward the cursor (set by Showreel). */
+/* Stage tilt: the phone leans toward the cursor. */
 .iphone-stage {
   perspective: 1600px;
 }
@@ -358,4 +380,62 @@ body {
   transform: rotateX(calc(var(--tilt-x, 0) * 1deg)) rotateY(calc(var(--tilt-y, 0) * 1deg));
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+/* ── Hero wall of work (components/home/HeroPlane.tsx) ─────────────── */
+.hero-fade {
+  -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 60%, transparent 100%);
+}
+@media (min-width: 900px) {
+  .hero-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  }
+}
+.plane-stage {
+  perspective: 1800px;
+  perspective-origin: 60% 20%;
+}
+/* Motion owns `transform` here, so the plane is placed with insets. */
+.plane {
+  position: absolute;
+  left: -12%;
+  right: -22%;
+  top: -40%;
+  bottom: -60%;
+  display: flex;
+  gap: 18px;
+  transform-style: preserve-3d;
+}
+.plane-col {
+  flex: 1;
+  min-width: 0;
+  animation: plane-loop var(--dur, 80s) linear infinite;
+}
+.plane-col-down {
+  animation-direction: reverse;
+}
+/* Tiles space themselves with margin (not gap) so -50% is exactly one copy. */
+.plane-tile {
+  position: relative;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(var(--c-tile));
+  box-shadow: 0 40px 70px -40px rgba(14, 14, 13, 0.45), 0 0 0 1px rgba(14, 14, 13, 0.06);
+}
+.plane-site { aspect-ratio: 16 / 10; }
+.plane-phone {
+  aspect-ratio: 9 / 19.5;
+  width: 72%;
+  margin-inline: auto;
+  border-radius: 22px;
+}
+@keyframes plane-loop {
+  to { transform: translate3d(0, -50%, 0); }
+}
+.plane-stage[data-paused] .plane-col { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .plane-col { animation: none; }
 }

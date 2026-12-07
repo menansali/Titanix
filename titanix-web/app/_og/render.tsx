@@ -58,7 +58,9 @@ export async function renderCard({ kicker, title, subtitle, icon }: Card) {
                 <polygon key={i} points={s.points} fill={s.fill} />
               ))}
             </svg>
-            <span style={{ fontSize: 32, letterSpacing: -0.8 }}>Titanix</span>
+            <span style={{ fontSize: 32, letterSpacing: -0.8 }}>
+              Titanix<span style={{ color: 'rgba(242,241,236,0.62)', marginLeft: 9 }}>Studio</span>
+            </span>
           </div>
           <span style={{ fontSize: 24, color: 'rgba(242,241,236,0.62)' }}>
             {kicker}

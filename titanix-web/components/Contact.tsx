@@ -2,6 +2,7 @@ import { CONTACT } from '@/lib/data';
 import ContactForm from './ContactForm';
 import TrackedLink from './ui/TrackedLink';
 import BookingLink from './ui/BookingLink';
+import WordsUp from './home/WordsUp';
 
 // What happens after you get in touch, so nobody has to guess.
 const STEPS = [
@@ -34,11 +35,13 @@ const Diagonal = () => (
 
 export default function Contact() {
   return (
-    <section id="contact" className="section !pt-0" aria-labelledby="contact-title">
+    <section id="contact" className="scroll-mt-4 px-2 pb-2 pt-28 s6:px-3 s9:pt-40" aria-labelledby="contact-title">
+      <div className="band-dark rounded-[28px] s6:rounded-[40px]">
+      <div className="mx-auto w-full max-w-[90rem] px-5 py-20 sm:px-8 s9:py-28">
       <div className="grid grid-cols-1 items-end gap-[6vw] s9:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div>
           <h2 id="contact-title" className="display text-[clamp(44px,6.4vw,96px)]">
-            Tell us what you want to build.
+            <WordsUp text="Have an app or a site in mind?" />
           </h2>
           <ol className="mt-11 border-t border-titanix-border">
             {STEPS.map((s, i) => (
@@ -59,7 +62,7 @@ export default function Contact() {
                   href={b.url}
                   slot={b.label}
                   data-cursor="Book"
-                  className="group flex items-center justify-between gap-4 rounded-[20px] bg-titanix-deep px-6 py-[22px] transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:bg-[#1f1f1c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-titanix-text"
+                  className="group flex items-center justify-between gap-4 rounded-[20px] bg-titanix-deep px-6 py-[22px] transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:bg-titanix-text/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-titanix-text"
                 >
                   <span>
                     <strong className="block text-[22px] font-normal tracking-[-0.02em]">{b.label}</strong>
@@ -107,6 +110,8 @@ export default function Contact() {
           </p>
         </div>
         <ContactForm />
+      </div>
+      </div>
       </div>
     </section>
   );

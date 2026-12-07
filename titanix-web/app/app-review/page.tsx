@@ -35,7 +35,7 @@ export default function GuidesPage() {
               <span className="display block text-3xl">Not submitted yet?</span>
               <span className="mt-2 block text-titanix-void/70">Answer {RISK_QUESTIONS.length} yes-or-no questions and see which guidelines your app is likely to trip. Nothing you answer leaves your browser.</span>
             </span>
-            <span className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-[#333] self-start sm:self-auto">
+            <span className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-titanix-void/85 self-start sm:self-auto">
               Check my app <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </span>
           </Link>

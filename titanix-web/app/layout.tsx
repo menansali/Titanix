@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ViewTransitions } from 'next-view-transitions';
@@ -8,15 +8,19 @@ import { GUIDES } from '@/lib/guides';
 import { NOTES } from '@/lib/notes';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
 import SmoothScroll from '@/components/motion/SmoothScroll';
-import SignalField from '@/components/motion/SignalField';
 import Cursor from '@/components/motion/Cursor';
 import CommandPalette, { type PaletteItem } from '@/components/CommandPalette';
 import './globals.css';
 
-// One family for display and text, at normal width (no `wdth` axis: it doubled the font file).
-const archivo = Archivo({
+// Inter for text, Inter Tight (medium, tight tracking) for display type.
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-archivo',
+  variable: '--font-inter',
+  display: 'swap',
+});
+const tight = Inter_Tight({
+  subsets: ['latin'],
+  variable: '--font-tight',
   display: 'swap',
 });
 
@@ -28,21 +32,21 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
-const SITE_TITLE = 'Titanix — iOS product studio: our apps, your launch';
+const SITE_TITLE = 'Titanix Studio: iOS apps and websites, designed and built';
 const SITE_DESCRIPTION =
-  'Titanix is a two-person iOS studio with five apps of its own on the App Store. We take yours, from an idea or a stuck AI-built app, through App Review to a paying product.';
+  'Titanix Studio is a designer and a developer. We design and build iOS apps and websites: five apps of our own on the App Store, websites and web apps for businesses, and yours, from an idea or a stuck AI-built app to a live, paying product.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: '%s — Titanix',
+    template: '%s — Titanix Studio',
   },
   description: SITE_DESCRIPTION,
   keywords: [
     'iOS app studio', 'App Store rejection', 'App Review help', 'AI-built app to App Store',
     'Lovable app App Store', 'Rork app App Store', 'Swift', 'SwiftUI', 'product studio',
-    'IoT companion app', 'LoRa', 'embedded firmware', 'Titanix',
+    'IoT companion app', 'LoRa', 'embedded firmware', 'web design studio', 'website development', 'Titanix', 'Titanix Studio',
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -83,7 +87,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0B0B0A',
+  themeColor: '#F2F2EF',
 };
 
 // Structured data for search engines and AI answer engines (SEO + GEO).
@@ -94,7 +98,7 @@ const structuredData = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: 'Titanix Development',
+      alternateName: ['Titanix', 'Titanix Development'],
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
@@ -156,7 +160,7 @@ const structuredData = {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#portfolio`,
-      name: 'Titanix portfolio',
+      name: 'Titanix Studio portfolio',
       itemListElement: PROJECTS.filter((p) => p.status === 'Shipped').map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -205,7 +209,7 @@ const paletteItems: PaletteItem[] = [
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransitions>
-      <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
+      <html lang="en" className={`${inter.variable} ${tight.variable} ${mono.variable}`}>
         <body className="font-sans antialiased">
           <script
             type="application/ld+json"
@@ -214,8 +218,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <noscript>
             <style>{'[data-reveal]{visibility:visible}'}</style>
           </noscript>
-          <SignalField />
-          <div className="relative z-10">{children}</div>
+          <div className="relative">{children}</div>
           <Cursor />
           <CommandPalette items={paletteItems} />
           <SmoothScroll />

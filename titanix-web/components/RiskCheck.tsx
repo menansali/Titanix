@@ -54,7 +54,7 @@ export default function RiskCheck({
                     onChange={() => setAnswers((s) => ({ ...s, [q.id]: a }))}
                     className="peer sr-only"
                   />
-                  <span className="inline-block min-w-[3.5rem] rounded-full border border-titanix-border px-4 py-2 text-center text-sm capitalize text-titanix-muted transition-colors hover:border-white/40 peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:font-medium peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text">
+                  <span className="inline-block min-w-[3.5rem] rounded-full border border-titanix-border px-4 py-2 text-center text-sm capitalize text-titanix-muted transition-colors hover:border-titanix-text/40 peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:font-medium peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text">
                     {a}
                   </span>
                 </label>
@@ -115,7 +115,7 @@ export default function RiskCheck({
                 : 'This check only covers the usual suspects. The audit reads the app itself and gives you a READY / NOT READY report in 48 hours.'}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/ship#rescue-form" className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-titanix-void px-5 text-[15px] font-medium text-titanix-text transition-colors hover:bg-[#333]">
+              <Link href="/ship#rescue-form" className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-titanix-void px-5 text-[15px] font-medium text-titanix-text transition-colors hover:bg-titanix-void/85">
                 Rescue my app <ArrowRight size={15} />
               </Link>
               <Link href="/ship#order" className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-titanix-void/20 px-5 text-[15px] font-medium transition-colors hover:border-titanix-void">

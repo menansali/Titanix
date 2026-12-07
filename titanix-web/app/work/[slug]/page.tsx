@@ -12,7 +12,7 @@ import ScreenVideo from '@/components/case/ScreenVideo';
 import IPhone from '@/components/ui/IPhone';
 import PhoneScreens from '@/components/ui/PhoneScreens';
 import { SCREENS } from '@/lib/screens';
-import MobileCTA from '@/components/MobileCTA';
+import Dock from '@/components/Dock';
 import { getApps, getRatings } from '@/lib/appstore';
 import { PROJECTS } from '@/lib/data';
 import { SITE_URL } from '@/lib/site';
@@ -88,7 +88,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Titanix', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Titanix Studio', item: SITE_URL },
           { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/#work` },
           { '@type': 'ListItem', position: 3, name: p.title, item: `${SITE_URL}/work/${p.slug}` },
         ],
@@ -293,7 +293,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </section>
       </main>
       <Footer />
-      <MobileCTA />
+      <Dock />
     </>
   );
 }

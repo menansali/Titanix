@@ -87,7 +87,7 @@ export default async function GuidePage({ params }: { params: Params }) {
           </header>
 
           <div className="mx-auto mt-12 max-w-3xl space-y-12 text-lg leading-relaxed text-titanix-muted">
-            <figure className="border-l border-white/[0.28] pl-5">
+            <figure className="border-l border-titanix-text/25 pl-5">
               <blockquote className="text-titanix-text">“{g.quote}”</blockquote>
               <figcaption className="mt-2 text-sm text-titanix-faint">
                 App Review Guidelines, {g.code} {g.name}
@@ -130,7 +130,7 @@ export default async function GuidePage({ params }: { params: Params }) {
                 READY report with the exact fixes within 48 hours.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/ship#order" className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-[#333]">
+                <Link href="/ship#order" className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-titanix-void/85">
                   Order the audit <ArrowRight size={16} />
                 </Link>
                 <Link href="/ship#rescue" className="inline-flex h-[52px] items-center gap-2.5 whitespace-nowrap rounded-full border border-titanix-void/20 px-6 font-medium transition-colors hover:border-titanix-void">

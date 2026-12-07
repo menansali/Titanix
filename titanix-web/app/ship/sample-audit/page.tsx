@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const TONE: Record<Verdict, string> = {
   PASS: 'border-titanix-border text-titanix-muted',
-  WARN: 'border-white/[0.28] text-titanix-text',
+  WARN: 'border-titanix-text/25 text-titanix-text',
   FAIL: 'border-titanix-text bg-titanix-text text-titanix-void',
   'N/A': 'border-titanix-border text-titanix-faint',
 };
@@ -100,7 +100,7 @@ export default function SampleAuditPage() {
             <div className="rounded-[28px] bg-titanix-light p-6 text-titanix-void sm:p-8">
               <p className="display text-3xl">Want this for your app?</p>
               <p className="mt-3 text-titanix-void/70">Same checks, your app, a report like this one within 48 hours.</p>
-              <Link href="/ship#order" className="mt-6 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-[#333]">
+              <Link href="/ship#order" className="mt-6 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-titanix-void px-6 font-medium text-titanix-text transition-colors hover:bg-titanix-void/85">
                 Order the audit <ArrowRight size={16} />
               </Link>
             </div>

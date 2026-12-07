@@ -32,7 +32,8 @@ export function LogoMark({ size = 36 }: { size?: number }) {
       aria-hidden="true"
     >
       {MARK_SHAPES.map((s, i) => (
-        <polygon key={i} points={s.points} fill={s.fill} />
+        // White strokes follow the text colour, so the mark reads on light and dark.
+        <polygon key={i} points={s.points} fill={s.fill === BRAND_WHITE ? 'currentColor' : s.fill} />
       ))}
     </svg>
   );
@@ -47,7 +48,7 @@ export default function Logo({ size = 36, showWord = true, className = '' }: Log
       <ActiveMark size={size} />
       {showWord && (
         <span className="font-display text-xl font-bold tracking-tight text-titanix-text">
-          Titanix
+          Titanix <span className="font-light text-titanix-muted">Studio</span>
         </span>
       )}
     </div>

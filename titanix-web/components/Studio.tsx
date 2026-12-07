@@ -14,7 +14,7 @@ export default function Studio() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-titanix-deep">
                 <Image
                   src={m.photo}
-                  alt={`${m.name}, ${m.role.toLowerCase()} of Titanix`}
+                  alt={`${m.name}, ${m.role.toLowerCase()} of Titanix Studio`}
                   fill
                   sizes={DESIGNER ? '(min-width: 900px) 20vw, 260px' : '(min-width: 900px) 40vw, 360px'}
                   className="object-cover [filter:grayscale(1)_contrast(1.05)]"
@@ -33,8 +33,10 @@ export default function Studio() {
           </Reveal>
           <div className="mt-9 grid max-w-[58ch] gap-[22px] text-[19px] leading-[1.55] text-titanix-muted">
             <p className="text-titanix-text">
-              Titanix is two of us: a designer who draws every screen before it is built, and me writing the code. Our own apps
-              come first. They are where we try things out, and how we know what App Review will say before you submit.
+              Titanix Studio is two of us: a designer who draws every screen before it is built, and me writing the code. Our own apps
+              come first. They are where we try things out, and how we know what App Review will say before you submit. We
+              design and build websites and web apps the same way, for businesses from a car dealer in Tetovo to a cleaning
+              company in Estonia.
             </p>
             <p>
               We started in 2021 as a hardware-and-software shop: Arduino, Raspberry Pi, LoRa sensor networks, even radio

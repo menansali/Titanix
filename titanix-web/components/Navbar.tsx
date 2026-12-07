@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'next-view-transitions';
 import { LogoMark } from './Logo';
@@ -10,7 +11,8 @@ const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE));
 
 const LINKS = [
   { label: 'Work', href: '/#work' },
-  { label: 'How we ship', href: '/#offers' },
+  { label: 'Services', href: '/#offers' },
+  { label: 'How we ship', href: '/ship' },
   { label: 'Studio', href: '/#studio' },
   { label: 'Contact', href: '/#contact' },
 ];
@@ -24,23 +26,29 @@ export default function Navbar() {
     if (!/Mac|iPhone|iPad/.test(navigator.platform)) setMod('Ctrl ');
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  // Tucks away while scrolling down, comes back on the way up.
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 40);
+    setHidden(y > 240 && y > prev + 2 ? true : y < prev - 2 ? false : hidden);
+  });
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color] duration-[600ms] ease-[var(--ease)] ${
-        open ? 'bg-titanix-void' : scrolled ? 'bg-[rgba(11,11,10,.86)]' : 'bg-transparent'
+    <motion.header
+      animate={{ y: hidden && !open ? '-100%' : '0%' }}
+      transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-[600ms] ease-[var(--ease)] ${
+        open ? 'bg-titanix-void' : scrolled ? 'bg-titanix-void/85 shadow-[0_1px_0_rgb(var(--c-ink)/0.08)] backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-[76px] w-full max-w-[80rem] items-center justify-between gap-5 px-5 sm:px-8">
-        <Link href="/" aria-label="Titanix home" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-titanix-text">
+      <nav className="mx-auto flex h-[72px] w-full max-w-[90rem] items-center justify-between gap-5 px-5 sm:px-8">
+        <Link href="/" aria-label="Titanix Studio home" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-titanix-text">
           <LogoMark size={30} />
-          Titanix
+          <span>
+            Titanix <span className="font-light text-titanix-muted">Studio</span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-[30px] text-[15px] text-titanix-muted s9:flex">
@@ -65,7 +73,7 @@ export default function Navbar() {
               {mod}K
             </span>
           </button>
-          <Link href="/#contact" className="btn-ghost !h-[42px] !px-[18px] !text-[15px]">
+          <Link href="/#contact" className="btn-primary !h-[42px] !px-[18px] !text-[15px]">
             Start a project
           </Link>
         </div>
@@ -81,7 +89,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="mx-auto w-full max-w-[80rem] px-5 pb-6 sm:px-8 s9:hidden">
+        <div className="mx-auto w-full max-w-[90rem] px-5 pb-6 sm:px-8 s9:hidden">
           <ul className="border-t border-titanix-border">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -112,6 +120,6 @@ export default function Navbar() {
           </Link>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }

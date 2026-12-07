@@ -31,7 +31,7 @@ function Choice({
         {options.map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} required={i === 0} className="peer sr-only" />
-            <span className="inline-block rounded-full border border-titanix-border bg-titanix-deep px-4 py-2 text-[15px] text-titanix-muted transition-colors duration-300 hover:border-white/30 hover:text-titanix-text peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-titanix-void">
+            <span className="inline-block rounded-full border border-titanix-border bg-titanix-deep px-4 py-2 text-[15px] text-titanix-muted transition-colors duration-300 hover:border-titanix-text/30 hover:text-titanix-text peer-checked:border-titanix-text peer-checked:bg-titanix-text peer-checked:text-titanix-void peer-focus-visible:ring-2 peer-focus-visible:ring-titanix-text peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-titanix-void">
               {o}
             </span>
           </label>

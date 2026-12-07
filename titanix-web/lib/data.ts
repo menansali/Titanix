@@ -34,7 +34,7 @@ export interface Project {
   url?: string;
   /** Cover image under /public/work (4:5, from the Instagram kit). */
   cover?: string;
-  /** The app's own colour (from its icon). The Showreel lends it to the terrain. */
+  /** The app's own colour (from its icon). Tints its work card on the home page. */
   accent?: string;
   /** App Store screenshots (mzstatic CDN). */
   screenshots?: string[];
@@ -352,6 +352,87 @@ export const PROJECTS: Project[] = [
     description:
       'A long-range sensor network on LilyGO T-Beam and Arduino Nano 33 BLE nodes, tuned for low power with custom sleep cycles and a lean radio protocol.',
     tech: ['C++', 'Arduino', 'LilyGO T-Beam', 'LoRa', 'Nano 33 BLE'],
+  },
+];
+
+/**
+ * Websites and web apps we built (beyond skeniraj, which is a full project
+ * above). `shot` is a 1280px capture of the live home page under
+ * /public/sites/. A site without `url` is offline: it shows on the wall and
+ * in the index but links nowhere. Copy comes from each site's own text.
+ */
+export interface Site {
+  slug: string;
+  name: string;
+  url?: string;
+  category: string;
+  blurb: string;
+  tech: string[];
+  shot: string;
+}
+
+export const SITES: Site[] = [
+  {
+    slug: 'sade',
+    name: 'Säde Kodukoristus',
+    url: 'https://sadekodukoristus.ee',
+    category: 'Website · Home cleaning',
+    blurb: 'Home cleaning in Estonia with a price calculator, online booking and an admin for texts and prices, in Estonian, English and Russian.',
+    tech: ['Next.js', 'Neon Postgres'],
+    shot: '/sites/sade.jpg',
+  },
+  {
+    slug: 'piti-cars',
+    name: 'PITI Premium Cars',
+    url: 'https://piti-cars.vercel.app',
+    category: 'Website · Car dealer',
+    blurb: 'Used cars imported from Germany and the EU, sold in Tetovo, with leasing, trade-in and rent a car.',
+    tech: ['Next.js', 'Drizzle'],
+    shot: '/sites/piti-cars.jpg',
+  },
+  {
+    slug: 'rafi',
+    name: 'Rafi Company',
+    url: 'https://raficompany.vercel.app',
+    category: 'Website · Wheels & tyres',
+    blurb: 'Alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.',
+    tech: ['Next.js'],
+    shot: '/sites/rafi.jpg',
+  },
+  {
+    slug: 'zaharieski',
+    name: 'Zaharieski Consulting',
+    url: 'https://zaharieski-consulting.vercel.app',
+    category: 'Website · Consultancy',
+    blurb: 'A consultancy next to the court in Tetovo: valuations, expert reports, mediation and EU fund applications.',
+    tech: ['Astro'],
+    shot: '/sites/zaharieski.jpg',
+  },
+  {
+    slug: 'vivia',
+    name: 'Vivia',
+    url: 'https://viviafamily.com',
+    category: 'Web app · Care homes',
+    blurb: 'Care-home software for the medication round, the daily record and inspection paperwork, plus a voice agent that calls residents at their medication times.',
+    tech: ['React', 'Vite', 'Supabase'],
+    shot: '/sites/vivia.jpg',
+  },
+  {
+    slug: 'senin',
+    name: 'senin.mk',
+    url: 'https://senin.mk',
+    category: 'Web app · Community',
+    blurb: 'An anonymous Turkish-language dictionary for venting about exes and ghosters: nicknames, no real names, no swearing.',
+    tech: ['Next.js', 'Neon Postgres', 'AI SDK'],
+    shot: '/sites/senin.jpg',
+  },
+  {
+    slug: 'nuos-chairs',
+    name: 'Nuos Chairs',
+    category: 'Website · Event furniture',
+    blurb: 'A catalogue of chairs and tables for weddings and events, with a page for every model.',
+    tech: ['HTML', 'CSS', 'PHP'],
+    shot: '/sites/nuos.jpg',
   },
 ];
 

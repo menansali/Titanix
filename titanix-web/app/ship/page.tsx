@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'How we ship iOS apps',
   description: DESCRIPTION,
   alternates: { canonical: '/ship' },
-  openGraph: { url: `${SITE_URL}/ship`, title: 'How we ship iOS apps — Titanix', description: DESCRIPTION },
+  openGraph: { url: `${SITE_URL}/ship`, title: 'How we ship iOS apps — Titanix Studio', description: DESCRIPTION },
 };
 
 // What the pre-submission check looks at, with the App Review guideline where there is one.

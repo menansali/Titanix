@@ -8,8 +8,8 @@ import { NOTES } from '@/lib/notes';
 
 export const metadata: Metadata = {
   title: 'Notes',
-  description: 'Write-ups from Titanix on shipping iOS apps, App Review and the things we build.',
-  alternates: { canonical: '/notes', types: { 'application/rss+xml': [{ url: '/notes/feed.xml', title: 'Titanix Notes' }] } },
+  description: 'Write-ups from Titanix Studio on shipping iOS apps, App Review and the things we build.',
+  alternates: { canonical: '/notes', types: { 'application/rss+xml': [{ url: '/notes/feed.xml', title: 'Titanix Studio Notes' }] } },
 };
 
 const fmt = (iso: string) =>

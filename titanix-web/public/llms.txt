@@ -1,6 +1,6 @@
-# Titanix
+# Titanix Studio
 
-> Titanix is a two-person iOS product studio (est. 2021), a designer and a developer, with five apps of its own on the App Store. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying, and builds the hardware side of connected products (firmware, LoRa, sensors) with the app. Website: https://www.titanix.dev
+> Titanix Studio (formerly Titanix) is a two-person studio (est. 2021), a designer and a developer, that designs and builds iOS apps and websites. It has five apps of its own on the App Store and has built websites and web apps for businesses. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying, and builds the hardware side of connected products (firmware, LoRa, sensors) with the app. Website: https://www.titanix.dev
 
 ## People
 
@@ -20,6 +20,16 @@
 - **Aer: Air Quality** (iOS, Weather/Health) — live AQI for 35 cities in North Macedonia with a 7-day Copernicus (CAMS) forecast, alerts and widgets. Case study: https://www.titanix.dev/work/aer — App Store: https://apps.apple.com/app/id6790945433
 - **Pet Portraits: AI Dog & Cat** (iOS, AI) — turns one dog or cat photo into gallery-grade AI portraits and animated Living Portraits. Case study: https://www.titanix.dev/work/pet-portraits — App Store: https://apps.apple.com/app/id6793742748
 - **skeniraj.mk** (SaaS, Hospitality) — QR-menu platform for restaurants and hotels with a multi-tenant dashboard and billing. Case study: https://www.titanix.dev/work/skeniraj — Live: https://skeniraj.mk
+
+## Websites and web apps
+
+- **Säde Kodukoristus** (https://sadekodukoristus.ee) — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
+- **PITI Premium Cars** (https://piti-cars.vercel.app) — used cars imported from Germany and the EU, sold in Tetovo, with leasing, trade-in and rent a car.
+- **Rafi Company** (https://raficompany.vercel.app) — alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.
+- **Zaharieski Consulting** (https://zaharieski-consulting.vercel.app) — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
+- **Vivia** (https://viviafamily.com) — care-home software for medication rounds, daily records and inspection paperwork, with a voice agent that calls residents at medication times.
+- **senin.mk** (https://senin.mk) — an anonymous Turkish-language dictionary for venting about exes and ghosters.
+- **Nuos Chairs** — a catalogue site for wedding and event chairs and tables (currently offline).
 
 ## IoT lab work
 

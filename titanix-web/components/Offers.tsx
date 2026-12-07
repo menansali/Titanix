@@ -45,7 +45,7 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
         {OFFERS.map((o) => {
           const light = o.id === LIGHT;
           const quiet = light
-            ? 'link-quiet !border-[rgba(11,11,10,.2)] !text-[rgba(11,11,10,.7)] hover:!border-titanix-void hover:!text-titanix-void'
+            ? 'link-quiet !border-titanix-void/[.2] !text-titanix-void/[.7] hover:!border-titanix-void hover:!text-titanix-void'
             : 'link-quiet';
           return (
             <article
@@ -55,17 +55,17 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
                 light ? 'bg-titanix-light text-titanix-void' : 'bg-titanix-deep'
               }`}
             >
-              <p className={`flex justify-between gap-4 text-sm ${light ? 'text-[rgba(11,11,10,.55)]' : 'text-titanix-faint'}`}>
+              <p className={`flex justify-between gap-4 text-sm ${light ? 'text-titanix-void/[.55]' : 'text-titanix-faint'}`}>
                 <span>{o.time}</span>
                 {o.from && <span className="tabular">From {o.from}</span>}
               </p>
               <h3 className="text-[34px] font-light leading-[1.04] tracking-[-0.03em]">{o.title}</h3>
-              <p className={light ? 'text-[rgba(11,11,10,.66)]' : 'text-titanix-muted'}>{o.summary}</p>
+              <p className={light ? 'text-titanix-void/[.66]' : 'text-titanix-muted'}>{o.summary}</p>
 
               {promise && o.promise && (
-                <p className={`border-t pt-3.5 ${light ? 'border-[rgba(11,11,10,.12)]' : 'border-titanix-border'}`}>
+                <p className={`border-t pt-3.5 ${light ? 'border-titanix-void/[.12]' : 'border-titanix-border'}`}>
                   <span className="block text-xl font-normal tracking-[-0.02em]">{o.promise.split('. ')[0]}.</span>
-                  <span className={`mt-1 block text-[15px] ${light ? 'text-[rgba(11,11,10,.66)]' : 'text-titanix-muted'}`}>
+                  <span className={`mt-1 block text-[15px] ${light ? 'text-titanix-void/[.66]' : 'text-titanix-muted'}`}>
                     {o.promise.split('. ').slice(1).join('. ')}
                   </span>
                 </p>
@@ -75,7 +75,7 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
 
               <details
                 className={`group border-t pt-3.5 text-[15px] ${
-                  light ? 'border-[rgba(11,11,10,.12)] text-[rgba(11,11,10,.66)]' : 'border-titanix-border text-titanix-muted'
+                  light ? 'border-titanix-void/[.12] text-titanix-void/[.66]' : 'border-titanix-border text-titanix-muted'
                 }`}
               >
                 <summary className="flex min-h-7 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
@@ -100,7 +100,7 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
                   id={o.id}
                   className={
                     light
-                      ? 'btn-primary !bg-titanix-void !text-titanix-text hover:!bg-[#333] focus-visible:!ring-titanix-void focus-visible:!ring-offset-titanix-light'
+                      ? 'btn-primary !bg-titanix-void !text-titanix-text hover:!bg-titanix-void/85 focus-visible:!ring-titanix-void focus-visible:!ring-offset-titanix-light'
                       : 'btn-ghost'
                   }
                 />

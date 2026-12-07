@@ -3,7 +3,7 @@ import { OG_SIZE, renderCard } from '../../_og/render';
 
 export const size = OG_SIZE;
 export const contentType = 'image/png';
-export const alt = 'Titanix case study';
+export const alt = 'Titanix Studio case study';
 
 export function generateStaticParams() {
   return PROJECTS.filter((p) => p.caseStudy).map((p) => ({ slug: p.slug }));

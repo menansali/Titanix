@@ -94,7 +94,7 @@ export default async function NotePage({ params }: { params: Params }) {
                     {FOUNDER.name}
                   </a>
                 </span>
-                <span className="text-sm text-titanix-faint">{FOUNDER.role}, Titanix</span>
+                <span className="text-sm text-titanix-faint">{FOUNDER.role}, Titanix Studio</span>
               </p>
             </div>
           </header>
@@ -109,7 +109,7 @@ export default async function NotePage({ params }: { params: Params }) {
                 );
               if (b.type === 'list')
                 return (
-                  <ul key={i} className="space-y-3 border-l border-white/[0.28] pl-5">
+                  <ul key={i} className="space-y-3 border-l border-titanix-text/25 pl-5">
                     {b.items.map((it) => (
                       <li key={it}>{it}</li>
                     ))}

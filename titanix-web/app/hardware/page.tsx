@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Hardware + app: firmware, radio and the iOS app',
   description: DESCRIPTION,
   alternates: { canonical: '/hardware' },
-  openGraph: { url: `${SITE_URL}/hardware`, title: 'Hardware + app — Titanix', description: DESCRIPTION },
+  openGraph: { url: `${SITE_URL}/hardware`, title: 'Hardware + app — Titanix Studio', description: DESCRIPTION },
 };
 
 // The four layers of a connected product. We build all of them.

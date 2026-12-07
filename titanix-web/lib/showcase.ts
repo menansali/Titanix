@@ -1,0 +1,84 @@
+import { PROJECTS, SITES } from './data';
+import { SCREENS } from './screens';
+import { kindOf, type Kind } from './work';
+
+/**
+ * Everything the home page's "Selected work" shows, in one list: large media
+ * cards first (in `FEATURED` order), then plain text rows for the rest.
+ * Built on the server; only these plain objects reach the client.
+ */
+export interface ShowItem {
+  key: string;
+  kind: Kind;
+  title: string;
+  /** One sentence under the title (cards) or after it (rows). */
+  line: string;
+  /** Small caption, e.g. "iOS app" or "Website · Home cleaning". */
+  meta: string;
+  href?: string;
+  external?: boolean;
+  /** Shown instead of a link arrow, e.g. "Offline", "Lab". */
+  note?: string;
+  icon?: string;
+  /** Pale backdrop for the media, from the app's own colour. */
+  tint?: string;
+  /** Two raw app screens, or one website capture. */
+  phones?: string[];
+  shot?: string;
+  /** Shown as a large media card rather than a text row. */
+  card?: boolean;
+}
+
+/** Cards, in order. Everything else becomes a text row. */
+const FEATURED = ['lovly', 'sade', 'piti-cars', 'memopix', 'aer', 'rafi', 'vivia', 'skeniraj', 'tevekkul-vakti'];
+
+/** Short card sentences; the data file's descriptions are written for the case studies. */
+const LINES: Record<string, string> = {
+  lovly: 'A couples app that lives on the Lock Screen.',
+  memopix: 'Shape photo collages, printed as PNG, JPEG or PDF.',
+  'tevekkul-vakti': 'One Qur’an ayah for every prayer time.',
+  aer: 'Live air quality for 35 cities in North Macedonia.',
+  'pet-portraits': 'One photo of a pet, 15+ portrait styles.',
+  skeniraj: 'QR menus for restaurants, bars and cafés.',
+};
+
+const pale = (hex: string) => `color-mix(in oklab, ${hex} 22%, #F2F2EF)`;
+
+export function showcase(): ShowItem[] {
+  const fromProjects: ShowItem[] = PROJECTS.map((p) => {
+    const kind = kindOf(p);
+    const screens = SCREENS[p.slug]?.screens;
+    return {
+      key: p.slug,
+      kind,
+      title: p.title.split(':')[0],
+      line: LINES[p.slug] ?? p.description.split('. ')[0],
+      meta: kind === 'app' ? 'iOS app' : kind === 'hardware' ? 'Hardware' : 'SaaS',
+      href: p.caseStudy ? `/work/${p.slug}` : p.url,
+      external: !p.caseStudy && !!p.url,
+      note: p.status === 'Lab' ? 'Lab' : undefined,
+      icon: p.icon,
+      tint: p.accent ? pale(p.accent) : undefined,
+      phones: screens ? [screens[0], screens[2]] : undefined,
+      shot: p.slug === 'skeniraj' ? '/sites/skeniraj.jpg' : undefined,
+    };
+  });
+
+  const fromSites: ShowItem[] = SITES.map((s) => ({
+    key: s.slug,
+    kind: 'website',
+    title: s.name,
+    line: s.blurb.split(/[:,.] /)[0].replace(/\.$/, '') + '.',
+    meta: s.category,
+    href: s.url,
+    external: !!s.url,
+    note: s.url ? undefined : 'Offline',
+    shot: s.shot,
+  }));
+
+  const all = [...fromProjects, ...fromSites];
+  const byKey = new Map(all.map((i) => [i.key, i]));
+  const cards = FEATURED.map((k) => byKey.get(k)).filter((i): i is ShowItem => !!i);
+  const rest = all.filter((i) => !FEATURED.includes(i.key));
+  return [...cards.map((c) => ({ ...c, card: true })), ...rest];
+}
