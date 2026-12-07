@@ -149,7 +149,7 @@ export async function renderCard({ kicker, title, subtitle, icon, phones = [], s
             )}
           </div>
 
-          <span style={{ fontSize: 20, color: MUTED }}>titanix.dev</span>
+          <span style={{ fontSize: 20, color: MUTED }}>titanix.studio</span>
         </div>
       </div>
     ),

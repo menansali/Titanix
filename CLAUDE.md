@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Marketing/portfolio site for **Titanix Studio** (renamed from "Titanix" on 2026-12-07; `SITE_NAME` in `lib/site.ts`), live at https://www.titanix.dev. Positioning: a two-person studio (a designer and a developer) that designs and builds iOS apps and websites. Its own App Store apps and the live websites it built are the proof, shown as a showcase; the paid offers take other people's apps, especially stuck AI-built ones, through App Review to a paying product; hardware + app is the premium side line. Don't drift into a generic "we build iOS, SaaS and IoT" services list: lead with the work. The whole site lives in **`titanix-web/`** — a Next.js 15 App Router app. Run all commands from that directory. (An older Vite site used to sit at the repo root; it was removed and only exists in git history.)
+Marketing/portfolio site for **Titanix Studio** (renamed from "Titanix" on 2026-12-07; `SITE_NAME` in `lib/site.ts`), live at https://www.titanix.studio (moved from titanix.dev on 2026-12-07). Positioning: a two-person studio (a designer and a developer) that designs and builds iOS apps and websites. Its own App Store apps and the live websites it built are the proof, shown as a showcase; the paid offers take other people's apps, especially stuck AI-built ones, through App Review to a paying product; hardware + app is the premium side line. Don't drift into a generic "we build iOS, SaaS and IoT" services list: lead with the work. The whole site lives in **`titanix-web/`** — a Next.js 15 App Router app. Run all commands from that directory. (An older Vite site used to sit at the repo root; it was removed and only exists in git history.)
 
 ## Commands (in `titanix-web/`)
 
@@ -16,7 +16,7 @@ There is no test runner.
 
 ## Deploy
 
-Vercel deploys on push to `master` (project root `titanix-web`). `www.titanix.dev` is the primary host; `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.
+Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`). `www.titanix.studio` is the primary host (DNS on Cloudflare: A `@` and CNAME `www` to Vercel, DNS only); `titanix.studio`, `titanix.dev` and `www.titanix.dev` 308 to it. `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.titanix.studio. Email stays on titanix.dev (`contact@`, the Resend sender `website@`) and so do the app subdomains (e.g. `memopix.titanix.dev`).
 
 ## Architecture
 

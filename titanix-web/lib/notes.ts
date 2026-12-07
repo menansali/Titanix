@@ -62,7 +62,7 @@ export const NOTES: Note[] = [
       { type: 'h2', text: 'Check before you submit' },
       {
         type: 'p',
-        text: 'We put these into a free check of twelve yes-or-no questions at titanix.dev/app-review/check. Each answer links to a guide with the causes, the fix and what to tell App Review. If the list comes back long, that is what our App Rescue offer is for.',
+        text: 'We put these into a free check of twelve yes-or-no questions at titanix.studio/app-review/check. Each answer links to a guide with the causes, the fix and what to tell App Review. If the list comes back long, that is what our App Rescue offer is for.',
       },
     ],
   },

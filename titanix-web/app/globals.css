@@ -439,3 +439,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .plane-col { animation: none; }
 }
+
+/* titanix.dev link hub (app/links): a phone home screen. The wallpaper is
+   the colours of the apps on it, blurred together over ink. */
+.links-wall {
+  background: rgb(var(--c-bg));
+}
+.links-screen {
+  background:
+    radial-gradient(60% 45% at 15% 20%, #ff5c8a99, transparent 70%),
+    radial-gradient(55% 40% at 90% 35%, #9480d8aa, transparent 70%),
+    radial-gradient(70% 45% at 40% 95%, #d9a44188, transparent 70%),
+    #1b1a22;
+}
+.links-pop {
+  animation: links-pop 0.7s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+@keyframes links-pop {
+  from { opacity: 0; transform: scale(0.6) translateY(12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links-pop { animation: none; }
+}

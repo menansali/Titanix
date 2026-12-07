@@ -1,6 +1,6 @@
 # Titanix Studio — Web
 
-The Titanix Studio website, live at https://www.titanix.dev. A two-person studio (a designer and a developer) that designs and builds iOS apps and websites; its own App Store apps and live sites are the proof.
+The Titanix Studio website, live at https://www.titanix.studio. A two-person studio (a designer and a developer) that designs and builds iOS apps and websites; its own App Store apps and live sites are the proof.
 
 ## Brand
 
