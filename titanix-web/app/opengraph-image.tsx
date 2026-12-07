@@ -11,8 +11,10 @@ export const contentType = 'image/png';
 
 export default function OpengraphImage() {
   return renderCard({
-    kicker: 'Apps & websites · Est. 2021',
-    title: `${count} apps, ${sites} websites live. Yours is next.`,
-    subtitle: 'A designer and a developer. We design and build iOS apps and websites, ours and yours.',
+    kicker: 'Design and development studio',
+    title: 'Apps and websites, built by two people.',
+    subtitle: `${count} apps on the App Store, ${sites} websites live.`,
+    sites: ['/sites/sade.jpg', '/sites/rafi.jpg'],
+    phones: ['/screens/lovly/01.jpg'],
   });
 }

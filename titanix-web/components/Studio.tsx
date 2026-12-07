@@ -35,7 +35,7 @@ export default function Studio() {
             <p className="text-titanix-text">
               Titanix Studio is two of us: a designer who draws every screen before it is built, and me writing the code. Our own apps
               come first. They are where we try things out, and how we know what App Review will say before you submit. We
-              design and build websites and web apps the same way, for businesses from a car dealer in Tetovo to a cleaning
+              design and build websites and web apps the same way, for businesses from a tyre shop in Tetovo to a cleaning
               company in Estonia.
             </p>
             <p>

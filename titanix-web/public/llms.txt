@@ -24,11 +24,8 @@
 ## Websites and web apps
 
 - **Säde Kodukoristus** (https://sadekodukoristus.ee) — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
-- **PITI Premium Cars** (https://piti-cars.vercel.app) — used cars imported from Germany and the EU, sold in Tetovo, with leasing, trade-in and rent a car.
 - **Rafi Company** (https://raficompany.vercel.app) — alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.
 - **Zaharieski Consulting** (https://zaharieski-consulting.vercel.app) — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
-- **Vivia** (https://viviafamily.com) — care-home software for medication rounds, daily records and inspection paperwork, with a voice agent that calls residents at medication times.
-- **senin.mk** (https://senin.mk) — an anonymous Turkish-language dictionary for venting about exes and ghosters.
 - **Nuos Chairs** — a catalogue site for wedding and event chairs and tables (currently offline).
 
 ## IoT lab work

@@ -30,7 +30,7 @@ export interface ShowItem {
 }
 
 /** Cards, in order. Everything else becomes a text row. */
-const FEATURED = ['lovly', 'sade', 'piti-cars', 'memopix', 'aer', 'rafi', 'vivia', 'skeniraj', 'tevekkul-vakti'];
+const FEATURED = ['lovly', 'sade', 'memopix', 'rafi', 'aer', 'zaharieski', 'skeniraj', 'tevekkul-vakti'];
 
 /** Short card sentences; the data file's descriptions are written for the case studies. */
 const LINES: Record<string, string> = {

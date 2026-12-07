@@ -1,4 +1,5 @@
 import { PROJECTS } from '@/lib/data';
+import { SCREENS } from '@/lib/screens';
 import { OG_SIZE, renderCard } from '../../_og/render';
 
 export const size = OG_SIZE;
@@ -17,5 +18,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     title: p.title.split(':')[0],
     subtitle: p.caseStudy?.tagline,
     icon: p.icon,
+    accent: p.accent,
+    phones: SCREENS[p.slug] ? [SCREENS[p.slug].screens[0], SCREENS[p.slug].screens[2]] : undefined,
+    sites: p.slug === 'skeniraj' ? ['/sites/skeniraj.jpg'] : undefined,
   });
 }
