@@ -16,7 +16,7 @@ There is no test runner.
 
 ## Deploy
 
-Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`). `www.titanix.studio` is the primary host (registrar and DNS at Spaceship: A `@` 216.198.79.1 and CNAME `www` to Vercel; Spacemail records untouched); `titanix.studio` 308s to it. `titanix.dev` 308s to `www.titanix.dev`, where `middleware.ts` rewrites `/` to the link-in-bio hub `app/links/page.tsx` (an iPhone home screen on phones, a Mac desktop with draggable Apps/Websites windows and a dock on s9+, `components/links/MacDesktop.tsx`; noindex, canonical to titanix.studio) and 308s every other path to the same path on www.titanix.studio. Use titanix.dev in social bios. `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.titanix.studio. Email stays on titanix.dev (`contact@`, the Resend sender `website@`) and so do the app subdomains (e.g. `memopix.titanix.dev`).
+Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`). `www.titanix.studio` is the primary host (registrar and DNS at Spaceship: A `@` 216.198.79.1 and CNAME `www` to Vercel; Spacemail records untouched); `titanix.studio` 308s to it. `titanix.dev` 308s to `www.titanix.dev`, where `middleware.ts` rewrites `/` to the link-in-bio hub `app/links/page.tsx` (an iPhone home screen on phones, a Mac desktop with draggable Apps/Websites windows and a dock on s9+, `components/links/MacDesktop.tsx`; noindex, canonical to titanix.studio) and 308s every other path to the same path on www.titanix.studio. Use titanix.dev in social bios. `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.titanix.studio. The public email is `hello@titanix.studio` (`CONTACT.email`; form mail goes there too); the Resend sender `website@titanix.dev` and the app subdomains (e.g. `memopix.titanix.dev`) stay on titanix.dev.
 
 ## Architecture
 
@@ -62,3 +62,4 @@ Avoid: yellow anywhere but the logo mark (its white strokes use `currentColor`),
 ## Other folders
 
 - `.ig-design/` — Instagram post kit (HTML sources + PNG exports). Case-study covers in `titanix-web/public/work/` are exported from `.ig-design/png/`.
+- `domains/` — the coming-soon pages for torta.mk, plac.mk, tel.mk, more.mk and vila.mk: a separate Next.js app (Vercel project `titanix-domains`, deployed with `vercel deploy --prod` from a copy outside iCloud, not on push). `middleware.ts` picks the site from the Host header (`?site=<key>` locally); copy and colours in `lib/sites.ts`; the WebGL background per domain is `components/gl/World.tsx` (three.js + React Three Fiber, over a CSS fallback in `Scene.tsx`), the text and button motion is `components/Motion.tsx`. DNS is on Cloudflare (DNS only) pointing to Vercel; registrar is zemi.mk.

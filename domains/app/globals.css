@@ -1,0 +1,540 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: #0e0e0d;
+  color: #fff;
+  font-family: var(--f-text), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #fff);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* ---------- Screen ---------- */
+
+.screen {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.top,
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px clamp(18px, 4vw, 40px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.badge:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.badge-dim {
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 400;
+}
+
+.status {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+.status:hover {
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px clamp(18px, 4vw, 40px) 40px;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  margin-bottom: 26px;
+}
+
+.word {
+  margin: 0;
+  font-family: var(--f-display), var(--f-text), sans-serif;
+  font-weight: 500;
+  font-size: clamp(68px, 15vw, 196px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  padding-right: 0.04em;
+}
+.tld {
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.line {
+  margin: 26px 0 0;
+  max-width: 22ch;
+  font-family: var(--f-display), var(--f-text), sans-serif;
+  font-weight: 500;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.line-en {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background 0.2s ease;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.btn-primary {
+  background: #fff;
+  color: #0e0e0d;
+  border-color: #fff;
+}
+.btn-primary:hover {
+  background: #f2f2ef;
+}
+
+.foot {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.foot a {
+  color: #fff;
+  text-underline-offset: 3px;
+}
+.foot-dim {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 600px) {
+  .top {
+    padding-top: 16px;
+  }
+  .status {
+    display: none;
+  }
+  .tile {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+  .btn {
+    justify-content: center;
+  }
+  .foot {
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 22px;
+  }
+}
+
+/* Entrance: a short rise, staggered with --i. */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- Scene: the hub wallpaper, moving ---------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.blob-a {
+  width: 62vmax;
+  height: 46vmax;
+  left: -18vmax;
+  top: -16vmax;
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.blob-b {
+  width: 54vmax;
+  height: 42vmax;
+  right: -20vmax;
+  top: 8vmax;
+  opacity: 0.6;
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+.blob-c {
+  width: 64vmax;
+  height: 40vmax;
+  left: 10vmax;
+  bottom: -24vmax;
+  opacity: 0.45;
+  animation: drift-c 38s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate3d(12vmax, 8vmax, 0) scale(1.1);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-14vmax, 10vmax, 0) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(8vmax, -10vmax, 0) scale(1.12);
+  }
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.motif {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* torta: sprinkles falling slowly */
+.sprinkles span {
+  position: absolute;
+  top: -6%;
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  transform: rotate(var(--r));
+  animation: fall var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+@keyframes fall {
+  to {
+    transform: translate3d(0, 112vh, 0) rotate(calc(var(--r) + 220deg));
+  }
+}
+
+/* plac: a surveyed plot, gridded ground sliding toward you */
+.plot-floor {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: -4%;
+  height: 110vh;
+  background-image:
+    linear-gradient(rgba(214, 236, 159, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 236, 159, 0.34) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: perspective(900px) rotateX(56deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 70%);
+  animation: plot 7s linear infinite;
+}
+@keyframes plot {
+  to {
+    background-position: 0 72px;
+  }
+}
+
+/* tel: signal rings */
+.rings span {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 120vmin;
+  height: 120vmin;
+  margin: -60vmin 0 0 -60vmin;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 198, 255, 0.4);
+  transform: scale(0.08);
+  opacity: 0;
+  animation: ring 9s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes ring {
+  10% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* more: three layers of sea */
+.waves {
+  top: auto;
+  height: 22vh;
+  min-height: 130px;
+}
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  animation: swell 18s linear infinite;
+}
+.wave-1 {
+  height: 78%;
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+.wave-2 {
+  height: 52%;
+  animation-duration: 9s;
+}
+@keyframes swell {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* vila: the sun going down behind the hills, and back */
+.villa .sun {
+  position: absolute;
+  left: 74%;
+  bottom: 9vh;
+  width: 22vmin;
+  height: 22vmin;
+  margin-left: -11vmin;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: sun 22s ease-in-out infinite alternate;
+}
+@keyframes sun {
+  from {
+    transform: translate3d(0, -7vmin, 0);
+  }
+  to {
+    transform: translate3d(-4vmin, 8vmin, 0);
+  }
+}
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 26vh;
+  min-height: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .blob,
+  .sprinkles span,
+  .plot-floor,
+  .rings span,
+  .wave,
+  .villa .sun {
+    animation: none !important;
+  }
+  .rings span:nth-child(2) {
+    transform: scale(0.35);
+    opacity: 0.5;
+  }
+  .rings span:nth-child(3) {
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+}
+
+/* ---------- Index (unknown host) ---------- */
+
+.index {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(60% 45% at 15% 20%, #ff5c8a55, transparent 70%),
+    radial-gradient(55% 40% at 90% 35%, #9480d866, transparent 70%),
+    radial-gradient(70% 45% at 40% 95%, #d9a44155, transparent 70%),
+    #1b1a22;
+}
+.index-card {
+  width: 100%;
+  max-width: 420px;
+}
+.index h1 {
+  font-family: var(--f-display), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-size: 34px;
+  margin: 18px 0 20px;
+}
+.index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.index li a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  font-size: 16px;
+}
+.index li a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.index li span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+}
+
+/* ---------- WebGL world (components/gl) ---------- */
+
+.gl {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+.gl.is-ready {
+  opacity: 1;
+}
+.gl canvas {
+  display: block;
+}
+/* Once the world is up, the CSS scene underneath stops working. */
+.gl-on .scene .blob,
+.gl-on .scene .motif * {
+  animation-play-state: paused;
+}
+.gl-on .scene .motif {
+  display: none;
+}
+.word {
+  perspective: 600px;
+}
+.word span {
+  will-change: transform;
+}
+.btn {
+  will-change: transform;
+}
+/* Readability over the brighter worlds. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 10% 8%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), transparent);
+  pointer-events: none;
+}

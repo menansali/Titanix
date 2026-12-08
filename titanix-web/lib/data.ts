@@ -580,7 +580,7 @@ export const OFFERS: Offer[] = [
 ];
 
 export const CONTACT = {
-  email: 'contact@titanix.dev',
+  email: 'hello@titanix.studio',
   whatsapp: '+372 5395 1655',
   whatsappUrl: 'https://wa.me/37253951655',
   instagram: '@titanix.studio',

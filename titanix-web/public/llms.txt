@@ -60,7 +60,7 @@ Discover (scope the v1) → Build the MVP (weekly working builds) → Launch (Ap
 
 - Project brief form: https://www.titanix.studio/#contact
 - Book a call: https://cal.com/titanix (15 min intro: https://cal.com/titanix/15min, 30 min project call: https://cal.com/titanix/30min)
-- Email: contact@titanix.dev
+- Email: hello@titanix.studio
 - WhatsApp: +372 5395 1655
 - Instagram: https://instagram.com/titanix.studio
 - Link hub: https://www.titanix.dev (titanix.dev was the old domain; every other titanix.dev URL redirects to the same path on www.titanix.studio)
