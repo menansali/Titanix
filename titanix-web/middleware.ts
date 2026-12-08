@@ -19,5 +19,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // Assets the hub itself needs are served as they are.
-  matcher: ['/((?!_next/|_vercel/|apps/|favicon|icon|apple-icon).*)'],
+  matcher: ['/((?!_next/|_vercel/|apps/|favicon|icon|apple-icon|.*\\.(?:jpg|jpeg|png|webp|avif|svg|ico|mp4|woff2?)$).*)'],
 };
