@@ -19,6 +19,18 @@ export const metadata: Metadata = {
   description: 'Apps and websites, built by two people. Our apps, the studio site, and how to reach us.',
   robots: { index: false, follow: true },
   alternates: { canonical: `${SITE_URL}/` },
+  openGraph: {
+    type: 'website',
+    siteName: 'Titanix Studio',
+    url: 'https://www.titanix.dev/',
+    title: 'Titanix Studio',
+    description: 'Apps and websites, built by two people. Our apps, the websites we built, and how to reach us.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Titanix Studio',
+    description: 'Apps and websites, built by two people. Our apps, the websites we built, and how to reach us.',
+  },
 };
 
 type Tile = { label: string; href: string; icon: React.ReactNode; bg?: string };
