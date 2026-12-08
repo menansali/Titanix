@@ -9,7 +9,7 @@
 ## What we do
 
 - **iOS Apps** — Native iOS applications in Swift & SwiftUI: on-device and cloud AI, WidgetKit, Live Activities, StoreKit subscriptions, full App Store launches.
-- **SaaS Platforms** — End-to-end web products: auth, billing, multi-tenant dashboards, APIs, real-time data. Typical stack: Next.js, TypeScript, PostgreSQL, Stripe.
+- **Websites & web apps** — Business websites and web apps (booking, price calculators, catalogues, multi-tenant dashboards and billing). Typical stack: Next.js, TypeScript, PostgreSQL, Stripe.
 - **Hardware + app** — Connected products end to end: embedded firmware, LoRa/BLE/Wi-Fi links, sensor data pipelines, and the native iOS app. Details: https://www.titanix.studio/hardware
 
 ## Shipped products
@@ -63,3 +63,5 @@ Discover (scope the v1) → Build the MVP (weekly working builds) → Launch (Ap
 - Email: contact@titanix.dev
 - WhatsApp: +372 5395 1655
 - Instagram: https://instagram.com/titanix.studio
+- Link hub: https://www.titanix.dev (titanix.dev was the old domain; every other titanix.dev URL redirects to the same path on www.titanix.studio)
+- App Store developer page: https://apps.apple.com/developer/menan-sali/id1868946895

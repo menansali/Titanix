@@ -115,7 +115,7 @@ const structuredData = {
         jobTitle: FOUNDER.role,
         image: `${SITE_URL}${FOUNDER.photo}`,
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'South East European University' },
-        sameAs: [FOUNDER.linkedin, FOUNDER.github],
+        sameAs: [FOUNDER.linkedin, FOUNDER.github, 'https://apps.apple.com/developer/menan-sali/id1868946895'],
       },
       email: CONTACT.email,
       telephone: CONTACT.whatsapp,

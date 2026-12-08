@@ -16,7 +16,7 @@ There is no test runner.
 
 ## Deploy
 
-Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`). `www.titanix.studio` is the primary host (DNS on Cloudflare: A `@` and CNAME `www` to Vercel, DNS only); `titanix.studio`, `titanix.dev` and `www.titanix.dev` 308 to it. `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.titanix.studio. Email stays on titanix.dev (`contact@`, the Resend sender `website@`) and so do the app subdomains (e.g. `memopix.titanix.dev`).
+Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`). `www.titanix.studio` is the primary host (registrar and DNS at Spaceship: A `@` 216.198.79.1 and CNAME `www` to Vercel; Spacemail records untouched); `titanix.studio` 308s to it. `titanix.dev` 308s to `www.titanix.dev`, where `middleware.ts` rewrites `/` to the link-in-bio hub `app/links/page.tsx` (an iPhone home screen on phones, a Mac desktop with draggable Apps/Websites windows and a dock on s9+, `components/links/MacDesktop.tsx`; noindex, canonical to titanix.studio) and 308s every other path to the same path on www.titanix.studio. Use titanix.dev in social bios. `lib/site.ts` holds `SITE_URL` — keep canonical/sitemap/JSON-LD URLs on www.titanix.studio. Email stays on titanix.dev (`contact@`, the Resend sender `website@`) and so do the app subdomains (e.g. `memopix.titanix.dev`).
 
 ## Architecture
 

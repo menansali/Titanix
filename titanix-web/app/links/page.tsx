@@ -3,17 +3,19 @@ import Image from 'next/image';
 import { CalendarDays, Github, Instagram, LayoutGrid, LifeBuoy, Linkedin, Mail, MessageCircle, NotebookPen } from 'lucide-react';
 import { LogoMark } from '@/components/Logo';
 import Clock from '@/components/links/Clock';
-import { CONTACT, PROJECTS } from '@/lib/data';
+import MacDesktop from '@/components/links/MacDesktop';
+import { CONTACT, PROJECTS, SITES } from '@/lib/data';
 import { SITE_URL } from '@/lib/site';
 
 /**
  * The link-in-bio hub, served at the front of titanix.dev (see middleware.ts)
  * for social profiles: a phone home screen whose apps are our real App Store
- * apps, and whose other icons are the ways to reach us. Not indexed; the
+ * apps, and whose other icons are the ways to reach us; on a computer, a Mac
+ * desktop (components/links/MacDesktop.tsx). Not indexed; the
  * site itself lives on titanix.studio.
  */
 export const metadata: Metadata = {
-  title: 'Titanix Studio · Links',
+  title: { absolute: 'Titanix Studio · Links' },
   description: 'Apps and websites, built by two people. Our apps, the studio site, and how to reach us.',
   robots: { index: false, follow: true },
   alternates: { canonical: `${SITE_URL}/` },
@@ -66,8 +68,37 @@ export default function LinksPage() {
     </a>
   );
 
+  const desktopApps = PROJECTS.filter((p) => p.icon && p.url?.includes('apps.apple.com')).map((p) => ({
+    slug: p.slug,
+    name: p.title.split(':')[0],
+    category: p.category.replace(/^iOS · /, ''),
+    icon: p.icon!,
+    url: p.url!,
+  }));
+  const desktopSites = SITES.map((s) => ({ name: s.name, category: s.category.replace(/^Website · /, ''), shot: s.shot, url: s.url }));
+
   return (
-    <main className="links-wall flex min-h-[100svh] items-center justify-center s6:py-10">
+    <>
+    {/* Computers: a Mac desktop. */}
+    <main className="hidden s9:block">
+      <MacDesktop
+        apps={desktopApps}
+        sites={desktopSites}
+        links={{
+          site: SITE_URL,
+          booking: CONTACT.bookingProfile,
+          email: CONTACT.email,
+          whatsapp: CONTACT.whatsappUrl,
+          instagram: CONTACT.instagramUrl,
+          linkedin: CONTACT.linkedinUrl,
+          github: CONTACT.githubUrl,
+          notes: `${SITE_URL}/notes`,
+          city: CONTACT.city,
+        }}
+      />
+    </main>
+    {/* Phones and tablets: a phone home screen. */}
+    <main className="links-wall flex min-h-[100svh] items-center justify-center s6:py-10 s9:hidden">
       {/* On a phone this is the screen; on a desktop it sits in a phone-sized frame. */}
       <div className="relative flex min-h-[100svh] w-full flex-col overflow-hidden px-6 pb-4 text-white s6:min-h-[800px] s6:w-[400px] s6:rounded-[56px] s6:border-[10px] s6:border-[#0E0E0D] s6:shadow-[0_30px_80px_-20px_rgb(0_0_0/.5)] links-screen">
         <div className="flex items-center justify-between px-3 pt-4 text-[14px] font-semibold">
@@ -112,5 +143,6 @@ export default function LinksPage() {
         </div>
       </div>
     </main>
+    </>
   );
 }
