@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const g = getGuide((await params).slug);
   if (!g) return {};
   return {
-    title: g.title,
+    // Long titles go out without the " — Titanix Studio" suffix so search results don't cut them.
+    title: g.title.length > 42 ? { absolute: g.title } : g.title,
     description: g.summary,
     alternates: { canonical: `/app-review/${g.slug}` },
     openGraph: { type: 'article', url: `${SITE_URL}/app-review/${g.slug}`, title: g.title, description: g.summary },

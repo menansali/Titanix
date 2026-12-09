@@ -120,6 +120,13 @@ function Sprinkles() {
     [],
   );
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  // A phone shows a narrow slice of the field, so the same count reads as a crowd over the text: draw fewer.
+  const narrow = useThree((s) => s.size.width < 600);
+
+  useEffect(() => {
+    if (rods.current) rods.current.count = narrow ? 70 : COUNT;
+    if (pearls.current) pearls.current.count = narrow ? 16 : PEARLS;
+  }, [narrow]);
 
   useEffect(() => {
     const c = new THREE.Color();
@@ -393,6 +400,9 @@ function Hill({ z, color, seed, height, y }: { z: number; color: string; seed: n
 
 function Dusk({ sun }: { sun: string }) {
   const sunRef = useRef<THREE.Mesh>(null);
+  // On a phone the right side of the scene is out of view: bring the sun in, low behind the hills.
+  const narrow = useThree((s) => s.size.width < 600);
+  const [sunX, sunY] = narrow ? [2.2, -3.4] : [7.5, -2.1];
   const dust = useRef<THREE.Points>(null);
   const N = 260;
   const sunUniforms = useMemo(() => ({ uColor: { value: col(sun) } }), [sun]);
@@ -413,12 +423,12 @@ function Dusk({ sun }: { sun: string }) {
     const t = clock.elapsedTime;
     uniforms.uTime.value += dt;
     uniforms.uPx.value = gl.getPixelRatio();
-    if (sunRef.current) sunRef.current.position.y = -2.1 + Math.sin(t * 0.08) * 0.9;
+    if (sunRef.current) sunRef.current.position.y = sunY + Math.sin(t * 0.08) * 0.9;
     if (dust.current) dust.current.rotation.y = Math.sin(t * 0.05) * 0.08;
   });
   return (
     <>
-      <mesh ref={sunRef} position={[7.5, -2.1, -16]}>
+      <mesh ref={sunRef} position={[sunX, sunY, -16]}>
         <planeGeometry args={[16, 16]} />
         <shaderMaterial
           transparent

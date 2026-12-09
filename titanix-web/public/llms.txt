@@ -1,31 +1,31 @@
 # Titanix Studio
 
-> Titanix Studio (formerly Titanix) is a two-person studio (est. 2021), a designer and a developer, that designs and builds iOS apps and websites. It has five apps of its own on the App Store and has built websites and web apps for businesses. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying, and builds the hardware side of connected products (firmware, LoRa, sensors) with the app. Website: https://www.titanix.studio
+> Titanix Studio (formerly Titanix) is a two-person studio (est. 2021), a designer and a developer, that designs and builds iOS apps and websites. It has five apps of its own on the App Store and has built websites and web apps for businesses. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying, and builds the hardware side of connected products (firmware, LoRa, sensors) with the app. [Website](https://www.titanix.studio)
 
 ## People
 
-- **Menan Sali**, co-founder. Computer Science graduate (South East European University); builds native iOS apps and their backends, and RF/IoT systems. LinkedIn: https://www.linkedin.com/in/menansali/ · GitHub: https://github.com/menansali
+- **Menan Sali**, co-founder. Computer Science graduate (South East European University); builds native iOS apps and their backends, and RF/IoT systems. [LinkedIn](https://www.linkedin.com/in/menansali/) · [GitHub](https://github.com/menansali)
 
 ## What we do
 
 - **iOS Apps** — Native iOS applications in Swift & SwiftUI: on-device and cloud AI, WidgetKit, Live Activities, StoreKit subscriptions, full App Store launches.
 - **Websites & web apps** — Business websites and web apps (booking, price calculators, catalogues, multi-tenant dashboards and billing). Typical stack: Next.js, TypeScript, PostgreSQL, Stripe.
-- **Hardware + app** — Connected products end to end: embedded firmware, LoRa/BLE/Wi-Fi links, sensor data pipelines, and the native iOS app. Details: https://www.titanix.studio/hardware
+- **Hardware + app** — Connected products end to end: embedded firmware, LoRa/BLE/Wi-Fi links, sensor data pipelines, and the native iOS app. [Details](https://www.titanix.studio/hardware)
 
 ## Shipped products
 
-- **Lovly: Love Notes & Drawing** (iOS, Lifestyle/Social) — couples app with a shared drawing canvas, moods and love notes on each partner's Lock Screen. Case study: https://www.titanix.studio/work/lovly — App Store: https://apps.apple.com/app/id6760272304
-- **Memopix: Shape Photo Collage** (iOS, Photo & Video) — turns 20-60 photos into shaped photo-collage keepsakes across 34 templates, print-ready as PNG, JPEG or PDF, with Dates reminders before birthdays and anniversaries. Case study: https://www.titanix.studio/work/memopix — App Store: https://apps.apple.com/app/id6789686385
-- **Tevekkul: Daily Ayah** (iOS, Lifestyle/Reference; formerly Tevekkul Vakti and Qaza Qada) — splits the day into six moments set by local prayer times, each with a Qur'an verse chosen for that hour, on the Lock Screen, Home Screen and StandBy; also the whole Qur'an with a reading plan, prayer times, Qibla, tasbih and a missed-prayer calculator. Case study: https://www.titanix.studio/work/tevekkul-vakti — App Store: https://apps.apple.com/app/id6757791803
-- **Aer: Air Quality** (iOS, Weather/Health) — live AQI for 35 cities in North Macedonia with a 7-day Copernicus (CAMS) forecast, alerts and widgets. Case study: https://www.titanix.studio/work/aer — App Store: https://apps.apple.com/app/id6790945433
-- **Pet Portraits: AI Dog & Cat** (iOS, AI) — turns one dog or cat photo into gallery-grade AI portraits and animated Living Portraits. Case study: https://www.titanix.studio/work/pet-portraits — App Store: https://apps.apple.com/app/id6793742748
-- **skeniraj.mk** (SaaS, Hospitality) — QR-menu platform for restaurants and hotels with a multi-tenant dashboard and billing. Case study: https://www.titanix.studio/work/skeniraj — Live: https://skeniraj.mk
+- **Lovly: Love Notes & Drawing** (iOS, Lifestyle/Social) — couples app with a shared drawing canvas, moods and love notes on each partner's Lock Screen. [Case study](https://www.titanix.studio/work/lovly) — [App Store](https://apps.apple.com/app/id6760272304)
+- **Memopix: Shape Photo Collage** (iOS, Photo & Video) — turns 20-60 photos into shaped photo-collage keepsakes across 34 templates, print-ready as PNG, JPEG or PDF, with Dates reminders before birthdays and anniversaries. [Case study](https://www.titanix.studio/work/memopix) — [App Store](https://apps.apple.com/app/id6789686385)
+- **Tevekkul: Daily Ayah** (iOS, Lifestyle/Reference; formerly Tevekkul Vakti and Qaza Qada) — splits the day into six moments set by local prayer times, each with a Qur'an verse chosen for that hour, on the Lock Screen, Home Screen and StandBy; also the whole Qur'an with a reading plan, prayer times, Qibla, tasbih and a missed-prayer calculator. [Case study](https://www.titanix.studio/work/tevekkul-vakti) — [App Store](https://apps.apple.com/app/id6757791803)
+- **Aer: Air Quality** (iOS, Weather/Health) — live AQI for 35 cities in North Macedonia with a 7-day Copernicus (CAMS) forecast, alerts and widgets. [Case study](https://www.titanix.studio/work/aer) — [App Store](https://apps.apple.com/app/id6790945433)
+- **Pet Portraits: AI Dog & Cat** (iOS, AI) — turns one dog or cat photo into gallery-grade AI portraits and animated Living Portraits. [Case study](https://www.titanix.studio/work/pet-portraits) — [App Store](https://apps.apple.com/app/id6793742748)
+- **skeniraj.mk** (SaaS, Hospitality) — QR-menu platform for restaurants and hotels with a multi-tenant dashboard and billing. [Case study](https://www.titanix.studio/work/skeniraj) — [Live](https://skeniraj.mk)
 
 ## Websites and web apps
 
-- **Säde Kodukoristus** (https://sadekodukoristus.ee) — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
-- **Rafi Company** (https://raficompany.vercel.app) — alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.
-- **Zaharieski Consulting** (https://zaharieski-consulting.vercel.app) — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
+- **[Säde Kodukoristus](https://sadekodukoristus.ee)** — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
+- **[Rafi Company](https://raficompany.vercel.app)** — alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.
+- **[Zaharieski Consulting](https://zaharieski-consulting.vercel.app)** — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
 - **Nuos Chairs** — a catalogue site for wedding and event chairs and tables (currently offline).
 
 ## IoT lab work
@@ -35,22 +35,35 @@
 
 ## Notes
 
-- You built an app with AI. Here is what App Review will look at: https://www.titanix.studio/notes/ai-built-app-app-store-rejections
-- Apps that live outside the app (Lock Screen, widgets, Live Activities): https://www.titanix.studio/notes/apps-that-live-outside-the-app
-- How the hero of this site works (a 3D wall of real work, CSS and Motion): https://www.titanix.studio/notes/how-the-hero-of-this-site-works
+- [You built an app with AI. Here is what App Review will look at](https://www.titanix.studio/notes/ai-built-app-app-store-rejections)
+- [Apps that live outside the app (Lock Screen, widgets, Live Activities)](https://www.titanix.studio/notes/apps-that-live-outside-the-app)
+- [How the hero of this site works (a 3D wall of real work, CSS and Motion)](https://www.titanix.studio/notes/how-the-hero-of-this-site-works)
 
 ## Offers (iOS)
 
-- **App Rescue** (fixed scope) — for apps built with AI app builders or code editors (Lovable, Rork, Bolt, Cursor, Claude Code) or by a freelancer that are stuck: rejected, crashing, or a wrapped website. Titanix reads the code and the rejection first, keeps what can stay, rebuilds the key screens natively, adds StoreKit purchases, privacy and third-party AI disclosure, and handles submission and App Review replies. Fixed price. Request: https://www.titanix.studio/ship#rescue-form
+- **App Rescue** (fixed scope) — for apps built with AI app builders or code editors (Lovable, Rork, Bolt, Cursor, Claude Code) or by a freelancer that are stuck: rejected, crashing, or a wrapped website. Titanix reads the code and the rejection first, keeps what can stay, rebuilds the key screens natively, adds StoreKit purchases, privacy and third-party AI disclosure, and handles submission and App Review replies. Fixed price. [Request](https://www.titanix.studio/ship#rescue-form)
 - **App Launch Audit** (48 hours) — an app that is built or nearly built is put through the Titanix pre-submission check and launch review: App Review risks (privacy, permissions, subscriptions, sign-in, account deletion), paywall and pricing, App Store listing, leaked keys, crash risks and analytics. Result: a READY / NOT READY report with the fix for each problem. Fixed price.
 - **Idea to App Store** (fixed scope) — the full process from idea check to a live, monetized native iOS app. Guarantee: if App Review rejects the app Titanix built, it is fixed and resubmitted at no extra cost until approved. Fixed price.
-- Process and details: https://www.titanix.studio/ship (order the audit without a call: https://www.titanix.studio/ship#order)
+- [Process and details](https://www.titanix.studio/ship) ([order the audit without a call](https://www.titanix.studio/ship#order))
 
 ## App Review rejection guides
 
-Plain-English guides to the App Store Review Guidelines that reject apps most often (2.1, 2.3, 2.3.3, 3.1.1, 3.1.2, 4.3, 4.8, 5.1.1, 5.1.1(v), 4.2 Minimum Functionality, 1.2 User-Generated Content incl. AI content, 5.1.2(i) sharing data with third-party AI), with causes, fixes and what to tell App Review: https://www.titanix.studio/app-review
+Plain-English guides to the App Store Review Guidelines that reject apps most often (2.1, 2.3, 2.3.3, 3.1.1, 3.1.2, 4.3, 4.8, 5.1.1, 5.1.1(v), 4.2 Minimum Functionality, 1.2 User-Generated Content incl. AI content, 5.1.2(i) sharing data with third-party AI), with causes, fixes and what to tell App Review. [All guides](https://www.titanix.studio/app-review)
 
-Free rejection-risk check (12 yes/no questions, runs in the browser): https://www.titanix.studio/app-review/check
+- [Guideline 2.1: App Completeness](https://www.titanix.studio/app-review/guideline-2-1-app-completeness)
+- [Guideline 2.3.3: Accurate Metadata: screenshots](https://www.titanix.studio/app-review/guideline-2-3-3-screenshots)
+- [Guideline 2.3: Accurate Metadata](https://www.titanix.studio/app-review/guideline-2-3-accurate-metadata)
+- [Guideline 3.1.1: In-App Purchase](https://www.titanix.studio/app-review/guideline-3-1-1-in-app-purchase)
+- [Guideline 3.1.2: Subscriptions](https://www.titanix.studio/app-review/guideline-3-1-2-subscriptions)
+- [Guideline 4.3: Spam](https://www.titanix.studio/app-review/guideline-4-3-spam)
+- [Guideline 4.8: Login Services](https://www.titanix.studio/app-review/guideline-4-8-sign-in-with-apple)
+- [Guideline 5.1.1: Data Collection and Storage](https://www.titanix.studio/app-review/guideline-5-1-1-privacy)
+- [Guideline 5.1.1(v): Account Sign-In](https://www.titanix.studio/app-review/guideline-5-1-1-v-account-deletion)
+- [Guideline 4.2: Minimum Functionality](https://www.titanix.studio/app-review/guideline-4-2-minimum-functionality)
+- [Guideline 1.2: User-Generated Content](https://www.titanix.studio/app-review/guideline-1-2-user-generated-content)
+- [Guideline 5.1.2(i): Data Use and Sharing: third-party AI](https://www.titanix.studio/app-review/guideline-5-1-2-third-party-ai)
+
+[Free rejection-risk check](https://www.titanix.studio/app-review/check) (12 yes/no questions, runs in the browser)
 
 ## How we work
 
@@ -58,10 +71,10 @@ Discover (scope the v1) → Build the MVP (weekly working builds) → Launch (Ap
 
 ## Contact
 
-- Project brief form: https://www.titanix.studio/#contact
-- Book a call: https://cal.com/titanix (15 min intro: https://cal.com/titanix/15min, 30 min project call: https://cal.com/titanix/30min)
+- [Project brief form](https://www.titanix.studio/#contact)
+- [Book a call](https://cal.com/titanix) ([15 min intro](https://cal.com/titanix/15min), [30 min project call](https://cal.com/titanix/30min))
 - Email: hello@titanix.studio
 - WhatsApp: +372 5395 1655
-- Instagram: https://instagram.com/titanix.studio
-- Link hub: https://www.titanix.dev (titanix.dev was the old domain; every other titanix.dev URL redirects to the same path on www.titanix.studio)
-- App Store developer page: https://apps.apple.com/developer/menan-sali/id1868946895
+- [Instagram](https://instagram.com/titanix.studio)
+- [Link hub](https://www.titanix.dev) (titanix.dev was the old domain; every other titanix.dev URL redirects to the same path on www.titanix.studio)
+- [App Store developer page](https://apps.apple.com/developer/menan-sali/id1868946895)

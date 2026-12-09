@@ -21,6 +21,7 @@ export default function GuidesPage() {
       <main className="pt-16">
         <section className="section">
           <SectionHead
+            as="h1"
             n={String(GUIDES.length).padStart(2, '0')}
             label="App Review"
             id="guides-title"

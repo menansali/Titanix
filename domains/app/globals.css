@@ -529,6 +529,35 @@ a {
 .btn {
   will-change: transform;
 }
+/* Darker glass for the secondary buttons and the chip, so the moving worlds don't read through them. */
+.btn:not(.btn-primary),
+.chip {
+  background: rgba(14, 8, 10, 0.38);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+.btn:not(.btn-primary):hover {
+  background: rgba(14, 8, 10, 0.5);
+}
+.btn-primary {
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 600px) {
+  /* Primary full width, the two secondary actions side by side. */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 340px;
+  }
+  .actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+  .btn {
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+}
 /* Readability over the brighter worlds. */
 .hero::before {
   content: '';

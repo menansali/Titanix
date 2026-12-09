@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = getNote((await params).slug);
   if (!n) return {};
   return {
-    title: n.title,
+    // Long titles go out without the " — Titanix Studio" suffix so search results don't cut them.
+    title: n.title.length > 42 ? { absolute: n.title } : n.title,
     description: n.summary,
     alternates: { canonical: `/notes/${n.slug}` },
     authors: [{ name: FOUNDER.name, url: FOUNDER.linkedin }],

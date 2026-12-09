@@ -13,7 +13,7 @@ const TITLE = 'Will my app get rejected? Free App Store rejection-risk check';
 const DESCRIPTION = `Answer ${RISK_QUESTIONS.length} yes-or-no questions about your iOS app and see which App Review guidelines it is likely to trip, with the fix for each. Built for apps made with AI tools. Free, nothing leaves your browser.`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/app-review/check' },
   openGraph: { url: `${SITE_URL}/app-review/check`, title: TITLE, description: DESCRIPTION },

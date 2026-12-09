@@ -50,7 +50,7 @@ export default function Footer() {
                 {CONTACT.booking.map((b, i) => (
                   <span key={b.url}>
                     {i > 0 && ' · '}
-                    <BookingLink href={b.url} slot={b.label} className="text-titanix-text transition-colors hover:text-titanix-muted">
+                    <BookingLink href={b.url} slot={b.label} className="text-titanix-text underline decoration-titanix-text/30 underline-offset-4 transition-colors hover:text-titanix-muted">
                       {b.label}
                     </BookingLink>
                   </span>

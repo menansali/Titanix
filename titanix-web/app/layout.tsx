@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   category: 'technology',
   alternates: {
     canonical: '/',
-    types: { 'application/rss+xml': [{ url: '/notes/feed.xml', title: 'Titanix Notes' }] },
+    types: { 'application/rss+xml': [{ url: '/notes/feed.xml', title: 'Titanix Studio Notes' }] },
   },
   openGraph: {
     type: 'website',

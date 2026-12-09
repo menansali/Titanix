@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: site.description,
     alternates: { canonical: '/' },
-    icons: { icon: `/icons/${site.key}.svg` },
+    icons: { icon: `/icons/${site.key}.svg`, apple: `/s/${site.key}/apple-icon` },
     openGraph: {
       type: 'website',
       url: `https://${site.domain}/`,
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description: `${site.line} ${site.lineEn}`,
       locale: 'mk_MK',
+      alternateLocale: ['en_US'],
     },
     twitter: { card: 'summary_large_image', title, description: `${site.line} ${site.lineEn}` },
   };
@@ -42,12 +43,22 @@ export default async function SitePage({ params }: Props) {
   const site = siteByKey((await params).site);
   if (!site) notFound();
   const [name, tld] = [site.domain.replace(/\.mk$/, ''), '.mk'];
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.domain,
+    url: `https://${site.domain}/`,
+    description: site.description,
+    inLanguage: ['mk', 'en'],
+    publisher: { '@type': 'Organization', name: STUDIO.name, url: STUDIO.url, email: STUDIO.email },
+  };
 
   return (
     <div
       className="screen"
       style={{ '--accent': site.accent, '--accent-ink': site.accentInk } as CSSProperties}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Scene site={site} />
       <Backdrop site={site} />
 
