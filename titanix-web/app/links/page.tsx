@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: 'Titanix Studio · Links' },
   description: 'Apps and websites, built by two people. Our apps, the studio site, and how to reach us.',
   robots: { index: false, follow: true },
-  alternates: { canonical: `${SITE_URL}/` },
+  // No canonical: Google advises against pairing it with noindex. Empty alternates drops the layout's.
+  alternates: {},
   openGraph: {
     type: 'website',
     siteName: 'Titanix Studio',

@@ -385,7 +385,7 @@ export const SITES: Site[] = [
   {
     slug: 'zaharieski',
     name: 'Zaharieski Consulting',
-    url: 'https://zaharieski-consulting.vercel.app',
+    url: 'https://zaharieski.mk',
     category: 'Website · Consultancy',
     blurb: 'A consultancy next to the court in Tetovo: valuations, expert reports, mediation and EU fund applications.',
     tech: ['Astro'],

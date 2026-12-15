@@ -28,7 +28,7 @@
 ## Websites and web apps
 
 - **[Säde Kodukoristus](https://sadekodukoristus.ee)** — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
-- **[Zaharieski Consulting](https://zaharieski-consulting.vercel.app)** — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
+- **[Zaharieski Consulting](https://zaharieski.mk)** — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
 - **Nuos Chairs** — a catalogue site for wedding and event chairs and tables (currently offline).
 
 ## Notes
