@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'next-view-transitions';
-import { LogoMark } from './Logo';
+import { LogoMark, Wordmark } from './Logo';
 import { OPEN_PALETTE } from './CommandPalette';
+import BookingLink from './ui/BookingLink';
+import { CONTACT } from '@/lib/data';
 
 const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE));
 
@@ -44,10 +46,10 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-[72px] w-full max-w-[90rem] items-center justify-between gap-5 px-5 sm:px-8">
-        <Link href="/" aria-label="Titanix Studio home" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-titanix-text">
-          <LogoMark size={30} />
+        <Link href="/" aria-label="Titanix Studio home" className="group flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-titanix-text">
+          <LogoMark size={30} animate />
           <span>
-            Titanix <span className="font-light text-titanix-muted">Studio</span>
+            <Wordmark /> <span className="font-light text-titanix-muted">Studio</span>
           </span>
         </Link>
 
@@ -73,9 +75,7 @@ export default function Navbar() {
               {mod}K
             </span>
           </button>
-          <Link href="/#contact" className="btn-primary !h-[42px] !px-[18px] !text-[15px]">
-            Start a project
-          </Link>
+          <CallButton className="btn-primary !h-[42px] !px-[18px] !text-[15px]" slot="nav" />
         </div>
 
         <button
@@ -115,11 +115,25 @@ export default function Navbar() {
               </button>
             </li>
           </ul>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-6 w-full">
-            Start a project
-          </Link>
+          <CallButton className="btn-primary mt-6 w-full" slot="nav-menu" />
         </div>
       )}
     </motion.header>
+  );
+}
+
+/** The one main action everywhere: a 15-minute intro call (Cal.com modal). */
+function CallButton({ className, slot }: { className: string; slot: string }) {
+  const call = CONTACT.booking[0];
+  if (!call)
+    return (
+      <Link href="/#contact" className={className}>
+        Start a project
+      </Link>
+    );
+  return (
+    <BookingLink href={call.url} slot={`${call.label}-${slot}`} className={className}>
+      Book a 15-min call
+    </BookingLink>
   );
 }

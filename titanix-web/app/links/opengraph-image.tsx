@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { MARK_SHAPES } from '@/components/Logo';
+import { MARK, HEAD_GREY_DARK } from '@/components/Logo';
 import { PROJECTS, SITES } from '@/lib/data';
 import { OG_SIZE } from '../_og/render';
 
@@ -21,10 +21,9 @@ const dataUrl = async (p: string) =>
   `data:image/${p.endsWith('.png') ? 'png' : 'jpeg'};base64,${(await readFile(pub(p))).toString('base64')}`;
 
 const Mark = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
-    {MARK_SHAPES.map((s, i) => (
-      <polygon key={i} points={s.points} fill={s.fill} />
-    ))}
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
+    <path d={MARK.body} fill="#FFFFFF" />
+    <path d={MARK.heads} fill={HEAD_GREY_DARK} />
   </svg>
 );
 

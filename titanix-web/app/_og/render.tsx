@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { MARK_SHAPES } from '@/components/Logo';
+import { MARK, WORD, HEAD_GREY } from '@/components/Logo';
 
 /*
  * Shared social-share card in the Gallery style: light canvas, Inter Tight
@@ -116,14 +116,17 @@ export async function renderCard({ kicker, title, subtitle, icon, phones = [], s
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <svg width={40} height={40} viewBox="0 0 100 100" fill="none">
-              {MARK_SHAPES.map((s, i) => (
-                <polygon key={i} points={s.points} fill={s.fill === '#FFFFFF' ? INK : s.fill} />
-              ))}
+            <svg width={40} height={40} viewBox="0 0 64 64" fill="none">
+              <path d={MARK.body} fill={INK} />
+              <path d={MARK.heads} fill={HEAD_GREY} />
             </svg>
-            <span style={{ fontFamily: 'Inter Tight', fontSize: 30, letterSpacing: -0.6 }}>
-              Titanix<span style={{ color: MUTED, marginLeft: 8 }}>Studio</span>
-            </span>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
+              <svg width={(30 * WORD.width) / WORD.upm} height={(30 * WORD.height) / WORD.upm} viewBox={`0 0 ${WORD.width} ${WORD.height}`}>
+                <path d={WORD.ink} fill={INK} />
+                <path d={WORD.dots} fill={HEAD_GREY} />
+              </svg>
+              <span style={{ fontFamily: 'Inter Tight', fontSize: 30, letterSpacing: -0.6, color: MUTED, lineHeight: 1, marginBottom: -6 }}>Studio</span>
+            </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column' }}>

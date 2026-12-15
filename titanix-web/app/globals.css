@@ -461,3 +461,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .links-pop { animation: none; }
 }
+
+/* Logo: the two heads (the founders) drop onto the T, one after the other. */
+.mark-head {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: head-drop 0.9s var(--ease) backwards;
+  transition: transform 0.5s var(--ease);
+}
+.mark-head-0 { animation-delay: 0.25s; }
+.mark-head-1 { animation-delay: 0.38s; }
+@keyframes head-drop {
+  0% { transform: translateY(-140%); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.group:hover .mark-head-0 { transform: translateY(-14%); }
+.group:hover .mark-head-1 { transform: translateY(-14%); transition-delay: 0.06s; }
+@media (prefers-reduced-motion: reduce) {
+  .mark-head { animation: none; transition: none; }
+  .group:hover .mark-head-0,
+  .group:hover .mark-head-1 { transform: none; }
+}

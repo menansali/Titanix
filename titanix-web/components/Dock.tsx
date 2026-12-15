@@ -54,8 +54,8 @@ export default function Dock() {
           className="band-dark fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 z-40 flex items-center gap-1 rounded-full p-1.5 shadow-[0_24px_60px_-20px_rgba(14,14,13,.6),0_0_0_1px_rgba(242,242,239,.14)]"
           style={{ x: '-50%' }}
         >
-          <a href="#top" aria-label="Back to top" className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-titanix-text/10">
-            <LogoMark size={22} />
+          <a href="#top" aria-label="Back to top" className="group flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-titanix-text/10">
+            <LogoMark size={22} animate />
           </a>
           {slot ? (
             <BookingLink

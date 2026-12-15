@@ -1,6 +1,7 @@
 import { PROJECTS, SITES } from './data';
 import { SCREENS } from './screens';
 import { kindOf, type Kind } from './work';
+import type { AppLive } from './appstore';
 
 /**
  * Everything the home page's "Selected work" shows, in one list: large media
@@ -25,6 +26,8 @@ export interface ShowItem {
   /** Two raw app screens, or one website capture. */
   phones?: string[];
   shot?: string;
+  /** One real result under the line: live rating and version for apps, the live address for sites. */
+  outcome?: string;
   /** Shown as a large media card rather than a text row. */
   card?: boolean;
 }
@@ -44,7 +47,20 @@ const LINES: Record<string, string> = {
 
 const pale = (hex: string) => `color-mix(in oklab, ${hex} 22%, #F2F2EF)`;
 
-export function showcase(): ShowItem[] {
+const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** Only what Apple's lookup reports right now; nothing when it is unavailable. */
+function appOutcome(a?: AppLive) {
+  if (!a) return undefined;
+  const parts: string[] = [];
+  if (a.rating && a.count) parts.push(`${a.rating.toFixed(1)}★ from ${a.count} rating${a.count === 1 ? '' : 's'}`);
+  parts.push(`v${a.version}, updated ${MONTH.format(new Date(a.released))}`);
+  return parts.join(' · ');
+}
+
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+export function showcase(live: Record<string, AppLive> = {}): ShowItem[] {
   const fromProjects: ShowItem[] = PROJECTS.map((p) => {
     const kind = kindOf(p);
     const screens = SCREENS[p.slug]?.screens;
@@ -61,6 +77,7 @@ export function showcase(): ShowItem[] {
       tint: p.accent ? pale(p.accent) : undefined,
       phones: screens ? [screens[0], screens[2]] : undefined,
       shot: p.slug === 'skeniraj' ? '/sites/skeniraj.jpg' : undefined,
+      outcome: kind === 'app' ? appOutcome(live[p.slug]) : p.url && !p.url.includes('apps.apple.com') ? `Live at ${host(p.url)}` : undefined,
     };
   });
 
@@ -74,6 +91,7 @@ export function showcase(): ShowItem[] {
     external: !!s.url,
     note: s.url ? undefined : 'Offline',
     shot: s.shot,
+    outcome: s.url ? `Live at ${host(s.url)}` : undefined,
   }));
 
   const all = [...fromProjects, ...fromSites];

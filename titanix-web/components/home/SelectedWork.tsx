@@ -199,6 +199,7 @@ const Card = forwardRef<HTMLElement, { item: ShowItem; span: Span; index: number
             <div className="min-w-0">
               <h3 className="text-[22px] font-medium leading-tight tracking-[-0.025em] s9:text-[24px]">{item.title}</h3>
               <p className="mt-1 max-w-[44ch] text-[16px] leading-snug text-titanix-muted">{item.line}</p>
+              {item.outcome && <p className="tabular mt-2 text-[14px] text-titanix-faint">{item.outcome}</p>}
             </div>
             <p className="flex shrink-0 items-center gap-1.5 pt-1 text-[15px] text-titanix-muted transition-colors duration-300 group-hover:text-titanix-text">
               <span className="hidden s6:inline">{item.meta.split(' · ')[0]} ·</span> {cta}
@@ -241,7 +242,7 @@ const Row = forwardRef<HTMLLIElement, { item: ShowItem }>(function Row({ item },
           {item.title}
         </span>
         <span className="order-3 col-span-2 text-titanix-muted s9:order-none s9:col-span-1">{item.line}</span>
-        <span className="hidden text-[15px] text-titanix-faint s9:block">{item.meta}</span>
+        <span className="tabular hidden text-[15px] text-titanix-faint s9:block">{item.outcome ?? item.meta}</span>
         <span className="text-right text-[15px] text-titanix-muted transition-colors group-hover:text-titanix-text">
           {item.note ?? (
             <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(.19,1,.22,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

@@ -6,13 +6,12 @@ import WordsUp from './home/WordsUp';
 
 // What happens after you get in touch, so nobody has to guess.
 const STEPS = [
-  'Write to us or book a call, and tell us where the app is.',
+  'Book a call or write, and tell us where the app or site is.',
   'We read what you have, then agree a fixed price before we begin.',
   'Weekly TestFlight builds until it’s live on the App Store.',
 ];
 
 const CHANNELS = [
-  { label: `WhatsApp ${CONTACT.whatsapp}`, href: CONTACT.whatsappUrl, channel: 'whatsapp' },
   { label: `Instagram ${CONTACT.instagram}`, href: CONTACT.instagramUrl, channel: 'instagram' },
   { label: 'LinkedIn', href: CONTACT.linkedinUrl, channel: 'linkedin' },
   { label: 'GitHub', href: CONTACT.githubUrl, channel: 'github' },
@@ -56,24 +55,41 @@ export default function Contact() {
         <div>
           {CONTACT.booking.length > 0 && (
             <div id="book" className="grid scroll-mt-24 gap-2.5">
-              {CONTACT.booking.map((b) => (
+              {CONTACT.booking.map((b, i) => (
                 <BookingLink
                   key={b.url}
                   href={b.url}
                   slot={b.label}
                   data-cursor="Book"
-                  className="group flex items-center justify-between gap-4 rounded-[20px] bg-titanix-deep px-6 py-[22px] transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:bg-titanix-text/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-titanix-text"
+                  className={`group flex items-center justify-between gap-4 rounded-[20px] px-6 transition-colors duration-500 ease-[cubic-bezier(.19,1,.22,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-titanix-text focus-visible:ring-offset-2 focus-visible:ring-offset-titanix-void ${
+                    i === 0
+                      ? 'bg-titanix-text py-[26px] text-titanix-void hover:bg-titanix-text/85'
+                      : 'bg-titanix-deep py-[18px] hover:bg-titanix-text/[0.12]'
+                  }`}
                 >
                   <span>
-                    <strong className="block text-[22px] font-normal tracking-[-0.02em]">{b.label}</strong>
-                    <span className="block text-[15px] text-titanix-muted">{b.note}</span>
+                    <strong className={`block font-normal tracking-[-0.02em] ${i === 0 ? 'text-[26px]' : 'text-[20px]'}`}>
+                      {i === 0 ? `Book a ${b.label.replace(' ', '-')} call` : `Or ${b.label}`}
+                    </strong>
+                    <span className={`block text-[15px] ${i === 0 ? 'text-titanix-void/65' : 'text-titanix-muted'}`}>{b.note}</span>
                   </span>
                   <Diagonal />
                 </BookingLink>
               ))}
             </div>
           )}
-          <p className="mt-[18px] text-[clamp(22px,2.2vw,30px)] font-light tracking-[-0.02em]">
+          <p className="mt-8 text-[15px] text-titanix-muted">Rather write?</p>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[19px] tracking-[-0.01em]">
+            <TrackedLink
+              href={CONTACT.whatsappUrl}
+              event="Contact clicked"
+              props={{ channel: 'whatsapp' }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-quiet !text-titanix-text"
+            >
+              WhatsApp
+            </TrackedLink>
             <TrackedLink
               href={`mailto:${CONTACT.email}`}
               event="Contact clicked"

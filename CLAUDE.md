@@ -57,7 +57,7 @@ Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`
 - Breakpoints: use the named screens `s6` (601px) and `s9` (900px).
 - Page transitions: `next-view-transitions`; `::view-transition-new(root)` sweeps up behind a soft mask.
 
-Avoid: yellow anywhere but the logo mark (its white strokes use `currentColor`), gradient text, glow shadows, icon-in-rounded-square card grids, stacking effects without a reason. Copy: plain and specific, no invented facts or numbers.
+The logo (`components/Logo.tsx`, 2026-12-15) is one colour: a T split into two halves with a round head on each (the two founders; design and code). The T uses `currentColor`, the heads and the two i-dots of the `Wordmark` (Inter Tight SemiBold outlines, extra space after the T) use `--c-faint`; 24 px and below use the single-colour `MARK_SMALL` cut. No brand colour anywhere. Avoid: yellow or any accent colour in the UI, gradient text, glow shadows, icon-in-rounded-square card grids, stacking effects without a reason. Copy: plain and specific, no invented facts or numbers.
 
 ## Other folders
 

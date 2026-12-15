@@ -4,13 +4,15 @@ import { useRef } from 'react';
 import { Link } from 'next-view-transitions';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
+
 const EASE = [0.19, 1, 0.22, 1] as const;
 
-const SERVICES = [
+const SERVICES: { title: string; text: string; link: { label: string; href: string }; offer?: string }[] = [
   {
     title: 'iOS apps',
     text: 'Native Swift and SwiftUI, widgets and subscriptions, from the first sketch through App Review.',
     link: { label: 'How we ship', href: '/ship' },
+    offer: 'launch',
   },
   {
     title: 'Websites & web apps',
@@ -21,6 +23,7 @@ const SERVICES = [
     title: 'App Rescue',
     text: 'Built it with AI and stuck in review? We keep what works, rebuild what Apple rejects, and ship it.',
     link: { label: 'Rescue my app', href: '/ship#rescue' },
+    offer: 'rescue',
   },
 ];
 
@@ -28,7 +31,9 @@ const SERVICES = [
  * The one dark block on the page. It opens out from an inset card to the full
  * width as it scrolls in, and the three services rise in one after another.
  */
-export default function Services() {
+/** `prices`: offer id → starting price from lib/data.ts (only offers that have one). */
+export default function Services({ prices = {} }: { prices?: Record<string, string> }) {
+  const fromOf = (id?: string) => (id ? prices[id] : undefined);
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.25'] });
@@ -66,6 +71,7 @@ export default function Services() {
                   >
                     <h3 className="text-[clamp(28px,2.4vw,36px)] font-medium leading-[1.05] tracking-[-0.035em]">{s.title}</h3>
                     <div>
+                      {fromOf(s.offer) && <p className="tabular mb-3 text-[15px] text-titanix-text">From {fromOf(s.offer)}</p>}
                       <p className="text-[17px] leading-[1.55] text-titanix-muted">{s.text}</p>
                       <span className="mt-7 inline-flex items-center gap-2 text-[15px]">
                         {s.link.label}

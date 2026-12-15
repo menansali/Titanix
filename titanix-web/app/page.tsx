@@ -7,12 +7,12 @@ import Studio from '@/components/Studio';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
-import { PROJECTS } from '@/lib/data';
-import { getRatings } from '@/lib/appstore';
+import { OFFERS, PROJECTS } from '@/lib/data';
+import { getLive, getRatings } from '@/lib/appstore';
 import { showcase } from '@/lib/showcase';
 
 export default async function Home() {
-  const ratings = await getRatings();
+  const [ratings, live] = await Promise.all([getRatings(), getLive()]);
   const icons = PROJECTS.filter((p) => p.icon && p.url?.includes('apps.apple.com')).map((p) => ({
     slug: p.slug,
     src: p.icon!,
@@ -26,10 +26,10 @@ export default async function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero ratings={ratings} icons={icons} />
         <Statement before="We draw every screen, then write the code. Our own apps" after={after} icons={icons} />
-        <SelectedWork items={showcase()} />
-        <Services />
+        <SelectedWork items={showcase(live)} />
+        <Services prices={Object.fromEntries(OFFERS.flatMap((o) => (o.from ? [[o.id, o.from]] : [])))} />
         <Studio />
         <Contact />
       </main>
