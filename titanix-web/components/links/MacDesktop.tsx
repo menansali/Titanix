@@ -16,7 +16,7 @@ import { CalendarDays, Github, Instagram, Linkedin, Mail, MessageCircle, Noteboo
 import { LogoMark } from '@/components/Logo';
 import Clock from '@/components/links/Clock';
 
-export type DesktopApp = { slug: string; name: string; category: string; icon: string; url: string };
+export type DesktopApp = { slug: string; name: string; category: string; icon: string; url: string; soon?: boolean };
 export type DesktopSite = { name: string; category: string; shot: string; url?: string };
 export type DesktopLinks = {
   site: string;
@@ -31,6 +31,12 @@ export type DesktopLinks = {
 };
 
 type WinId = 'apps' | 'websites';
+/* Windows open side by side in the space between the widget column and the desktop icons, so nothing is covered on load. */
+const LEFT = '348px';
+const FREE = '(100vw - 348px - 132px - 20px)';
+const APPS_W = `min(500px, calc(${FREE} * 0.47))`;
+const SITES_X = `calc(348px + ${APPS_W} + 20px)`;
+const SITES_W = `min(560px, calc(${FREE} - ${APPS_W}))`;
 const EASE = [0.19, 1, 0.22, 1] as const;
 
 /**
@@ -94,7 +100,9 @@ export default function MacDesktop({ apps, sites, links }: { apps: DesktopApp[];
               <br />
               built by two people.
             </p>
-            <span className="mt-2 block text-[12px] text-white/70">titanix.studio ↗</span>
+            <span className="mt-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#0E0E0D]">
+              See our work on titanix.studio <span aria-hidden="true">↗</span>
+            </span>
           </motion.a>
         </div>
 
@@ -115,12 +123,12 @@ export default function MacDesktop({ apps, sites, links }: { apps: DesktopApp[];
 
         <AnimatePresence>
           {open.includes('apps') && (
-            <Window key="apps" id="apps" title="Apps" subtitle={`${apps.length} on the App Store`} desk={desk} z={z('apps')} start={{ x: 'max(348px, calc(50% - 420px))', y: 32 }} width={540} onFocus={() => show('apps')} onClose={() => close('apps')}>
-              <div className="grid grid-cols-4 gap-x-4 gap-y-6 p-6">
+            <Window key="apps" id="apps" title="Apps" subtitle={`${apps.filter((a) => !a.soon).length} on the App Store`} desk={desk} z={z('apps')} start={{ x: LEFT, y: 24 }} width={APPS_W} onFocus={() => show('apps')} onClose={() => close('apps')}>
+              <div className="grid grid-cols-4 gap-x-3 gap-y-6 p-6">
                 {apps.map((a) => (
                   <a key={a.slug} href={a.url} target="_blank" rel="noopener" className="group flex flex-col items-center text-center">
-                    <span className="relative h-[72px] w-[72px] overflow-hidden rounded-[22%] shadow-[0_2px_6px_rgb(0_0_0/.18)] transition-transform duration-200 group-hover:-translate-y-0.5">
-                      <Image src={a.icon} alt="" fill sizes="72px" className="object-cover" />
+                    <span className={`relative h-[68px] w-[68px] overflow-hidden rounded-[22%] shadow-[0_2px_6px_rgb(0_0_0/.18)] transition-transform duration-200 group-hover:-translate-y-0.5 ${a.soon ? 'opacity-50 grayscale-[.3]' : ''}`}>
+                      <Image src={a.icon} alt="" fill sizes="68px" className="object-cover" />
                     </span>
                     <span className="mt-2 text-[12.5px] font-medium leading-tight text-[#0E0E0D]">{a.name}</span>
                     <span className="mt-0.5 text-[11px] leading-tight text-[#0E0E0D]/50">{a.category}</span>
@@ -130,13 +138,13 @@ export default function MacDesktop({ apps, sites, links }: { apps: DesktopApp[];
             </Window>
           )}
           {open.includes('websites') && (
-            <Window key="websites" id="websites" title="Websites" subtitle={`${sites.length} built for businesses`} desk={desk} z={z('websites')} start={{ x: 'calc(50% - 60px)', y: 190 }} width={560} onFocus={() => show('websites')} onClose={() => close('websites')}>
-              <div className="grid grid-cols-2 gap-5 p-6">
-                {sites.map((s) => {
+            <Window key="websites" id="websites" title="Websites" subtitle={`${sites.length} live`} desk={desk} z={z('websites')} start={{ x: SITES_X, y: 24 }} width={SITES_W} onFocus={() => show('websites')} onClose={() => close('websites')}>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-4 p-6">
+                {sites.map((s, i) => {
                   const body = (
                     <>
-                      <span className="relative block aspect-[16/10] overflow-hidden rounded-[10px] bg-[#e6e6e2] shadow-[0_1px_3px_rgb(0_0_0/.15)]">
-                        <Image src={s.shot} alt="" fill sizes="290px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                      <span className={`relative block overflow-hidden rounded-[10px] bg-[#e6e6e2] shadow-[0_1px_3px_rgb(0_0_0/.15)] ${i === 0 ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}>
+                        <Image src={s.shot} alt="" fill sizes={i === 0 ? '560px' : '280px'} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                       </span>
                       <span className="mt-2 flex items-baseline justify-between gap-2">
                         <span className="text-[13px] font-medium text-[#0E0E0D]">{s.name}</span>
@@ -146,7 +154,7 @@ export default function MacDesktop({ apps, sites, links }: { apps: DesktopApp[];
                     </>
                   );
                   return s.url ? (
-                    <a key={s.name} href={s.url} target="_blank" rel="noopener" className="group block">
+                    <a key={s.name} href={s.url} target="_blank" rel="noopener" className={`group block ${i === 0 ? 'col-span-2' : ''}`}>
                       {body}
                     </a>
                   ) : (
@@ -213,7 +221,7 @@ function Window({
   desk: React.RefObject<HTMLDivElement | null>;
   z: number;
   start: { x: number | string; y: number };
-  width: number;
+  width: number | string;
   onFocus: () => void;
   onClose: () => void;
 }) {

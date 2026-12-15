@@ -32,7 +32,7 @@ export default async function OpengraphImage() {
   const [medium, regular, shots, icons] = await Promise.all([
     readFile(join(og, 'InterTight-Medium.woff')),
     readFile(join(og, 'Inter-Regular.woff')),
-    Promise.all(SITES.slice(0, 4).map((s) => dataUrl(s.shot))),
+    Promise.all(['/sites/skeniraj.jpg', ...SITES.filter((s) => s.url).map((s) => s.shot)].slice(0, 4).map(dataUrl)),
     Promise.all(appIcons.map(dataUrl)),
   ]);
 
@@ -49,9 +49,9 @@ export default async function OpengraphImage() {
           overflow: 'hidden',
           color: '#fff',
           fontFamily: 'Inter',
-          backgroundColor: '#1b1a22',
+          backgroundColor: '#161513',
           backgroundImage:
-            'radial-gradient(circle at 12% 18%, rgba(255,92,138,.55), transparent 45%), radial-gradient(circle at 92% 30%, rgba(148,128,216,.65), transparent 45%), radial-gradient(circle at 40% 105%, rgba(217,164,65,.5), transparent 50%)',
+            'radial-gradient(circle at 15% 10%, rgba(255,255,255,.13), transparent 50%), radial-gradient(circle at 90% 30%, rgba(232,226,214,.07), transparent 45%), radial-gradient(circle at 50% 115%, rgba(120,112,98,.3), transparent 55%)',
         }}
       >
         {/* Menu bar */}

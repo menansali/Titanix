@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { CalendarDays, Github, Instagram, LayoutGrid, LifeBuoy, Linkedin, Mail, MessageCircle, NotebookPen } from 'lucide-react';
+import { CalendarDays, Github, Instagram, LifeBuoy, Linkedin, Mail, MessageCircle, NotebookPen } from 'lucide-react';
 import { LogoMark } from '@/components/Logo';
 import Clock from '@/components/links/Clock';
 import MacDesktop from '@/components/links/MacDesktop';
@@ -34,20 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
-type Tile = { label: string; href: string; icon: React.ReactNode; bg?: string };
+type Tile = { label: string; href: string; icon: React.ReactNode; bg?: string; soon?: boolean };
 
 const glyph = 'h-[46%] w-[46%]';
 
 export default function LinksPage() {
-  const apps: Tile[] = PROJECTS.filter((p) => p.icon && p.url?.includes('apps.apple.com')).map((p) => ({
+  const live = PROJECTS.filter((p) => p.icon && p.url?.includes('apps.apple.com'));
+  const soon = PROJECTS.filter((p) => p.icon && p.url && p.status === 'In Development');
+  const apps: Tile[] = [...live, ...soon].map((p) => ({
     label: p.title.split(':')[0],
     href: p.url!,
     icon: <Image src={p.icon!} alt="" fill sizes="64px" className="object-cover" />,
+    soon: p.status === 'In Development',
   }));
 
   const reach: Tile[] = [
-    { label: 'Work', href: `${SITE_URL}/#work`, icon: <LayoutGrid className={glyph} strokeWidth={1.8} />, bg: 'bg-[#F2F2EF] text-[#0E0E0D]' },
-    { label: 'Book a call', href: CONTACT.bookingProfile, icon: <CalendarDays className={glyph} strokeWidth={1.8} />, bg: 'bg-white text-[#E5484D]' },
     { label: 'Instagram', href: CONTACT.instagramUrl, icon: <Instagram className={glyph} strokeWidth={1.8} />, bg: 'bg-[#1d1d1b] text-white' },
     { label: 'LinkedIn', href: CONTACT.linkedinUrl, icon: <Linkedin className={glyph} strokeWidth={1.8} />, bg: 'bg-[#0A66C2] text-white' },
     { label: 'GitHub', href: CONTACT.githubUrl, icon: <Github className={glyph} strokeWidth={1.8} />, bg: 'bg-[#24292F] text-white' },
@@ -57,9 +58,9 @@ export default function LinksPage() {
 
   const dock: Tile[] = [
     { label: 'Website', href: SITE_URL, icon: <LogoMark size={30} />, bg: 'bg-[#F2F2EF] text-[#0E0E0D]' },
+    { label: 'Book a call', href: CONTACT.bookingProfile, icon: <CalendarDays className={glyph} strokeWidth={1.8} />, bg: 'bg-white text-[#E5484D]' },
     { label: 'WhatsApp', href: CONTACT.whatsappUrl, icon: <MessageCircle className={glyph} strokeWidth={1.8} />, bg: 'bg-[#25D366] text-white' },
     { label: 'Email', href: `mailto:${CONTACT.email}`, icon: <Mail className={glyph} strokeWidth={1.8} />, bg: 'bg-[#1E8CF5] text-white' },
-    { label: 'Instagram', href: CONTACT.instagramUrl, icon: <Instagram className={glyph} strokeWidth={1.8} />, bg: 'bg-[#1d1d1b] text-white' },
   ];
 
   let n = 0;
@@ -75,20 +76,31 @@ export default function LinksPage() {
       <span
         className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[23%] shadow-[0_1px_2px_rgb(0_0_0/.25)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-90 group-focus-visible:ring-2 group-focus-visible:ring-white ${t.bg ?? ''}`}
       >
-        {t.icon}
+        <span className={t.soon ? 'contents [&>img]:opacity-45' : 'contents'}>{t.icon}</span>
+        {t.soon && (
+          <span className="absolute inset-x-0 bottom-[12%] mx-auto w-fit rounded-full bg-black/55 px-1.5 py-px text-[9px] font-semibold uppercase tracking-[0.04em] text-white backdrop-blur">
+            Soon
+          </span>
+        )}
       </span>
-      {withLabel && <span className="max-w-full truncate text-[11.5px] text-white [text-shadow:0_1px_2px_rgb(0_0_0/.4)]">{t.label}</span>}
+      {withLabel && <span className={`max-w-full truncate text-[11.5px] [text-shadow:0_1px_2px_rgb(0_0_0/.4)] ${t.soon ? 'text-white/60' : 'text-white'}`}>{t.label}</span>}
     </a>
   );
 
-  const desktopApps = PROJECTS.filter((p) => p.icon && p.url?.includes('apps.apple.com')).map((p) => ({
+  const desktopApps = [...live, ...soon].map((p) => ({
     slug: p.slug,
     name: p.title.split(':')[0],
-    category: p.category.replace(/^iOS · /, ''),
+    category: p.status === 'In Development' ? 'Coming soon' : p.category.replace(/^iOS · /, ''),
     icon: p.icon!,
     url: p.url!,
+    soon: p.status === 'In Development',
   }));
-  const desktopSites = SITES.map((s) => ({ name: s.name, category: s.category.replace(/^Website · /, ''), shot: s.shot, url: s.url }));
+  // Live sites only: skeniraj (our own web app) first, then the sites we built for businesses.
+  const skeniraj = PROJECTS.find((p) => p.slug === 'skeniraj');
+  const desktopSites = [
+    ...(skeniraj?.url ? [{ name: skeniraj.title, category: 'QR menus · web app', shot: '/sites/skeniraj.jpg', url: skeniraj.url }] : []),
+    ...SITES.filter((s) => s.url).map((s) => ({ name: s.name, category: s.category.replace(/^Website · /, ''), shot: s.shot, url: s.url })),
+  ];
 
   return (
     <>
@@ -140,15 +152,16 @@ export default function LinksPage() {
             <br />
             built by two people.
           </p>
-          <span className="mt-2 block text-[12px] text-white/70">titanix.studio</span>
+          <span className="mt-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#0E0E0D]">
+            See our work on titanix.studio <span aria-hidden="true">↗</span>
+          </span>
         </a>
 
         <div className="mt-7 grid grid-cols-4 gap-x-[22px] gap-y-4 px-1">{[...apps, ...reach].map((t) => icon(t))}</div>
 
         <div className="mt-auto pt-6">
-          <div className="mb-3 flex justify-center gap-1.5" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+          <div className="mb-3 flex justify-center" aria-hidden="true">
+            <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
           </div>
           <nav aria-label="Contact" className="grid grid-cols-4 gap-x-[22px] rounded-[30px] bg-white/15 p-3.5 backdrop-blur-xl">
             {dock.map((t) => icon(t, false))}
