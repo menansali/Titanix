@@ -14,7 +14,7 @@ export default function OpengraphImage() {
     kicker: 'Design and development studio',
     title: 'Apps and websites, built by two people.',
     subtitle: `${count} apps on the App Store, ${sites} websites live.`,
-    sites: ['/sites/sade.jpg', '/sites/rafi.jpg'],
+    sites: ['/sites/sade.jpg', '/sites/zaharieski.jpg'],
     phones: ['/screens/lovly/01.jpg'],
   });
 }

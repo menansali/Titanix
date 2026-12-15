@@ -2,10 +2,27 @@
 
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { WORD } from '../Logo';
+
+/** Letter x-ranges in WORD's units: T, i, t, a, n, i, x. */
+const EDGES = [1300, 1750, 2460, 3460, 4600, 5050, Infinity];
+
+/** The logo's outlines split into one group per letter, the i-dots attached to their i. */
+function letters() {
+  const ink = WORD.ink.split(/(?=M)/);
+  const dots = WORD.dots.split(/(?=M)/);
+  const groups: { ink: string; dot?: string }[] = EDGES.map(() => ({ ink: '' }));
+  const at = (d: string) => EDGES.findIndex((e) => parseFloat(d.slice(1)) < e);
+  for (const d of ink) groups[at(d)].ink += d;
+  for (const d of dots) groups[at(d)].dot = d;
+  return groups;
+}
+const LETTERS = letters();
 
 /**
- * The giant "Titanix" at the foot of every page. Letters rise in a stagger
- * as the footer arrives, and the word slides up a little with the scroll.
+ * The giant "Titanix" at the foot of every page, drawn from the same outlines
+ * as the logo's wordmark (grey i-dots, extra room after the T). Letters rise
+ * in a stagger as the footer arrives, and the word slides up with the scroll.
  */
 export default function Wordmark() {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,33 +30,28 @@ export default function Wordmark() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const y = useTransform(scrollYProgress, [0, 1], ['18%', '0%']);
 
-  // One tight word sized to the footer's width (container query units), not
-  // letters spread apart. Each letter clips only its rise, with headroom for
-  // the i dots; the last letter keeps no negative tracking so the x isn't cut.
   return (
-    <div ref={ref} aria-hidden="true" className="select-none overflow-hidden [container-type:inline-size]">
-      <motion.div
-        style={reduce ? undefined : { y }}
-        initial="hidden"
-        whileInView="shown"
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ staggerChildren: 0.05 }}
-        className="flex justify-center whitespace-nowrap font-display text-[34cqw] font-semibold leading-[0.8] tracking-[-0.025em]"
-      >
-        {'Titanix'.split('').map((ch, i, all) => (
-          <span
-            key={i}
-            className={`inline-block -mt-[0.14em] pt-[0.14em] pb-[0.04em] [overflow-x:visible] [overflow-y:clip] ${i === all.length - 1 ? 'tracking-normal' : ''}`}
-          >
-            <motion.span
-              className="inline-block"
-              variants={reduce ? undefined : { hidden: { y: '110%' }, shown: { y: '0%' } }}
+    <div ref={ref} aria-hidden="true" className="select-none overflow-hidden">
+      <motion.div style={reduce ? undefined : { y }}>
+        <motion.svg
+          viewBox={`0 -20 ${WORD.width} ${WORD.height + 60}`}
+          className="mx-auto block w-full overflow-hidden"
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ staggerChildren: 0.05 }}
+        >
+          {LETTERS.map((l, i) => (
+            <motion.g
+              key={i}
+              variants={reduce ? undefined : { hidden: { y: WORD.height * 1.1 }, shown: { y: 0 } }}
               transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] }}
             >
-              {ch}
-            </motion.span>
-          </span>
-        ))}
+              <path d={l.ink} fill="currentColor" />
+              {l.dot && <path d={l.dot} fill="rgb(var(--c-faint))" />}
+            </motion.g>
+          ))}
+        </motion.svg>
       </motion.div>
     </div>
   );

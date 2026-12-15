@@ -25,6 +25,7 @@ const nextConfig = {
       // The background note was replaced by the hero note (the background is gone).
       { source: '/notes/how-the-background-of-this-site-works', destination: '/notes/how-the-hero-of-this-site-works', permanent: true },
       // Qaza Qada was renamed Tevekkul Vakti, now Tevekkul (same App Store app).
+      { source: '/hardware', destination: '/', permanent: true },
       { source: '/work/qaza-qada', destination: '/work/tevekkul-vakti', permanent: true },
     ];
   },

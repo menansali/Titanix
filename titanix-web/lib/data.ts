@@ -48,7 +48,7 @@ export interface Stat {
   label: string;
 }
 
-// The three disciplines.
+// The two disciplines.
 export const PILLARS: Pillar[] = [
   {
     id: 'ios',
@@ -65,14 +65,6 @@ export const PILLARS: Pillar[] = [
       'Web products with accounts, billing, multi-tenant dashboards and APIs, deployed and running in production.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'tRPC', 'Stripe'],
     examples: ['skeniraj'],
-  },
-  {
-    id: 'iot',
-    title: 'Hardware + app',
-    description:
-      'Firmware, sensors and long-range radio on one side, the iOS app and the data pipeline on the other, built by the same two people.',
-    stack: ['C++', 'Arduino', 'Raspberry Pi', 'LoRa', 'FastAPI'],
-    examples: ['env-monitor', 'edge-lora', 'aer'],
   },
 ];
 
@@ -333,28 +325,34 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
-
-  // ── IoT lab ────────────────────────────────────────────────
-  // Hardware work from the studio's early years — no public listing.
+  // ── Coming soon ────────────────────────────────────────────
+  // Built and live on the web; not on the App Store yet. Add the App Store
+  // URL (and screens/case study) once each is released.
   {
-    id: 7,
-    slug: 'env-monitor',
-    title: 'Env Monitor Pro',
-    category: 'IoT · Air quality',
-    status: 'Lab',
-    description:
-      'Automated indoor/outdoor environmental monitoring collecting PM1, PM2.5, PM10 and humidity from an OPC-N3 particle sensor on a Raspberry Pi, visualised in live Grafana dashboards.',
-    tech: ['Raspberry Pi 4', 'Python', 'Bash', 'OPC-N3', 'Grafana'],
+    id: 9,
+    slug: 'tookt',
+    accent: '#E5B26A',
+    title: 'Tookt',
+    category: 'iOS · Health',
+    year: '2026',
+    status: 'In Development',
+    icon: '/apps/tookt.png',
+    url: 'https://tookt.app',
+    description: 'A pill reminder that shows the whole family when Mom took her pills: a family check-in for medicines, with widgets, a Live Activity and an Apple Watch app.',
+    tech: ['SwiftUI', 'WidgetKit', 'ActivityKit', 'watchOS', 'StoreKit 2'],
   },
   {
-    id: 8,
-    slug: 'edge-lora',
-    title: 'Edge LoRa Network',
-    category: 'IoT · Embedded',
-    status: 'Lab',
-    description:
-      'A long-range sensor network on LilyGO T-Beam and Arduino Nano 33 BLE nodes, tuned for low power with custom sleep cycles and a lean radio protocol.',
-    tech: ['C++', 'Arduino', 'LilyGO T-Beam', 'LoRa', 'Nano 33 BLE'],
+    id: 10,
+    slug: 'pawtumi',
+    accent: '#D3954F',
+    title: 'Pawtumi',
+    category: 'iOS · Pets',
+    year: '2026',
+    status: 'In Development',
+    icon: '/apps/pawtumi.png',
+    url: 'https://pawtumi.app',
+    description: 'Turns a few photos of a dog or cat into a 3D clay mascot for the Home Screen, next to a free health passport with vaccine and medication records and reminders.',
+    tech: ['SwiftUI', 'WidgetKit', 'Next.js'],
   },
 ];
 
@@ -383,15 +381,6 @@ export const SITES: Site[] = [
     blurb: 'Home cleaning in Estonia with a price calculator, online booking and an admin for texts and prices, in Estonian, English and Russian.',
     tech: ['Next.js', 'Neon Postgres'],
     shot: '/sites/sade.jpg',
-  },
-  {
-    slug: 'rafi',
-    name: 'Rafi Company',
-    url: 'https://raficompany.vercel.app',
-    category: 'Website · Wheels & tyres',
-    blurb: 'Alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.',
-    tech: ['Next.js'],
-    shot: '/sites/rafi.jpg',
   },
   {
     slug: 'zaharieski',

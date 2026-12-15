@@ -33,7 +33,7 @@ export interface ShowItem {
 }
 
 /** Cards, in order. Everything else becomes a text row. */
-const FEATURED = ['lovly', 'sade', 'memopix', 'rafi', 'aer', 'zaharieski', 'skeniraj', 'tevekkul-vakti'];
+const FEATURED = ['lovly', 'sade', 'memopix', 'aer', 'tookt', 'pawtumi', 'zaharieski', 'skeniraj', 'tevekkul-vakti'];
 
 /** Short card sentences; the data file's descriptions are written for the case studies. */
 const LINES: Record<string, string> = {
@@ -43,7 +43,12 @@ const LINES: Record<string, string> = {
   aer: 'Live air quality for 35 cities in North Macedonia.',
   'pet-portraits': 'One photo of a pet, 15+ portrait styles.',
   skeniraj: 'QR menus for restaurants, bars and cafés.',
+  tookt: 'A pill reminder that shows the family when Mom took her pills.',
+  pawtumi: 'Your pet as a 3D clay mascot, plus a free health passport.',
 };
+
+/** Captures of a project's own website, for cards without raw app screens. */
+const SHOTS: Record<string, string> = { skeniraj: '/sites/skeniraj.jpg' };
 
 const pale = (hex: string) => `color-mix(in oklab, ${hex} 22%, #F2F2EF)`;
 
@@ -69,15 +74,22 @@ export function showcase(live: Record<string, AppLive> = {}): ShowItem[] {
       kind,
       title: p.title.split(':')[0],
       line: LINES[p.slug] ?? p.description.split('. ')[0],
-      meta: kind === 'app' ? 'iOS app' : kind === 'hardware' ? 'Hardware' : 'SaaS',
+      meta: kind === 'app' ? 'iOS app' : 'SaaS',
       href: p.caseStudy ? `/work/${p.slug}` : p.url,
       external: !p.caseStudy && !!p.url,
       note: p.status === 'Lab' ? 'Lab' : undefined,
       icon: p.icon,
       tint: p.accent ? pale(p.accent) : undefined,
       phones: screens ? [screens[0], screens[2]] : undefined,
-      shot: p.slug === 'skeniraj' ? '/sites/skeniraj.jpg' : undefined,
-      outcome: kind === 'app' ? appOutcome(live[p.slug]) : p.url && !p.url.includes('apps.apple.com') ? `Live at ${host(p.url)}` : undefined,
+      shot: SHOTS[p.slug],
+      outcome:
+        p.status === 'In Development' && p.url
+          ? `Coming soon to the App Store · ${host(p.url)}`
+          : kind === 'app'
+            ? appOutcome(live[p.slug])
+            : p.url && !p.url.includes('apps.apple.com')
+              ? `Live at ${host(p.url)}`
+              : undefined,
     };
   });
 

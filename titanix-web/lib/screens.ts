@@ -20,4 +20,6 @@ export const SCREENS: Record<string, Screens> = {
   memopix: { screens: five('memopix'), reel: '/screens/memopix/reel.mp4' },
   'tevekkul-vakti': { screens: five('tevekkul-vakti') },
   aer: { screens: five('aer') },
+  tookt: { screens: [1, 2, 3, 4].map((n) => `/screens/tookt/0${n}.jpg`) },
+  pawtumi: { screens: [1, 2, 3, 4].map((n) => `/screens/pawtumi/0${n}.jpg`) },
 };

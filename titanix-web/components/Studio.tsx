@@ -39,13 +39,8 @@ export default function Studio() {
               company in Estonia.
             </p>
             <p>
-              We started in 2021 as a hardware-and-software shop: Arduino, Raspberry Pi, LoRa sensor networks, even radio
-              propagation modelling on real terrain. That is why we still take on IoT work, and why we are happy to own a product
-              from the firmware to the App Store listing. If your product has a device in it,{' '}
-              <Link href="/hardware" className="link-quiet">
-                we build that side too
-              </Link>
-              .
+              We started in 2021. Today we do two things, and only these: iOS apps, and websites and web apps for
+              businesses.
             </p>
             <p>
               Every app we ship, ours or a client&apos;s, goes through the same launch process and the same checks before Apple

@@ -21,7 +21,6 @@ const FILTERS: { id: 'all' | Kind; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'app', label: 'Apps' },
   { id: 'website', label: 'Websites' },
-  { id: 'hardware', label: 'Hardware' },
 ];
 
 type Span = 'lg' | 'sm' | 'full';

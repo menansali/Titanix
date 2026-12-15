@@ -10,7 +10,6 @@ const NAV = [
   { label: 'Services', href: '/#offers' },
   { label: 'Rejection guides', href: '/app-review' },
   { label: 'Rejection-risk check', href: '/app-review/check' },
-  { label: 'Hardware + app', href: '/hardware' },
   { label: 'Studio', href: '/#studio' },
   { label: 'Notes', href: '/notes' },
   { label: 'Contact', href: '/#contact' },

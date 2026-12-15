@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: 'Is this only for iOS?',
-    a: 'This process is for iOS apps. We also build the hardware side of connected products, and SaaS platforms, on the usual project process.',
+    a: 'This process is for iOS apps. Websites and web apps run on our usual project process: a fixed scope agreed before we start.',
   },
 ];
 
@@ -254,15 +254,6 @@ export default function ShipPage() {
                 <dt className="font-display text-xl font-light tracking-[-0.03em] sm:text-2xl">{f.q}</dt>
                 <dd className="text-lg leading-relaxed text-titanix-muted">
                   {f.a}
-                  {f.q.startsWith('Is this only') && (
-                    <>
-                      {' '}
-                      <Link href="/hardware" className="text-titanix-text underline decoration-titanix-border underline-offset-4 hover:decoration-titanix-text">
-                        Hardware + app
-                      </Link>
-                      .
-                    </>
-                  )}
                 </dd>
               </div>
             ))}

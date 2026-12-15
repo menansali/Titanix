@@ -1,16 +1,15 @@
 # Titanix Studio
 
-> Titanix Studio (formerly Titanix) is a two-person studio (est. 2021), a designer and a developer, that designs and builds iOS apps and websites. It has five apps of its own on the App Store and has built websites and web apps for businesses. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying, and builds the hardware side of connected products (firmware, LoRa, sensors) with the app. [Website](https://www.titanix.studio)
+> Titanix Studio (formerly Titanix) is a two-person studio (est. 2021), a designer and a developer, that designs and builds iOS apps and websites. It has five apps of its own on the App Store and has built websites and web apps for businesses. It takes other people's apps, from an idea or an AI-built prototype that is stuck in App Review, to approved and paying. [Website](https://www.titanix.studio)
 
 ## People
 
-- **Menan Sali**, co-founder. Computer Science graduate (South East European University); builds native iOS apps and their backends, and RF/IoT systems. [LinkedIn](https://www.linkedin.com/in/menansali/) · [GitHub](https://github.com/menansali)
+- **Menan Sali**, co-founder. Computer Science graduate (South East European University); builds native iOS apps and their backends. [LinkedIn](https://www.linkedin.com/in/menansali/) · [GitHub](https://github.com/menansali)
 
 ## What we do
 
 - **iOS Apps** — Native iOS applications in Swift & SwiftUI: on-device and cloud AI, WidgetKit, Live Activities, StoreKit subscriptions, full App Store launches.
 - **Websites & web apps** — Business websites and web apps (booking, price calculators, catalogues, multi-tenant dashboards and billing). Typical stack: Next.js, TypeScript, PostgreSQL, Stripe.
-- **Hardware + app** — Connected products end to end: embedded firmware, LoRa/BLE/Wi-Fi links, sensor data pipelines, and the native iOS app. [Details](https://www.titanix.studio/hardware)
 
 ## Shipped products
 
@@ -21,17 +20,16 @@
 - **Pet Portraits: AI Dog & Cat** (iOS, AI) — turns one dog or cat photo into gallery-grade AI portraits and animated Living Portraits. [Case study](https://www.titanix.studio/work/pet-portraits) — [App Store](https://apps.apple.com/app/id6793742748)
 - **skeniraj.mk** (SaaS, Hospitality) — QR-menu platform for restaurants and hotels with a multi-tenant dashboard and billing. [Case study](https://www.titanix.studio/work/skeniraj) — [Live](https://skeniraj.mk)
 
+## Coming soon
+
+- **[Tookt](https://tookt.app)** (iOS, Health) — a pill reminder that shows the whole family when Mom took her pills. Not on the App Store yet.
+- **[Pawtumi](https://pawtumi.app)** (iOS, Pets) — turns photos of a dog or cat into a 3D clay mascot for the Home Screen, with a free health passport. Not on the App Store yet.
+
 ## Websites and web apps
 
 - **[Säde Kodukoristus](https://sadekodukoristus.ee)** — home cleaning in Estonia: price calculator, online booking, admin for texts and prices; Estonian, English, Russian.
-- **[Rafi Company](https://raficompany.vercel.app)** — alloy wheels and tyres in Tetovo: search by tyre size or car, see the wheels on the car, book fitting online.
 - **[Zaharieski Consulting](https://zaharieski-consulting.vercel.app)** — consultancy in Tetovo: valuations, expert reports, mediation, EU fund applications.
 - **Nuos Chairs** — a catalogue site for wedding and event chairs and tables (currently offline).
-
-## IoT lab work
-
-- **Env Monitor Pro** — indoor/outdoor particulate (PM1/PM2.5/PM10) and humidity monitoring on Raspberry Pi with an OPC-N3 sensor and Grafana dashboards.
-- **Edge LoRa Network** — low-power long-range sensor network on LilyGO T-Beam and Arduino Nano 33 BLE nodes.
 
 ## Notes
 

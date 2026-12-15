@@ -128,12 +128,6 @@ export default function Offers({ more = true, promise = true }: { n?: string; mo
         </figure>
       )}
 
-      <p className="mt-10 flex flex-col gap-3 text-titanix-muted sm:flex-row sm:items-baseline sm:justify-between">
-        <span>Building a physical product? We write the firmware and the app that pairs with it.</span>
-        <Link href="/hardware" className="link-quiet self-start">
-          Hardware + app <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </p>
     </section>
   );
 }

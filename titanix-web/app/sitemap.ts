@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/ship`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/hardware`, lastModified: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/app-review`, lastModified: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/app-review/check`, lastModified: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.8 },
     ...GUIDES.map((g) => ({

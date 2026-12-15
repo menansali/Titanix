@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   keywords: [
     'iOS app studio', 'App Store rejection', 'App Review help', 'AI-built app to App Store',
     'Lovable app App Store', 'Rork app App Store', 'Swift', 'SwiftUI', 'product studio',
-    'IoT companion app', 'LoRa', 'embedded firmware', 'web design studio', 'website development', 'Titanix', 'Titanix Studio',
+    'web design studio', 'website development', 'Titanix', 'Titanix Studio',
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -130,7 +130,7 @@ const structuredData = {
       areaServed: 'Worldwide',
       knowsAbout: [
         'iOS development', 'Swift', 'SwiftUI', 'App Store Review Guidelines',
-        'App Store launch', 'IoT systems', 'embedded firmware', 'LoRa', 'Next.js',
+        'App Store launch', 'Next.js', 'web development',
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -191,7 +191,6 @@ const paletteItems: PaletteItem[] = [
   { group: 'Pages', label: 'Offers', hint: OFFERS.map((o) => o.title).join(' · '), href: '/#offers', keywords: 'pricing services' },
   { group: 'Pages', label: 'How we ship', href: '/ship', keywords: 'process launch steps faq' },
   { group: 'Pages', label: 'App Review rejection guides', href: '/app-review', keywords: 'rejected guideline apple' },
-  { group: 'Pages', label: 'Hardware + app', href: '/hardware', keywords: 'iot firmware lora sensors device bluetooth' },
   { group: 'Pages', label: 'Studio', href: '/#studio', keywords: 'founder about team' },
   { group: 'Pages', label: 'Notes', href: '/notes', keywords: 'blog writing' },
   { group: 'Pages', label: 'Contact', href: '/#contact' },

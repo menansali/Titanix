@@ -1,10 +1,10 @@
 import { PROJECTS, SITES, type Project } from './data';
 import { SCREENS } from './screens';
 
-export type Kind = 'app' | 'website' | 'hardware';
+export type Kind = 'app' | 'website';
 
 export const kindOf = (p: Project): Kind =>
-  p.category.startsWith('iOS') ? 'app' : p.category.startsWith('IoT') ? 'hardware' : 'website';
+  p.category.startsWith('iOS') ? 'app' : 'website';
 
 /** Live websites: skeniraj plus every site in SITES that still has a URL. */
 export const LIVE_SITES = 1 + SITES.filter((s) => s.url).length;
