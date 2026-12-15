@@ -58,7 +58,7 @@ export default function Hero({ ratings, icons }: { ratings: Ratings | null; icon
           className="display max-w-[13ch] text-[clamp(50px,6.6vw,112px)] !leading-[0.95]"
         >
           <span className="block overflow-hidden pb-[0.08em]">
-            <span className="rise">Apps and websites,</span>
+            <span className="rise">Apps and websites,</span>{' '}
           </span>
           <span className="block overflow-hidden pb-[0.08em]">
             <span className="rise text-titanix-muted" style={{ animationDelay: '0.08s' }}>

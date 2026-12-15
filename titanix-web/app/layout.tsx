@@ -119,7 +119,8 @@ const structuredData = {
       },
       email: CONTACT.email,
       telephone: CONTACT.whatsapp,
-      sameAs: [CONTACT.instagramUrl],
+      sameAs: [CONTACT.instagramUrl, 'https://apps.apple.com/developer/menan-sali/id1868946895'],
+      address: { '@type': 'PostalAddress', addressLocality: CONTACT.city, addressCountry: 'MK' },
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'sales',

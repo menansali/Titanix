@@ -45,7 +45,7 @@ Vercel deploys on push to `master` (Vercel project `titanix`, root `titanix-web`
 - **Page transitions:** `next-view-transitions` wraps the layout; use its `Link` (or `components/ui/TrackedLink.tsx`) for internal links. App icons/titles share `view-transition-name`s (`icon-<slug>`, `title-<slug>`) between work cards and case-study headers.
 - **Contact form:** `components/ContactForm.tsx` → `app/api/contact/route.ts` → Resend (needs `RESEND_API_KEY`). Without the key the route returns 503 and the form opens a pre-filled `mailto:` instead. Shared options/formatting in `lib/contact.ts`.
 - **Analytics:** Vercel Analytics + Speed Insights (real-visitor Core Web Vitals; must be enabled in the Vercel dashboard) in `app/layout.tsx`; custom events via `components/ui/TrackedLink.tsx`, `BookingLink` and the form.
-- **SEO/GEO:** `app/layout.tsx` (metadata + Organization/WebSite/portfolio JSON-LD), `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, `public/llms.txt`. When project content changes, update `llms.txt` too and re-ping IndexNow (key file in `public/`).
+- **SEO/GEO:** `app/layout.tsx` (metadata + Organization/WebSite/portfolio JSON-LD), `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, `public/llms.txt`. When project content changes, update `llms.txt` too and re-ping IndexNow (key file in `public/`). Sitemap `lastmod` comes from real dates (guide `checked`, note `date`, and `CONTENT_UPDATED` in `lib/site.ts` for home, case studies and /ship): bump `CONTENT_UPDATED` when those change, never use `new Date()`.
 
 ## Styling & motion
 

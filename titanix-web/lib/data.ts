@@ -60,9 +60,9 @@ export const PILLARS: Pillar[] = [
   },
   {
     id: 'saas',
-    title: 'SaaS platforms',
+    title: 'Websites & web apps',
     description:
-      'Web products with accounts, billing, multi-tenant dashboards and APIs, deployed and running in production.',
+      'Business websites and web apps: booking, price calculators, catalogues, and products with accounts, billing and multi-tenant dashboards, deployed and running in production.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'tRPC', 'Stripe'],
     examples: ['skeniraj'],
   },
